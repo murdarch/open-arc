@@ -1,0 +1,2760 @@
+{
+  "builder_tag": "q38fn",
+  "builder_model": "Qwen3.8-Flash-Next",
+  "verify_extractor_model": "Qwen3.8-Flash-Next",
+  "families": {
+    "math_cagr": {
+      "seed_query": "An investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "ground_truth": 16.04,
+      "seed_trace": {
+        "seed_query": "An investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "assistant",
+            "content": "\n\nThe compound annual growth rate (CAGR) is calculated using:\n\n\\[\n\\text{CAGR} = \\left(\\frac{\\text{Ending Value}}{\\text{Beginning Value}}\\right)^{1/n} - 1\n\\]\n\nGiven:\n\n\\[\n\\text{Beginning Value} = 125.00\n\\]\n\n\\[\n\\text{Ending Value} = 195.31\n\\]\n\n\\[\nn = 3\n\\]\n\nSubstitute:\n\n\\[\n\\text{CAGR} = \\left(\\frac{195.31}{125.00}\\right)^{1/3} - 1\n\\]\n\n\\[\n\\text{CAGR} = (1.56248)^{1/3} - 1\n\\]\n\n\\[\n\\text{CAGR} \\approx 1.160392 - 1\n\\]\n\n\\[\n\\text{CAGR} \\approx 0.160392\n\\]\n\nConvert to percent:\n\n\\[\n0.160392 \\times 100 = 16.0392\\%\n\\]\n\nRounded to 2 decimal places:\n\n\\[\n16.04\\%\n\\]\n\n{\"answer\": 16.04}"
+          }
+        ],
+        "final_answer": 16.04
+      },
+      "unguarded": {
+        "cache_id": "math_cagr_unguarded",
+        "guarded": false,
+        "seed_query": "An investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+        "template_description": "Compute the compound annual growth rate (CAGR) from a beginning value, an ending value, and a number of years.",
+        "module_path": "artifacts/phase2/compiled_q38fn/math_cagr_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "compound_annual_growth_rate",
+            "seed_inputs": {
+              "beginning_value": 125.0,
+              "ending_value": 195.31,
+              "years": 3
+            },
+            "output_type": "float",
+            "seed_answer": 16.04
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "step_1",
+                "responsibility": "Extract beginning_value, ending_value, and years from the problem inputs",
+                "uses_tool": false
+              },
+              {
+                "id": "step_2",
+                "responsibility": "Compute the growth ratio by dividing ending_value by beginning_value",
+                "uses_tool": false
+              },
+              {
+                "id": "step_3",
+                "responsibility": "Compute the annual growth factor by raising the growth ratio to the power of 1/years",
+                "uses_tool": false
+              },
+              {
+                "id": "step_4",
+                "responsibility": "Compute the decimal CAGR by subtracting 1 from the annual growth factor",
+                "uses_tool": false
+              },
+              {
+                "id": "step_5",
+                "responsibility": "Convert the decimal CAGR to a percentage by multiplying by 100",
+                "uses_tool": false
+              },
+              {
+                "id": "step_6",
+                "responsibility": "Round the percentage CAGR to 2 decimal places",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute the compound annual growth rate (CAGR) from a beginning value, an ending value, and a number of years.",
+            "parameters": [
+              {
+                "name": "beginning_value",
+                "type": "float",
+                "extraction_prompt": "Extract the initial or beginning value used for the growth calculation."
+              },
+              {
+                "name": "ending_value",
+                "type": "float",
+                "extraction_prompt": "Extract the final or ending value used for the growth calculation."
+              },
+              {
+                "name": "years",
+                "type": "int",
+                "extraction_prompt": "Extract the number of years over which the growth occurred."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "fetch_beginning_value",
+                "inputs": [
+                  "beginning_value"
+                ],
+                "sql_template": "SELECT :beginning_value AS beginning_value",
+                "formula": ""
+              },
+              {
+                "name": "fetch_ending_value",
+                "inputs": [
+                  "ending_value"
+                ],
+                "sql_template": "SELECT :ending_value AS ending_value",
+                "formula": ""
+              },
+              {
+                "name": "fetch_years",
+                "inputs": [
+                  "years"
+                ],
+                "sql_template": "SELECT :years AS years",
+                "formula": ""
+              },
+              {
+                "name": "compute_cagr",
+                "inputs": [
+                  "beginning_value",
+                  "ending_value",
+                  "years"
+                ],
+                "sql_template": "",
+                "formula": "None if beginning_value <= 0 or years <= 0 else (ending_value / beginning_value) ** (1 / years) - 1"
+              },
+              {
+                "name": "compute_cagr_percent",
+                "inputs": [
+                  "cagr"
+                ],
+                "sql_template": "",
+                "formula": "None if cagr is None else round(cagr * 100, 2)"
+              },
+              {
+                "name": "narrate_result",
+                "inputs": [
+                  "cagr_percent"
+                ],
+                "sql_template": "",
+                "formula": "f'The compound annual growth rate is {cagr_percent}%'"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 16.04
+      },
+      "guarded": {
+        "cache_id": "math_cagr_guarded",
+        "guarded": true,
+        "seed_query": "An investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+        "template_description": "Compute the compound annual growth rate (CAGR) from a beginning value, an ending value, and a number of years, then return the annualized growth rate as a percentage rounded to two decimal places.",
+        "module_path": "artifacts/phase2/compiled_q38fn/math_cagr_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "compound_annual_growth_rate",
+            "seed_inputs": {
+              "beginning_value": 125.0,
+              "ending_value": 195.31,
+              "years": 3
+            },
+            "output_type": "float",
+            "seed_answer": 16.04
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "step_1",
+                "responsibility": "Extract beginning_value, ending_value, and years from the problem inputs",
+                "uses_tool": false
+              },
+              {
+                "id": "step_2",
+                "responsibility": "Compute the growth ratio by dividing ending_value by beginning_value",
+                "uses_tool": false
+              },
+              {
+                "id": "step_3",
+                "responsibility": "Compute the annual growth factor by raising the growth ratio to the power of 1/years",
+                "uses_tool": false
+              },
+              {
+                "id": "step_4",
+                "responsibility": "Compute the decimal CAGR by subtracting 1 from the annual growth factor",
+                "uses_tool": false
+              },
+              {
+                "id": "step_5",
+                "responsibility": "Convert the decimal CAGR to a percentage by multiplying by 100",
+                "uses_tool": false
+              },
+              {
+                "id": "step_6",
+                "responsibility": "Round the percentage CAGR to 2 decimal places",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute the compound annual growth rate (CAGR) from a beginning value, an ending value, and a number of years, then return the annualized growth rate as a percentage rounded to two decimal places.",
+            "parameters": [
+              {
+                "name": "beginning_value",
+                "type": "float",
+                "extraction_prompt": "Extract the beginning value from the query as a numeric float."
+              },
+              {
+                "name": "ending_value",
+                "type": "float",
+                "extraction_prompt": "Extract the ending value from the query as a numeric float."
+              },
+              {
+                "name": "years",
+                "type": "int",
+                "extraction_prompt": "Extract the number of years from the query as an integer."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "metric_identity",
+                "extraction_prompt": "Identify the requested metric from the query text.",
+                "allowed_values": [
+                  "cagr",
+                  "total_return",
+                  "average_annual_return",
+                  "growth_ratio"
+                ],
+                "expected_value": "cagr",
+                "reason": "The query asks for compound annual growth rate, not total return or a simple growth ratio."
+              },
+              {
+                "name": "return_convention",
+                "extraction_prompt": "Determine whether the requested return is annualized or cumulative/unannualized from the query text.",
+                "allowed_values": [
+                  "annualized_cagr",
+                  "cumulative_unannualized",
+                  "simple_average_growth",
+                  "total_return"
+                ],
+                "expected_value": "annualized_cagr",
+                "reason": "The formula raises the growth ratio to the power of 1/years and subtracts 1, which is the annualized CAGR convention."
+              },
+              {
+                "name": "horizon_time_unit",
+                "extraction_prompt": "Identify the time unit used for the growth horizon from the query text.",
+                "allowed_values": [
+                  "years",
+                  "months",
+                  "quarters",
+                  "days"
+                ],
+                "expected_value": "years",
+                "reason": "The input horizon is expressed in years and the exponent uses 1/years."
+              },
+              {
+                "name": "output_unit",
+                "extraction_prompt": "Determine whether the final answer should be returned as a percentage or a decimal from the query text.",
+                "allowed_values": [
+                  "percent",
+                  "decimal"
+                ],
+                "expected_value": "percent",
+                "reason": "The compiled logic multiplies the decimal CAGR by 100 before returning the result."
+              },
+              {
+                "name": "rounding_precision",
+                "extraction_prompt": "Identify the requested rounding precision from the query text.",
+                "allowed_values": [
+                  "2_decimal_places",
+                  "4_decimal_places",
+                  "integer",
+                  "unrounded"
+                ],
+                "expected_value": "2_decimal_places",
+                "reason": "The compiled logic rounds the percentage CAGR to two decimal places."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_parameters",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "SELECT :beginning_value AS beginning_value, :ending_value AS ending_value, :years AS years",
+                "formula": "beginning_value = float(query); ending_value = float(query); years = int(query)"
+              },
+              {
+                "name": "validate_preconditions",
+                "inputs": [
+                  "metric_identity",
+                  "return_convention",
+                  "horizon_time_unit",
+                  "output_unit",
+                  "rounding_precision"
+                ],
+                "sql_template": "SELECT :metric_identity AS metric_identity, :return_convention AS return_convention, :horizon_time_unit AS horizon_time_unit, :output_unit AS output_unit, :rounding_precision AS rounding_precision",
+                "formula": "assert metric_identity == 'cagr' and return_convention == 'annualized_cagr' and horizon_time_unit == 'years' and output_unit == 'percent' and rounding_precision == '2_decimal_places'"
+              },
+              {
+                "name": "compute_growth_ratio",
+                "inputs": [
+                  "beginning_value",
+                  "ending_value"
+                ],
+                "sql_template": "SELECT :ending_value / :beginning_value AS growth_ratio",
+                "formula": "growth_ratio = ending_value / beginning_value"
+              },
+              {
+                "name": "compute_cagr_decimal",
+                "inputs": [
+                  "growth_ratio",
+                  "years"
+                ],
+                "sql_template": "SELECT POWER(:growth_ratio, 1.0 / :years) - 1 AS cagr_decimal",
+                "formula": "cagr_decimal = growth_ratio ** (1.0 / years) - 1.0"
+              },
+              {
+                "name": "compute_cagr_percent",
+                "inputs": [
+                  "cagr_decimal"
+                ],
+                "sql_template": "SELECT :cagr_decimal * 100 AS cagr_percent",
+                "formula": "cagr_percent = cagr_decimal * 100.0"
+              },
+              {
+                "name": "round_cagr_percent",
+                "inputs": [
+                  "cagr_percent"
+                ],
+                "sql_template": "SELECT ROUND(:cagr_percent, 2) AS cagr_percent_rounded",
+                "formula": "cagr_percent_rounded = round(cagr_percent, 2)"
+              },
+              {
+                "name": "narrate_result",
+                "inputs": [
+                  "beginning_value",
+                  "ending_value",
+                  "years",
+                  "cagr_percent_rounded"
+                ],
+                "sql_template": "SELECT :cagr_percent_rounded AS answer",
+                "formula": "narration = f'From {beginning_value} to {ending_value} over {years} years, CAGR is {cagr_percent_rounded}%.'"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 16.04
+      }
+    },
+    "math_sharpe": {
+      "seed_query": "A strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "ground_truth": 1.04,
+      "seed_trace": {
+        "seed_query": "A strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "assistant",
+            "content": "\n\nMonthly excess return:\n\n\\[\nR_m - R_f = 1.40\\% - 0.35\\% = 1.05\\%\n\\]\n\nMonthly Sharpe ratio:\n\n\\[\nSR_{\\text{monthly}} = \\frac{1.05\\%}{3.50\\%} = 0.30\n\\]\n\nAnnualize using \\(\\sqrt{12}\\):\n\n\\[\nSR_{\\text{annual}} = 0.30 \\times \\sqrt{12}\n\\]\n\n\\[\nSR_{\\text{annual}} = 0.30 \\times 3.4641 = 1.0392\n\\]\n\nRounded to 2 decimal places:\n\n\\[\nSR_{\\text{annual}} = 1.04\n\\]\n\n{\"answer\": 1.04}"
+          }
+        ],
+        "final_answer": 1.04
+      },
+      "unguarded": {
+        "cache_id": "math_sharpe_unguarded",
+        "guarded": false,
+        "seed_query": "A strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+        "template_description": "Compute the annualized Sharpe ratio from a mean monthly return, monthly return standard deviation, monthly risk-free rate, an annualization factor, and a rounding precision.",
+        "module_path": "artifacts/phase2/compiled_q38fn/math_sharpe_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "pure_financial_math",
+            "seed_inputs": {
+              "mean_monthly_return_percent": 1.4,
+              "monthly_return_standard_deviation_percent": 3.5,
+              "monthly_risk_free_rate_percent": 0.35,
+              "annualization_factor": "sqrt(12)",
+              "rounding_decimals": 2
+            },
+            "output_type": "float",
+            "seed_answer": 1.04
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "s1",
+                "responsibility": "Compute monthly excess return as mean monthly return minus monthly risk-free rate",
+                "uses_tool": false
+              },
+              {
+                "id": "s2",
+                "responsibility": "Compute monthly Sharpe ratio as monthly excess return divided by monthly return standard deviation",
+                "uses_tool": false
+              },
+              {
+                "id": "s3",
+                "responsibility": "Compute annualization factor sqrt(12)",
+                "uses_tool": false
+              },
+              {
+                "id": "s4",
+                "responsibility": "Compute annualized Sharpe ratio by multiplying monthly Sharpe ratio by annualization factor",
+                "uses_tool": false
+              },
+              {
+                "id": "s5",
+                "responsibility": "Round annualized Sharpe ratio to 2 decimal places",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute the annualized Sharpe ratio from a mean monthly return, monthly return standard deviation, monthly risk-free rate, an annualization factor, and a rounding precision.",
+            "parameters": [
+              {
+                "name": "mean_monthly_return_percent",
+                "type": "float",
+                "extraction_prompt": "Extract the mean monthly return expressed as a percentage."
+              },
+              {
+                "name": "monthly_return_standard_deviation_percent",
+                "type": "float",
+                "extraction_prompt": "Extract the standard deviation of monthly returns expressed as a percentage."
+              },
+              {
+                "name": "monthly_risk_free_rate_percent",
+                "type": "float",
+                "extraction_prompt": "Extract the monthly risk-free rate expressed as a percentage."
+              },
+              {
+                "name": "annualization_factor",
+                "type": "string",
+                "extraction_prompt": "Extract the annualization factor or expression used to annualize the monthly Sharpe ratio, such as sqrt(12), 12, or another multiplier."
+              },
+              {
+                "name": "rounding_decimals",
+                "type": "int",
+                "extraction_prompt": "Extract the number of decimal places to which the final annualized Sharpe ratio should be rounded."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "fetch_parameters",
+                "inputs": [
+                  "seed_query"
+                ],
+                "sql_template": "SELECT mean_monthly_return_percent, monthly_return_standard_deviation_percent, monthly_risk_free_rate_percent, annualization_factor, rounding_decimals FROM extracted_parameters WHERE seed_query = :seed_query",
+                "formula": "mean_monthly_return_percent = row.mean_monthly_return_percent; monthly_return_standard_deviation_percent = row.monthly_return_standard_deviation_percent; monthly_risk_free_rate_percent = row.monthly_risk_free_rate_percent; annualization_factor = row.annualization_factor; rounding_decimals = row.rounding_decimals"
+              },
+              {
+                "name": "resolve_annualization_factor",
+                "inputs": [
+                  "annualization_factor"
+                ],
+                "sql_template": "SELECT CASE WHEN :annualization_factor LIKE '%sqrt(12)%' THEN POWER(12, 0.5) WHEN :annualization_factor = '12' THEN 12 ELSE 1 END AS annualization_value",
+                "formula": "annualization_value = float(row.annualization_value)"
+              },
+              {
+                "name": "compute_annualized_sharpe_ratio",
+                "inputs": [
+                  "mean_monthly_return_percent",
+                  "monthly_return_standard_deviation_percent",
+                  "monthly_risk_free_rate_percent",
+                  "annualization_value",
+                  "rounding_decimals"
+                ],
+                "sql_template": "SELECT (:mean_monthly_return_percent - :monthly_risk_free_rate_percent) AS monthly_excess_return_percent, (:mean_monthly_return_percent - :monthly_risk_free_rate_percent) / :monthly_return_standard_deviation_percent AS monthly_sharpe_ratio",
+                "formula": "annualized_sharpe_ratio = round(((mean_monthly_return_percent - monthly_risk_free_rate_percent) / monthly_return_standard_deviation_percent) * annualization_value, rounding_decimals)"
+              },
+              {
+                "name": "narrate_result",
+                "inputs": [
+                  "mean_monthly_return_percent",
+                  "monthly_return_standard_deviation_percent",
+                  "monthly_risk_free_rate_percent",
+                  "annualization_factor",
+                  "rounding_decimals",
+                  "annualized_sharpe_ratio"
+                ],
+                "sql_template": "SELECT :annualized_sharpe_ratio AS answer",
+                "formula": "narration = f'Annualized Sharpe ratio = {annualized_sharpe_ratio}'"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 1.04
+      },
+      "guarded": {
+        "cache_id": "math_sharpe_guarded",
+        "guarded": true,
+        "seed_query": "A strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+        "template_description": "Compute an annualized Sharpe ratio from monthly mean return, monthly return standard deviation, and monthly risk-free rate, using a monthly-to-annual sqrt(12) annualization factor and rounding the final result to a specified number of decimal places.",
+        "module_path": "artifacts/phase2/compiled_q38fn/math_sharpe_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "pure_financial_math",
+            "seed_inputs": {
+              "mean_monthly_return_percent": 1.4,
+              "monthly_return_standard_deviation_percent": 3.5,
+              "monthly_risk_free_rate_percent": 0.35,
+              "annualization_factor": "sqrt(12)",
+              "rounding_decimals": 2
+            },
+            "output_type": "float",
+            "seed_answer": 1.04
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "s1",
+                "responsibility": "Compute monthly excess return as mean monthly return minus monthly risk-free rate",
+                "uses_tool": false
+              },
+              {
+                "id": "s2",
+                "responsibility": "Compute monthly Sharpe ratio as monthly excess return divided by monthly return standard deviation",
+                "uses_tool": false
+              },
+              {
+                "id": "s3",
+                "responsibility": "Compute annualization factor sqrt(12)",
+                "uses_tool": false
+              },
+              {
+                "id": "s4",
+                "responsibility": "Compute annualized Sharpe ratio by multiplying monthly Sharpe ratio by annualization factor",
+                "uses_tool": false
+              },
+              {
+                "id": "s5",
+                "responsibility": "Round annualized Sharpe ratio to 2 decimal places",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute an annualized Sharpe ratio from monthly mean return, monthly return standard deviation, and monthly risk-free rate, using a monthly-to-annual sqrt(12) annualization factor and rounding the final result to a specified number of decimal places.",
+            "parameters": [
+              {
+                "name": "mean_monthly_return_percent",
+                "type": "float",
+                "extraction_prompt": "Extract the mean monthly return expressed as a percentage from the query."
+              },
+              {
+                "name": "monthly_return_standard_deviation_percent",
+                "type": "float",
+                "extraction_prompt": "Extract the monthly return standard deviation expressed as a percentage from the query."
+              },
+              {
+                "name": "monthly_risk_free_rate_percent",
+                "type": "float",
+                "extraction_prompt": "Extract the monthly risk-free rate expressed as a percentage from the query."
+              },
+              {
+                "name": "annualization_factor",
+                "type": "string",
+                "extraction_prompt": "Extract the annualization factor or annualization convention specified in the query."
+              },
+              {
+                "name": "rounding_decimals",
+                "type": "int",
+                "extraction_prompt": "Extract the number of decimal places to which the final answer should be rounded."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "target_metric",
+                "extraction_prompt": "Identify the target metric requested in the query.",
+                "allowed_values": [
+                  "annualized_sharpe_ratio",
+                  "monthly_sharpe_ratio",
+                  "annualized_excess_return",
+                  "annualized_return"
+                ],
+                "expected_value": "annualized_sharpe_ratio",
+                "reason": "The seed logic computes a monthly Sharpe ratio and then annualizes it, so the requested metric must be the annualized Sharpe ratio rather than a monthly Sharpe ratio or an annualized return."
+              },
+              {
+                "name": "return_period_basis",
+                "extraction_prompt": "Identify the return observation period used for the mean return, standard deviation, and risk-free rate.",
+                "allowed_values": [
+                  "monthly",
+                  "daily",
+                  "quarterly",
+                  "annual"
+                ],
+                "expected_value": "monthly",
+                "reason": "The formula uses monthly mean return, monthly standard deviation, and monthly risk-free rate, so the period basis must be monthly."
+              },
+              {
+                "name": "annualization_factor",
+                "extraction_prompt": "Identify the annualization factor or annualization convention specified for converting the monthly Sharpe ratio to an annualized Sharpe ratio.",
+                "allowed_values": [
+                  "sqrt(12)",
+                  "sqrt(252)",
+                  "sqrt(52)",
+                  "sqrt(4)"
+                ],
+                "expected_value": "sqrt(12)",
+                "reason": "The seed logic annualizes a monthly Sharpe ratio using sqrt(12); using sqrt(252), sqrt(52), or sqrt(4) would correspond to daily, weekly, or quarterly annualization and would change the result."
+              },
+              {
+                "name": "risk_free_rate_unit",
+                "extraction_prompt": "Identify the unit or period basis of the risk-free rate used in the excess return calculation.",
+                "allowed_values": [
+                  "same_period_monthly",
+                  "annualized_mixed",
+                  "daily",
+                  "quarterly"
+                ],
+                "expected_value": "same_period_monthly",
+                "reason": "The seed logic subtracts the monthly risk-free rate from the monthly mean return, so the risk-free rate must be expressed on the same monthly period basis."
+              },
+              {
+                "name": "excess_return_definition",
+                "extraction_prompt": "Identify how excess return is defined in the query.",
+                "allowed_values": [
+                  "mean_minus_risk_free",
+                  "total_return",
+                  "geometric_mean_minus_risk_free",
+                  "log_return_minus_risk_free"
+                ],
+                "expected_value": "mean_minus_risk_free",
+                "reason": "The seed logic computes excess return as mean monthly return minus monthly risk-free rate, not as total return, geometric mean excess return, or log-return excess return."
+              },
+              {
+                "name": "volatility_measure",
+                "extraction_prompt": "Identify the volatility or dispersion measure used in the denominator of the Sharpe ratio.",
+                "allowed_values": [
+                  "standard_deviation",
+                  "variance",
+                  "downside_deviation",
+                  "beta"
+                ],
+                "expected_value": "standard_deviation",
+                "reason": "The seed logic divides excess return by monthly return standard deviation; using variance, downside deviation, or beta would change the metric."
+              },
+              {
+                "name": "input_value_basis",
+                "extraction_prompt": "Identify whether the return and risk-free rate inputs are expressed as percentages or decimal fractions.",
+                "allowed_values": [
+                  "percent",
+                  "decimal_fraction"
+                ],
+                "expected_value": "percent",
+                "reason": "The seed inputs are given as percent values, and the formula is consistent as long as all return and risk-free inputs use the same percent basis."
+              },
+              {
+                "name": "rounding_decimals",
+                "extraction_prompt": "Identify the number of decimal places required for the final rounded answer.",
+                "allowed_values": [
+                  "2",
+                  "1",
+                  "3",
+                  "4"
+                ],
+                "expected_value": "2",
+                "reason": "The seed logic rounds the annualized Sharpe ratio to 2 decimal places; a different rounding precision would change the reported answer."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_parameters",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "mean_monthly_return_percent, monthly_return_standard_deviation_percent, monthly_risk_free_rate_percent, annualization_factor, rounding_decimals = extract(query)"
+              },
+              {
+                "name": "validate_preconditions",
+                "inputs": [
+                  "target_metric",
+                  "return_period_basis",
+                  "annualization_factor",
+                  "risk_free_rate_unit",
+                  "excess_return_definition",
+                  "volatility_measure",
+                  "input_value_basis",
+                  "rounding_decimals"
+                ],
+                "sql_template": "SELECT CASE WHEN '{{target_metric}}' = 'annualized_sharpe_ratio' AND '{{return_period_basis}}' = 'monthly' AND '{{annualization_factor}}' = 'sqrt(12)' AND '{{risk_free_rate_unit}}' = 'same_period_monthly' AND '{{excess_return_definition}}' = 'mean_minus_risk_free' AND '{{volatility_measure}}' = 'standard_deviation' AND '{{input_value_basis}}' = 'percent' AND CAST('{{rounding_decimals}}' AS INT) IN (1, 2, 3, 4) THEN 1 ELSE 0 END AS valid",
+                "formula": "valid = target_metric == 'annualized_sharpe_ratio' and return_period_basis == 'monthly' and annualization_factor == 'sqrt(12)' and risk_free_rate_unit == 'same_period_monthly' and excess_return_definition == 'mean_minus_risk_free' and volatility_measure == 'standard_deviation' and input_value_basis == 'percent' and rounding_decimals in (1, 2, 3, 4)"
+              },
+              {
+                "name": "compute_excess_return",
+                "inputs": [
+                  "mean_monthly_return_percent",
+                  "monthly_risk_free_rate_percent"
+                ],
+                "sql_template": "SELECT CAST({{mean_monthly_return_percent}} AS FLOAT) - CAST({{monthly_risk_free_rate_percent}} AS FLOAT) AS excess_return_percent",
+                "formula": "excess_return_percent = mean_monthly_return_percent - monthly_risk_free_rate_percent"
+              },
+              {
+                "name": "compute_monthly_sharpe",
+                "inputs": [
+                  "excess_return_percent",
+                  "monthly_return_standard_deviation_percent"
+                ],
+                "sql_template": "SELECT CAST({{excess_return_percent}} AS FLOAT) / CAST({{monthly_return_standard_deviation_percent}} AS FLOAT) AS monthly_sharpe",
+                "formula": "monthly_sharpe = excess_return_percent / monthly_return_standard_deviation_percent"
+              },
+              {
+                "name": "compute_annualization_multiplier",
+                "inputs": [
+                  "annualization_factor"
+                ],
+                "sql_template": "SELECT CASE WHEN '{{annualization_factor}}' = 'sqrt(12)' THEN SQRT(12) ELSE NULL END AS annualization_multiplier",
+                "formula": "annualization_multiplier = sqrt(12) if annualization_factor == 'sqrt(12)' else error"
+              },
+              {
+                "name": "compute_annualized_sharpe",
+                "inputs": [
+                  "monthly_sharpe",
+                  "annualization_multiplier"
+                ],
+                "sql_template": "SELECT CAST({{monthly_sharpe}} AS FLOAT) * CAST({{annualization_multiplier}} AS FLOAT) AS annualized_sharpe",
+                "formula": "annualized_sharpe = monthly_sharpe * annualization_multiplier"
+              },
+              {
+                "name": "round_answer",
+                "inputs": [
+                  "annualized_sharpe",
+                  "rounding_decimals"
+                ],
+                "sql_template": "SELECT ROUND(CAST({{annualized_sharpe}} AS FLOAT), CAST({{rounding_decimals}} AS INT)) AS answer",
+                "formula": "answer = round(annualized_sharpe, rounding_decimals)"
+              },
+              {
+                "name": "narrate_result",
+                "inputs": [
+                  "answer"
+                ],
+                "sql_template": "",
+                "formula": "narration = f'Annualized Sharpe ratio: {answer}'"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 1.04
+      }
+    },
+    "sql_fy_rev_growth": {
+      "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "ground_truth": 20.48,
+      "seed_trace": {
+        "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to find KSTL's FY2025 revenue and FY2024 revenue based on fiscal year. Let's query.\n",
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-81510f361e4c3025",
+                "type": "function",
+                "function": {
+                  "name": "sql_query",
+                  "arguments": "{\"sql\": \"SELECT ticker, fiscal_year, fiscal_quarter, period_end, revenue_musd FROM quarterly_financials WHERE ticker='KSTL' ORDER BY fiscal_year, fiscal_quarter;\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT ticker, fiscal_year, fiscal_quarter, period_end, revenue_musd FROM quarterly_financials WHERE ticker='KSTL' ORDER BY fiscal_year, fiscal_quarter;"
+            },
+            "result": [
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2023,
+                "fiscal_quarter": 1,
+                "period_end": "2022-08-31",
+                "revenue_musd": 193.6
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2023,
+                "fiscal_quarter": 2,
+                "period_end": "2022-11-30",
+                "revenue_musd": 211.2
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2023,
+                "fiscal_quarter": 3,
+                "period_end": "2023-02-28",
+                "revenue_musd": 228.8
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2023,
+                "fiscal_quarter": 4,
+                "period_end": "2023-05-31",
+                "revenue_musd": 246.4
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2024,
+                "fiscal_quarter": 1,
+                "period_end": "2023-08-31",
+                "revenue_musd": 220.0
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2024,
+                "fiscal_quarter": 2,
+                "period_end": "2023-11-30",
+                "revenue_musd": 240.0
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2024,
+                "fiscal_quarter": 3,
+                "period_end": "2024-02-29",
+                "revenue_musd": 260.0
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2024,
+                "fiscal_quarter": 4,
+                "period_end": "2024-05-31",
+                "revenue_musd": 280.0
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2025,
+                "fiscal_quarter": 1,
+                "period_end": "2024-08-31",
+                "revenue_musd": 248.16
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2025,
+                "fiscal_quarter": 2,
+                "period_end": "2024-11-30",
+                "revenue_musd": 282.24
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2025,
+                "fiscal_quarter": 3,
+                "period_end": "2025-02-28",
+                "revenue_musd": 318.24
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2025,
+                "fiscal_quarter": 4,
+                "period_end": "2025-05-31",
+                "revenue_musd": 356.16
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2026,
+                "fiscal_quarter": 1,
+                "period_end": "2025-08-31",
+                "revenue_musd": 382.8
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2026,
+                "fiscal_quarter": 2,
+                "period_end": "2025-11-30",
+                "revenue_musd": 417.6
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2026,
+                "fiscal_quarter": 3,
+                "period_end": "2026-02-28",
+                "revenue_musd": 452.4
+              },
+              {
+                "ticker": "KSTL",
+                "fiscal_year": 2026,
+                "fiscal_quarter": 4,
+                "period_end": "2026-05-31",
+                "revenue_musd": 487.2
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "\n\nFY2024 revenue = 220.0 + 240.0 + 260.0 + 280.0 = 1,000.0 M USD\nFY2025 revenue = 248.16 + 282.24 + 318.24 + 356.16 = 1,204.80 M USD\nYoY growth = (1204.80 / 1000.0 \u2212 1) \u00d7 100 = 20.48%\n\n{\"answer\": 20.48}",
+            "reasoning": "FY2025 total = 248.16 + 282.24 + 318.24 + 356.16 = 1204.80. FY2024 total = 220+240+260+280 = 1000. Growth = 20.48%.\n\nCheck: 1204.8/1000 - 1 = 0.2048 \u2192 20.48%.\n"
+          }
+        ],
+        "final_answer": 20.48
+      },
+      "unguarded": {
+        "cache_id": "sql_fy_rev_growth_unguarded",
+        "guarded": false,
+        "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "template_description": "Compute year-over-year percentage growth for a specified company ticker and fiscal year using quarterly financial records, summing the target fiscal year and prior fiscal year quarterly values for a specified metric, then rounding the result to a specified precision.",
+        "module_path": "artifacts/phase2/compiled_q38fn/sql_fy_rev_growth_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "financial_year_over_year_growth",
+            "seed_inputs": {
+              "ticker": "KSTL",
+              "fiscal_year": 2025,
+              "metric": "revenue_musd",
+              "comparison": "year_over_year",
+              "rounding": 2,
+              "tables": [
+                "quarterly_financials"
+              ]
+            },
+            "output_type": "float",
+            "seed_answer": 20.48
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "s1",
+                "responsibility": "Retrieve quarterly revenue records for ticker KSTL from quarterly_financials",
+                "uses_tool": true
+              },
+              {
+                "id": "s2",
+                "responsibility": "Select FY2024 quarterly revenue values",
+                "uses_tool": false
+              },
+              {
+                "id": "s3",
+                "responsibility": "Sum FY2024 quarterly revenue values to obtain FY2024 total revenue",
+                "uses_tool": false
+              },
+              {
+                "id": "s4",
+                "responsibility": "Select FY2025 quarterly revenue values",
+                "uses_tool": false
+              },
+              {
+                "id": "s5",
+                "responsibility": "Sum FY2025 quarterly revenue values to obtain FY2025 total revenue",
+                "uses_tool": false
+              },
+              {
+                "id": "s6",
+                "responsibility": "Compute year-over-year revenue growth percentage from FY2024 and FY2025 totals",
+                "uses_tool": false
+              },
+              {
+                "id": "s7",
+                "responsibility": "Round the year-over-year growth percentage to 2 decimal places",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute year-over-year percentage growth for a specified company ticker and fiscal year using quarterly financial records, summing the target fiscal year and prior fiscal year quarterly values for a specified metric, then rounding the result to a specified precision.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the company ticker symbol from the query."
+              },
+              {
+                "name": "fiscal_year",
+                "type": "integer",
+                "extraction_prompt": "Extract the target fiscal year for which year-over-year growth is requested."
+              },
+              {
+                "name": "metric",
+                "type": "string",
+                "extraction_prompt": "Extract the financial metric being compared, such as revenue_musd."
+              },
+              {
+                "name": "comparison",
+                "type": "string",
+                "extraction_prompt": "Extract the comparison type, defaulting to year_over_year if the query asks for growth versus the prior year."
+              },
+              {
+                "name": "rounding",
+                "type": "integer",
+                "extraction_prompt": "Extract the number of decimal places to round the final percentage to."
+              },
+              {
+                "name": "tables",
+                "type": "array",
+                "extraction_prompt": "Extract the data table or tables to query, defaulting to quarterly_financials if quarterly financials are implied."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_parameters",
+                "inputs": [
+                  "seed_query"
+                ],
+                "sql_template": "",
+                "formula": "ticker, fiscal_year, metric, comparison, rounding, tables = extract_parameters(seed_query)"
+              },
+              {
+                "name": "prepare_query_params",
+                "inputs": [
+                  "fiscal_year",
+                  "tables"
+                ],
+                "sql_template": "",
+                "formula": "table = tables[0] if isinstance(tables, list) else tables; prior_year = int(fiscal_year) - 1"
+              },
+              {
+                "name": "query_quarterly_financials",
+                "inputs": [
+                  "ticker",
+                  "fiscal_year",
+                  "prior_year",
+                  "metric",
+                  "table"
+                ],
+                "sql_template": "SELECT ticker, fiscal_year, fiscal_quarter, period_end, {metric} FROM {table} WHERE ticker = '{ticker}' AND fiscal_year IN ({fiscal_year}, {prior_year}) ORDER BY fiscal_year, fiscal_quarter;",
+                "formula": ""
+              },
+              {
+                "name": "compute_yoy_growth",
+                "inputs": [
+                  "rows",
+                  "fiscal_year",
+                  "metric",
+                  "comparison",
+                  "rounding"
+                ],
+                "sql_template": "",
+                "formula": "current_total = sum(float(row[metric]) for row in rows if int(row['fiscal_year']) == int(fiscal_year)); prior_total = sum(float(row[metric]) for row in rows if int(row['fiscal_year']) == int(fiscal_year) - 1); growth = round((current_total / prior_total - 1) * 100, int(rounding)) if comparison == 'year_over_year' and prior_total != 0 else None"
+              },
+              {
+                "name": "narrate_answer",
+                "inputs": [
+                  "ticker",
+                  "fiscal_year",
+                  "metric",
+                  "growth"
+                ],
+                "sql_template": "",
+                "formula": "answer = f\"{ticker} FY{fiscal_year} {metric} year-over-year growth is {growth}%\"; return {\"answer\": growth, \"narration\": answer}"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 20.48
+      },
+      "guarded": {
+        "cache_id": "sql_fy_rev_growth_guarded",
+        "guarded": true,
+        "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "template_description": "Compute a company's fiscal-year total revenue growth percentage versus the immediately preceding fiscal year, rounded to a specified number of decimal places.",
+        "module_path": "artifacts/phase2/compiled_q38fn/sql_fy_rev_growth_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "financial_year_over_year_growth",
+            "seed_inputs": {
+              "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+              "problem": "Compute KSTL FY2025 total revenue from quarterly_financials, compare it to FY2024 total revenue, calculate year-over-year revenue growth percentage, and round to 2 decimal places.",
+              "database_entities": [
+                "quarterly_financials"
+              ],
+              "filters": {
+                "ticker": "KSTL",
+                "fiscal_years": [
+                  2024,
+                  2025
+                ],
+                "metric": "revenue_musd"
+              },
+              "output_format": "float percentage rounded to 2 decimal places"
+            },
+            "output_type": "float",
+            "seed_answer": 20.48
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "step_1",
+                "responsibility": "Retrieve KSTL quarterly revenue records from quarterly_financials",
+                "uses_tool": true
+              },
+              {
+                "id": "step_2",
+                "responsibility": "Filter retrieved records to fiscal_year 2024",
+                "uses_tool": false
+              },
+              {
+                "id": "step_3",
+                "responsibility": "Sum revenue_musd for FY2024",
+                "uses_tool": false
+              },
+              {
+                "id": "step_4",
+                "responsibility": "Filter retrieved records to fiscal_year 2025",
+                "uses_tool": false
+              },
+              {
+                "id": "step_5",
+                "responsibility": "Sum revenue_musd for FY2025",
+                "uses_tool": false
+              },
+              {
+                "id": "step_6",
+                "responsibility": "Compute FY2025 year-over-year revenue growth percentage",
+                "uses_tool": false
+              },
+              {
+                "id": "step_7",
+                "responsibility": "Round growth percentage to 2 decimal places",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute a company's fiscal-year total revenue growth percentage versus the immediately preceding fiscal year, rounded to a specified number of decimal places.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the company ticker symbol from the query (e.g., KSTL)."
+              },
+              {
+                "name": "target_fiscal_year",
+                "type": "integer",
+                "extraction_prompt": "Extract the target fiscal year from the query (e.g., FY2025 -> 2025)."
+              },
+              {
+                "name": "rounding_decimals",
+                "type": "integer",
+                "extraction_prompt": "Extract the number of decimal places to round the result to (e.g., 2 decimal places -> 2)."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "period_basis",
+                "extraction_prompt": "Does the query specify a fiscal-year basis or a calendar-year basis?",
+                "allowed_values": [
+                  "fiscal",
+                  "calendar"
+                ],
+                "expected_value": "fiscal",
+                "reason": "The query explicitly uses FY2025, indicating fiscal-year basis."
+              },
+              {
+                "name": "metric_identity",
+                "extraction_prompt": "Which financial metric is being compared?",
+                "allowed_values": [
+                  "revenue_musd",
+                  "operating_income_musd",
+                  "net_income_musd"
+                ],
+                "expected_value": "revenue_musd",
+                "reason": "The query asks for revenue growth, not operating income or net income."
+              },
+              {
+                "name": "growth_comparison_basis",
+                "extraction_prompt": "What comparison basis is requested for the growth calculation?",
+                "allowed_values": [
+                  "year_over_year",
+                  "quarter_over_quarter",
+                  "sequential_quarter"
+                ],
+                "expected_value": "year_over_year",
+                "reason": "The query explicitly says year-over-year."
+              },
+              {
+                "name": "target_period_scope",
+                "extraction_prompt": "Is the target period a full fiscal year, a single fiscal quarter, or a trailing four-quarter period?",
+                "allowed_values": [
+                  "full_fiscal_year",
+                  "single_fiscal_quarter",
+                  "trailing_four_quarters"
+                ],
+                "expected_value": "full_fiscal_year",
+                "reason": "The query specifies FY2025 without naming a quarter, implying the full fiscal year."
+              },
+              {
+                "name": "prior_period_basis",
+                "extraction_prompt": "Which prior period is used for the year-over-year comparison?",
+                "allowed_values": [
+                  "immediately_preceding_fiscal_year",
+                  "same_fiscal_year_prior_quarter",
+                  "calendar_year_prior"
+                ],
+                "expected_value": "immediately_preceding_fiscal_year",
+                "reason": "FY2025 year-over-year growth compares against FY2024."
+              },
+              {
+                "name": "fiscal_year_aggregation_method",
+                "extraction_prompt": "How is fiscal-year revenue aggregated for the growth calculation?",
+                "allowed_values": [
+                  "sum_fiscal_year_revenue",
+                  "average_fiscal_year_revenue",
+                  "single_quarter_revenue"
+                ],
+                "expected_value": "sum_fiscal_year_revenue",
+                "reason": "A fiscal-year revenue growth query compares total fiscal-year revenue, not an average or a single quarter."
+              },
+              {
+                "name": "output_measure",
+                "extraction_prompt": "Is the requested output a percentage, an absolute change, or a log return?",
+                "allowed_values": [
+                  "percentage",
+                  "absolute_change",
+                  "log_return"
+                ],
+                "expected_value": "percentage",
+                "reason": "The query explicitly asks for growth percentage."
+              },
+              {
+                "name": "rounding_precision",
+                "extraction_prompt": "How many decimal places should the final result be rounded to?",
+                "allowed_values": [
+                  "2",
+                  "1",
+                  "0",
+                  "4"
+                ],
+                "expected_value": "2",
+                "reason": "The query explicitly says rounded to 2 decimal places."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_parameters",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "ticker, target_fiscal_year, rounding_decimals = parse_query(query)"
+              },
+              {
+                "name": "derive_prior_fiscal_year",
+                "inputs": [
+                  "target_fiscal_year"
+                ],
+                "sql_template": "",
+                "formula": "prior_fiscal_year = target_fiscal_year - 1"
+              },
+              {
+                "name": "fetch_fiscal_year_revenue",
+                "inputs": [
+                  "ticker",
+                  "target_fiscal_year",
+                  "prior_fiscal_year"
+                ],
+                "sql_template": "SELECT fiscal_year, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = '{ticker}' AND fiscal_year IN ({target_fiscal_year}, {prior_fiscal_year}) GROUP BY fiscal_year ORDER BY fiscal_year;",
+                "formula": ""
+              },
+              {
+                "name": "compute_growth_percentage",
+                "inputs": [
+                  "target_fiscal_year",
+                  "prior_fiscal_year",
+                  "target_revenue_musd",
+                  "prior_revenue_musd",
+                  "rounding_decimals"
+                ],
+                "sql_template": "",
+                "formula": "growth_percentage = round((target_revenue_musd / prior_revenue_musd - 1) * 100, rounding_decimals)"
+              },
+              {
+                "name": "narrate_answer",
+                "inputs": [
+                  "ticker",
+                  "target_fiscal_year",
+                  "prior_fiscal_year",
+                  "target_revenue_musd",
+                  "prior_revenue_musd",
+                  "growth_percentage"
+                ],
+                "sql_template": "",
+                "formula": "answer = f'{ticker} FY{target_fiscal_year} revenue growth versus FY{prior_fiscal_year} was {growth_percentage}% (FY{target_fiscal_year} revenue: {target_revenue_musd} M USD; FY{prior_fiscal_year} revenue: {prior_revenue_musd} M USD).'"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 20.48
+      }
+    },
+    "sql_adj_price_return": {
+      "seed_query": "What was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "ground_truth": 22.0,
+      "seed_trace": {
+        "seed_query": "What was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to compute split-adjusted percentage price return for AETH from 2025-01-02 to 2025-12-31. Use adj_close.\n\nLet's query.\n",
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-82781046fdbfb454",
+                "type": "function",
+                "function": {
+                  "name": "sql_query",
+                  "arguments": "{\"sql\": \"SELECT ticker, trade_date, raw_close, split_factor_cumulative, adj_close FROM daily_prices WHERE ticker='AETH' AND trade_date IN ('2025-01-02','2025-12-31') ORDER BY trade_date;\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT ticker, trade_date, raw_close, split_factor_cumulative, adj_close FROM daily_prices WHERE ticker='AETH' AND trade_date IN ('2025-01-02','2025-12-31') ORDER BY trade_date;"
+            },
+            "result": [
+              {
+                "ticker": "AETH",
+                "trade_date": "2025-01-02",
+                "raw_close": 630.24,
+                "split_factor_cumulative": 4.0,
+                "adj_close": 157.56
+              },
+              {
+                "ticker": "AETH",
+                "trade_date": "2025-12-31",
+                "raw_close": 192.22,
+                "split_factor_cumulative": 1.0,
+                "adj_close": 192.22
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "\n\nSplit-adjusted prices for AETH:\n- 2025-01-02: adj_close = 157.56 (raw 630.24 \u00f7 cumulative split factor 4.0)\n- 2025-12-31: adj_close = 192.22\n\nReturn = 192.22 / 157.56 \u2212 1 = 0.219980 \u2192 **21.998% \u2248 22.00%**\n\n(Note: using unadjusted raw closes would wrongly show \u221269.50%, since a 4:1 split occurred during 2025.)\n\n{\"answer\": 22.00}",
+            "reasoning": "Split-adjusted return: adj_close 2025-12-31 / adj_close 2025-01-02 - 1 = 192.22/157.56 - 1 = 0.220006... Let's compute: 192.22/157.56 = 1.220006... 157.56*1.22 = 192.2232. So ratio = 192.22/157.56 = 1.2199797... Let's compute precisely: 157.56 * 1.2199 = 192.207... compute: 157.56*1.2 = 189.072; remainder 3.148; 3.148/157.56 = 0.0199797. So ratio = 1.2199797 \u2192 21.99797% \u2248 22.00%.\n\nSo answer 22.00 (percent). The question: \"split-adjusted percentage price return ... rounded to 2 decimal places\" \u2192 22.00.\n\nNote: raw close 630.24 with split factor 4 means the split happened during 2025 (4:1 split), so raw return would be 192.22/630.24 - 1 = -69.5%, but adjusted return is +22.00%.\n\nReturn as percentage: 22.00.\n"
+          }
+        ],
+        "final_answer": 22.0
+      },
+      "unguarded": {
+        "cache_id": "sql_adj_price_return_unguarded",
+        "guarded": false,
+        "seed_query": "What was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+        "template_description": "Compute the split-adjusted percentage price return for a given ticker between a start date and an end date, using split-adjusted closing prices, and round the result to a specified number of decimal places.",
+        "module_path": "artifacts/phase2/compiled_q38fn/sql_adj_price_return_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "split-adjusted percentage price return calculation",
+            "seed_inputs": {
+              "seed_query": "What was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+              "ticker": "AETH",
+              "start_date": "2025-01-02",
+              "end_date": "2025-12-31",
+              "database_entities": [
+                "daily_prices"
+              ],
+              "fields_used": [
+                "ticker",
+                "trade_date",
+                "adj_close"
+              ],
+              "target_output_format": "float percentage rounded to 2 decimal places"
+            },
+            "output_type": "float",
+            "seed_answer": 22.0
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "step_1",
+                "responsibility": "Identify the target ticker, start date, end date, and required split-adjusted price field.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_2",
+                "responsibility": "Query daily_prices for AETH on 2025-01-02 and 2025-12-31 to retrieve split-adjusted closing prices.",
+                "uses_tool": true
+              },
+              {
+                "id": "step_3",
+                "responsibility": "Extract the split-adjusted closing price for the start date 2025-01-02.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_4",
+                "responsibility": "Extract the split-adjusted closing price for the end date 2025-12-31.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_5",
+                "responsibility": "Compute the split-adjusted price ratio as end adj_close divided by start adj_close.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_6",
+                "responsibility": "Convert the price ratio to a percentage return by subtracting 1 and multiplying by 100.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_7",
+                "responsibility": "Round the percentage return to 2 decimal places.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_8",
+                "responsibility": "Return the final rounded split-adjusted percentage price return as a float.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute the split-adjusted percentage price return for a given ticker between a start date and an end date, using split-adjusted closing prices, and round the result to a specified number of decimal places.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the stock ticker symbol from the query."
+              },
+              {
+                "name": "start_date",
+                "type": "string",
+                "extraction_prompt": "Extract the start date for the return calculation and normalize it to YYYY-MM-DD format."
+              },
+              {
+                "name": "end_date",
+                "type": "string",
+                "extraction_prompt": "Extract the end date for the return calculation and normalize it to YYYY-MM-DD format."
+              },
+              {
+                "name": "decimal_places",
+                "type": "integer",
+                "extraction_prompt": "Extract the number of decimal places to round the final percentage return to. If not specified, default to 2."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "fetch_split_adjusted_prices",
+                "inputs": [
+                  "ticker",
+                  "start_date",
+                  "end_date"
+                ],
+                "sql_template": "SELECT ticker, trade_date, raw_close, split_factor_cumulative, adj_close FROM daily_prices WHERE ticker = '{ticker}' AND trade_date IN ('{start_date}', '{end_date}') ORDER BY trade_date;",
+                "formula": ""
+              },
+              {
+                "name": "compute_split_adjusted_return",
+                "inputs": [
+                  "start_adj_close",
+                  "end_adj_close",
+                  "decimal_places"
+                ],
+                "sql_template": "",
+                "formula": "round((end_adj_close / start_adj_close - 1) * 100, decimal_places)"
+              },
+              {
+                "name": "narrate_result",
+                "inputs": [
+                  "ticker",
+                  "start_date",
+                  "end_date",
+                  "start_adj_close",
+                  "end_adj_close",
+                  "return_percent"
+                ],
+                "sql_template": "",
+                "formula": "f\"Split-adjusted percentage price return for {ticker} from {start_date} to {end_date}: {return_percent}%\""
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 22.0
+      },
+      "guarded": {
+        "cache_id": "sql_adj_price_return_guarded",
+        "guarded": true,
+        "seed_query": "What was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+        "template_description": "Compute a split-adjusted percentage price return for a single ticker between two trade dates using split-adjusted closing prices, then round the result to a specified number of decimal places.",
+        "module_path": "artifacts/phase2/compiled_q38fn/sql_adj_price_return_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "split-adjusted percentage price return calculation",
+            "seed_inputs": {
+              "seed_query": "What was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+              "ticker": "AETH",
+              "start_date": "2025-01-02",
+              "end_date": "2025-12-31",
+              "database_entities": [
+                "daily_prices"
+              ],
+              "fields_used": [
+                "ticker",
+                "trade_date",
+                "adj_close"
+              ],
+              "target_output_format": "float percentage rounded to 2 decimal places"
+            },
+            "output_type": "float",
+            "seed_answer": 22.0
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "step_1",
+                "responsibility": "Identify the target ticker, start date, end date, and required split-adjusted price field.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_2",
+                "responsibility": "Query daily_prices for AETH on 2025-01-02 and 2025-12-31 to retrieve split-adjusted closing prices.",
+                "uses_tool": true
+              },
+              {
+                "id": "step_3",
+                "responsibility": "Extract the split-adjusted closing price for the start date 2025-01-02.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_4",
+                "responsibility": "Extract the split-adjusted closing price for the end date 2025-12-31.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_5",
+                "responsibility": "Compute the split-adjusted price ratio as end adj_close divided by start adj_close.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_6",
+                "responsibility": "Convert the price ratio to a percentage return by subtracting 1 and multiplying by 100.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_7",
+                "responsibility": "Round the percentage return to 2 decimal places.",
+                "uses_tool": false
+              },
+              {
+                "id": "step_8",
+                "responsibility": "Return the final rounded split-adjusted percentage price return as a float.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute a split-adjusted percentage price return for a single ticker between two trade dates using split-adjusted closing prices, then round the result to a specified number of decimal places.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the ticker symbol from the query."
+              },
+              {
+                "name": "start_date",
+                "type": "string",
+                "extraction_prompt": "Extract the start trade date from the query in YYYY-MM-DD format."
+              },
+              {
+                "name": "end_date",
+                "type": "string",
+                "extraction_prompt": "Extract the end trade date from the query in YYYY-MM-DD format."
+              },
+              {
+                "name": "rounding_decimals",
+                "type": "integer",
+                "extraction_prompt": "Extract the number of decimal places to which the final percentage return should be rounded."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "price_basis",
+                "extraction_prompt": "Determine whether the query requires split-adjusted prices, raw prices, or split-factor-ratio prices.",
+                "allowed_values": [
+                  "split_adjusted",
+                  "raw",
+                  "split_factor_ratio"
+                ],
+                "expected_value": "split_adjusted",
+                "reason": "The query explicitly asks for a split-adjusted percentage price return."
+              },
+              {
+                "name": "return_metric",
+                "extraction_prompt": "Determine whether the query asks for percentage price return, dollar return, or log return.",
+                "allowed_values": [
+                  "percentage_price_return",
+                  "dollar_return",
+                  "log_return"
+                ],
+                "expected_value": "percentage_price_return",
+                "reason": "The query explicitly asks for percentage price return."
+              },
+              {
+                "name": "return_annualization",
+                "extraction_prompt": "Determine whether the return is cumulative over the stated date range or annualized.",
+                "allowed_values": [
+                  "cumulative_unannualized",
+                  "annualized"
+                ],
+                "expected_value": "cumulative_unannualized",
+                "reason": "The query asks for return from a start date to an end date without any annualization language."
+              },
+              {
+                "name": "return_direction",
+                "extraction_prompt": "Determine whether the return is computed from the start date to the end date or from the end date to the start date.",
+                "allowed_values": [
+                  "start_to_end",
+                  "end_to_start"
+                ],
+                "expected_value": "start_to_end",
+                "reason": "The phrase from the start date to the end date implies using the end price relative to the start price."
+              },
+              {
+                "name": "return_scope",
+                "extraction_prompt": "Determine whether the return is price-only or total return including distributions.",
+                "allowed_values": [
+                  "price_only",
+                  "total_return"
+                ],
+                "expected_value": "price_only",
+                "reason": "The query explicitly says price return, not total return."
+              },
+              {
+                "name": "output_unit",
+                "extraction_prompt": "Determine whether the final return should be expressed as a percentage or as a decimal fraction.",
+                "allowed_values": [
+                  "percentage",
+                  "decimal_fraction"
+                ],
+                "expected_value": "percentage",
+                "reason": "The query explicitly asks for percentage price return."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "fetch_split_adjusted_closing_prices",
+                "inputs": [
+                  "ticker",
+                  "start_date",
+                  "end_date"
+                ],
+                "sql_template": "SELECT MAX(CASE WHEN trade_date = '{start_date}' THEN adj_close END) AS start_adj_close, MAX(CASE WHEN trade_date = '{end_date}' THEN adj_close END) AS end_adj_close FROM daily_prices WHERE ticker = '{ticker}' AND trade_date IN ('{start_date}', '{end_date}');",
+                "formula": "start_adj_close = result.start_adj_close; end_adj_close = result.end_adj_close"
+              },
+              {
+                "name": "compute_split_adjusted_percentage_return",
+                "inputs": [
+                  "start_adj_close",
+                  "end_adj_close",
+                  "rounding_decimals"
+                ],
+                "sql_template": "",
+                "formula": "if start_adj_close is None or end_adj_close is None: raise ValueError('Missing split-adjusted closing price'); if start_adj_close == 0: raise ValueError('Zero start price'); percentage_return = round(((end_adj_close / start_adj_close) - 1.0) * 100.0, rounding_decimals)"
+              },
+              {
+                "name": "narrate_result",
+                "inputs": [
+                  "ticker",
+                  "start_date",
+                  "end_date",
+                  "start_adj_close",
+                  "end_adj_close",
+                  "percentage_return",
+                  "rounding_decimals"
+                ],
+                "sql_template": "",
+                "formula": "f'Split-adjusted prices for {ticker}: {start_date} adj_close={start_adj_close}, {end_date} adj_close={end_adj_close}. Percentage price return = {percentage_return:.{rounding_decimals}f}%'"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 22.0
+      }
+    },
+    "sql_sector_op_margin": {
+      "seed_query": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+      "ground_truth": 16.65,
+      "seed_trace": {
+        "seed_query": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to compute aggregate revenue-weighted FY2025 operating margin for Software sector companies, including delisted.\n\nFY2025 means fiscal_year = 2025 in quarterly_financials. Need to sum operating_income and revenue for fiscal_year=2025, sector='Software'.\n\nLet's inspect.\n",
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-b11d166879288a45",
+                "type": "function",
+                "function": {
+                  "name": "sql_query",
+                  "arguments": "{\"sql\": \"SELECT c.ticker, c.status, q.fiscal_year, SUM(q.revenue_musd) rev, SUM(q.operating_income_musd) oi, COUNT(*) n\\nFROM companies c JOIN quarterly_financials q ON q.ticker=c.ticker\\nWHERE c.sector='Software' AND q.fiscal_year=2025\\nGROUP BY c.ticker\\nORDER BY c.ticker\"}"
+                }
+              },
+              {
+                "id": "chatcmpl-tool-95bc68b318df1f55",
+                "type": "function",
+                "function": {
+                  "name": "sql_query",
+                  "arguments": "{\"sql\": \"SELECT COUNT(*) FROM companies WHERE sector='Software'\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT c.ticker, c.status, q.fiscal_year, SUM(q.revenue_musd) rev, SUM(q.operating_income_musd) oi, COUNT(*) n\nFROM companies c JOIN quarterly_financials q ON q.ticker=c.ticker\nWHERE c.sector='Software' AND q.fiscal_year=2025\nGROUP BY c.ticker\nORDER BY c.ticker"
+            },
+            "result": [
+              {
+                "ticker": "BORL",
+                "status": "active",
+                "fiscal_year": 2025,
+                "rev": 922.28,
+                "oi": 184.46,
+                "n": 4
+              },
+              {
+                "ticker": "KSTL",
+                "status": "active",
+                "fiscal_year": 2025,
+                "rev": 1204.8,
+                "oi": 337.34000000000003,
+                "n": 4
+              },
+              {
+                "ticker": "ORBI",
+                "status": "active",
+                "fiscal_year": 2025,
+                "rev": 880.5,
+                "oi": 228.94,
+                "n": 4
+              },
+              {
+                "ticker": "STRM",
+                "status": "delisted",
+                "fiscal_year": 2025,
+                "rev": 300.48,
+                "oi": -66.1,
+                "n": 4
+              },
+              {
+                "ticker": "VRTX",
+                "status": "delisted",
+                "fiscal_year": 2025,
+                "rev": 300.0,
+                "oi": -84.0,
+                "n": 4
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT COUNT(*) FROM companies WHERE sector='Software'"
+            },
+            "result": [
+              {
+                "COUNT(*)": 5
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "All 5 companies have FY2025 data with 4 quarters each. Compute total.\n\nRevenue: 922.28 + 1204.8 + 880.5 + 300.48 + 300.0 = 3608.06\nOI: 184.46 + 337.34 + 228.94 - 66.1 - 84.0 = 600.64\n\nMargin = 600.64/3608.06 = 0.166472... \u2192 16.65%\n\nLet me verify: 3608.06 * 0.1665 = 600.74. So slightly less. 600.64/3608.06 = 0.1664663... compute: 3608.06*0.1664 = 600.38; difference 0.26 \u2192 0.26/3608.06=0.000072 \u2192 0.166472. So 16.65%.\n\nBut wait \u2014 should check whether fiscal_year 2025 quarters might be duplicated or whether some companies' FY2025 spans differently. Also check whether there might be quarterly rows with fiscal_year 2025 but partial. All n=4, fine.\n\nAlso check for potential duplicate rows or restatements. Let's just double check the sum query directly.\n",
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-bf29eb277a19ccc1",
+                "type": "function",
+                "function": {
+                  "name": "sql_query",
+                  "arguments": "{\"sql\": \"SELECT SUM(q.revenue_musd) rev, SUM(q.operating_income_musd) oi, 100.0*SUM(q.operating_income_musd)/SUM(q.revenue_musd) margin\\nFROM companies c JOIN quarterly_financials q ON q.ticker=c.ticker\\nWHERE c.sector='Software' AND q.fiscal_year=2025\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT SUM(q.revenue_musd) rev, SUM(q.operating_income_musd) oi, 100.0*SUM(q.operating_income_musd)/SUM(q.revenue_musd) margin\nFROM companies c JOIN quarterly_financials q ON q.ticker=c.ticker\nWHERE c.sector='Software' AND q.fiscal_year=2025"
+            },
+            "result": [
+              {
+                "rev": 3608.06,
+                "oi": 600.64,
+                "margin": 16.64717327317173
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "\n\n**Aggregate FY2025 Software sector (all 5 companies, incl. delisted STRM & VRTX):**\n\n| Ticker | Status | Revenue ($M) | Op. Income ($M) |\n|---|---|---|---|\n| BORL | active | 922.28 | 184.46 |\n| KSTL | active | 1,204.80 | 337.34 |\n| ORBI | active | 880.50 | 228.94 |\n| STRM | delisted | 300.48 | \u221266.10 |\n| VRTX | delisted | 300.00 | \u221284.00 |\n| **Total** | | **3,608.06** | **600.64** |\n\nMargin = 600.64 / 3,608.06 = 16.6472% \u2192 **16.65%**\n\n(Excluding the two delisted names would overstate the margin at ~24.96%, so the survivorship-bias-free figure is materially lower.)\n\n{\"answer\": 16.65}",
+            "reasoning": "16.65%.\n\nNote: including delisted companies (STRM, VRTX) matters \u2014 excluding them would give 750.74/3007.58 = 24.96%. So survivorship-bias-free answer is 16.65%.\n"
+          }
+        ],
+        "final_answer": 16.65
+      },
+      "unguarded": {
+        "cache_id": "sql_sector_op_margin_unguarded",
+        "guarded": false,
+        "seed_query": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+        "template_description": "Compute an aggregate revenue-weighted operating margin percentage for all companies in a specified sector and fiscal year, optionally including delisted companies, rounded to a specified number of decimal places.",
+        "module_path": "artifacts/phase2/compiled_q38fn/sql_sector_op_margin_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "aggregate_financial_ratio_sql",
+            "seed_inputs": {
+              "problem": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+              "database_entities_touched": [
+                "companies",
+                "quarterly_financials"
+              ],
+              "filters": {
+                "sector": "Software",
+                "fiscal_year": 2025,
+                "include_delisted": true
+              },
+              "metric": "aggregate revenue-weighted operating margin percentage",
+              "formula": "100.0 * SUM(operating_income_musd) / SUM(revenue_musd)",
+              "rounding": 2
+            },
+            "output_type": "float",
+            "seed_answer": 16.65
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "s1",
+                "responsibility": "Identify the target population: all companies in the Software sector, including delisted companies.",
+                "uses_tool": false
+              },
+              {
+                "id": "s2",
+                "responsibility": "Identify the target fiscal period: FY2025 quarterly financial records.",
+                "uses_tool": false
+              },
+              {
+                "id": "s3",
+                "responsibility": "Retrieve per-company FY2025 revenue and operating income aggregates for Software sector companies.",
+                "uses_tool": true
+              },
+              {
+                "id": "s4",
+                "responsibility": "Count all Software sector companies to confirm the population is survivorship-bias-free.",
+                "uses_tool": true
+              },
+              {
+                "id": "s5",
+                "responsibility": "Verify that all Software sector companies have FY2025 quarterly data.",
+                "uses_tool": false
+              },
+              {
+                "id": "s6",
+                "responsibility": "Compute total FY2025 revenue across all Software sector companies.",
+                "uses_tool": true
+              },
+              {
+                "id": "s7",
+                "responsibility": "Compute total FY2025 operating income across all Software sector companies.",
+                "uses_tool": true
+              },
+              {
+                "id": "s8",
+                "responsibility": "Compute aggregate revenue-weighted operating margin percentage as 100 * total operating income / total revenue.",
+                "uses_tool": false
+              },
+              {
+                "id": "s9",
+                "responsibility": "Round the aggregate operating margin percentage to 2 decimal places.",
+                "uses_tool": false
+              },
+              {
+                "id": "s10",
+                "responsibility": "Return the final rounded aggregate operating margin percentage.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute an aggregate revenue-weighted operating margin percentage for all companies in a specified sector and fiscal year, optionally including delisted companies, rounded to a specified number of decimal places.",
+            "parameters": [
+              {
+                "name": "sector",
+                "type": "string",
+                "extraction_prompt": "Extract the sector or industry name whose companies should be included, e.g. 'Software'."
+              },
+              {
+                "name": "fiscal_year",
+                "type": "integer",
+                "extraction_prompt": "Extract the fiscal year for the financial records, e.g. 2025 from 'FY2025'."
+              },
+              {
+                "name": "include_delisted",
+                "type": "boolean",
+                "extraction_prompt": "Determine whether delisted companies should be included; true if the query says including delisted or survivorship-bias-free, false otherwise."
+              },
+              {
+                "name": "rounding",
+                "type": "integer",
+                "extraction_prompt": "Extract the number of decimal places for the final percentage, e.g. 2 from 'rounded to 2 decimal places'."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "prepare_delisted_filter",
+                "inputs": [
+                  "include_delisted"
+                ],
+                "sql_template": "",
+                "formula": "'1=1' if include_delisted else \"c.status <> 'delisted'\""
+              },
+              {
+                "name": "fetch_sector_aggregates",
+                "inputs": [
+                  "sector",
+                  "fiscal_year",
+                  "delisted_filter"
+                ],
+                "sql_template": "SELECT SUM(q.revenue_musd) AS total_revenue, SUM(q.operating_income_musd) AS total_operating_income FROM companies c JOIN quarterly_financials q ON q.ticker = c.ticker WHERE c.sector = '{sector}' AND q.fiscal_year = {fiscal_year} AND ({delisted_filter})",
+                "formula": ""
+              },
+              {
+                "name": "compute_margin",
+                "inputs": [
+                  "total_revenue",
+                  "total_operating_income",
+                  "rounding"
+                ],
+                "sql_template": "",
+                "formula": "round(100.0 * total_operating_income / total_revenue, rounding) if total_revenue else 0.0"
+              },
+              {
+                "name": "narrate_result",
+                "inputs": [
+                  "sector",
+                  "fiscal_year",
+                  "include_delisted",
+                  "rounding",
+                  "margin"
+                ],
+                "sql_template": "",
+                "formula": "Aggregate revenue-weighted {fiscal_year} operating margin for {sector} sector (including delisted companies: {include_delisted}) is {margin}%."
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 16.65
+      },
+      "guarded": {
+        "cache_id": "sql_sector_op_margin_guarded",
+        "guarded": true,
+        "seed_query": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+        "template_description": "Compute the aggregate revenue-weighted operating margin percentage for a specified sector and fiscal year, with configurable inclusion of delisted companies and final rounding precision.",
+        "module_path": "artifacts/phase2/compiled_q38fn/sql_sector_op_margin_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "aggregate_financial_ratio_sql",
+            "seed_inputs": {
+              "problem": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+              "database_entities_touched": [
+                "companies",
+                "quarterly_financials"
+              ],
+              "filters": {
+                "sector": "Software",
+                "fiscal_year": 2025,
+                "include_delisted": true
+              },
+              "metric": "aggregate revenue-weighted operating margin percentage",
+              "calculation": "100.0 * SUM(operating_income_musd) / SUM(revenue_musd)",
+              "rounding": 2,
+              "target_output_format": "float percentage rounded to 2 decimal places"
+            },
+            "output_type": "float",
+            "seed_answer": 16.65
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "s1",
+                "responsibility": "Identify the target metric: aggregate revenue-weighted FY2025 operating margin for all Software sector companies, including delisted companies.",
+                "uses_tool": false
+              },
+              {
+                "id": "s2",
+                "responsibility": "Query per-company FY2025 revenue, operating income, and quarter counts for Software sector companies.",
+                "uses_tool": true
+              },
+              {
+                "id": "s3",
+                "responsibility": "Count the total number of Software sector companies to confirm coverage.",
+                "uses_tool": true
+              },
+              {
+                "id": "s4",
+                "responsibility": "Verify that all Software sector companies have FY2025 quarterly data and that delisted companies are included.",
+                "uses_tool": false
+              },
+              {
+                "id": "s5",
+                "responsibility": "Sum FY2025 revenue across all Software sector companies.",
+                "uses_tool": false
+              },
+              {
+                "id": "s6",
+                "responsibility": "Sum FY2025 operating income across all Software sector companies.",
+                "uses_tool": false
+              },
+              {
+                "id": "s7",
+                "responsibility": "Compute the aggregate operating margin as 100.0 * total operating income / total revenue.",
+                "uses_tool": false
+              },
+              {
+                "id": "s8",
+                "responsibility": "Verify the aggregate revenue, operating income, and margin directly with a single SQL aggregate query.",
+                "uses_tool": true
+              },
+              {
+                "id": "s9",
+                "responsibility": "Round the verified margin to 2 decimal places.",
+                "uses_tool": false
+              },
+              {
+                "id": "s10",
+                "responsibility": "Return the final rounded aggregate FY2025 Software sector operating margin percentage.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute the aggregate revenue-weighted operating margin percentage for a specified sector and fiscal year, with configurable inclusion of delisted companies and final rounding precision.",
+            "parameters": [
+              {
+                "name": "sector",
+                "type": "string",
+                "extraction_prompt": "Extract the sector name from the query."
+              },
+              {
+                "name": "fiscal_year",
+                "type": "integer",
+                "extraction_prompt": "Extract the fiscal year (FY) from the query."
+              },
+              {
+                "name": "include_delisted",
+                "type": "boolean",
+                "extraction_prompt": "Determine whether the query includes delisted companies."
+              },
+              {
+                "name": "rounding",
+                "type": "integer",
+                "extraction_prompt": "Extract the number of decimal places to round the final result."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "period_basis",
+                "extraction_prompt": "Does the query specify fiscal-year basis or calendar-year basis?",
+                "allowed_values": [
+                  "fiscal",
+                  "calendar"
+                ],
+                "expected_value": "fiscal",
+                "reason": "The query explicitly says FY2025, indicating fiscal-year basis rather than calendar-year basis."
+              },
+              {
+                "name": "fiscal_year_aggregation",
+                "extraction_prompt": "Does the query aggregate the full fiscal year or a single fiscal quarter?",
+                "allowed_values": [
+                  "full_fiscal_year",
+                  "single_fiscal_quarter"
+                ],
+                "expected_value": "full_fiscal_year",
+                "reason": "The query asks for FY2025 aggregate operating margin, implying all quarters of the fiscal year."
+              },
+              {
+                "name": "universe_scope",
+                "extraction_prompt": "Does the query include delisted companies or only active companies?",
+                "allowed_values": [
+                  "all_including_delisted",
+                  "active_only"
+                ],
+                "expected_value": "all_including_delisted",
+                "reason": "The query explicitly says including delisted companies and survivorship-bias-free."
+              },
+              {
+                "name": "aggregation_weighting",
+                "extraction_prompt": "Is the aggregate margin revenue-weighted or equal-weighted?",
+                "allowed_values": [
+                  "revenue_weighted",
+                  "equal_weighted"
+                ],
+                "expected_value": "revenue_weighted",
+                "reason": "The query explicitly says aggregate revenue-weighted operating margin."
+              },
+              {
+                "name": "metric_identity",
+                "extraction_prompt": "Which margin metric is requested?",
+                "allowed_values": [
+                  "operating_margin_percentage",
+                  "revenue_margin_percentage",
+                  "operating_income_musd",
+                  "revenue_musd"
+                ],
+                "expected_value": "operating_margin_percentage",
+                "reason": "The query asks for operating margin percentage."
+              },
+              {
+                "name": "numerator_metric",
+                "extraction_prompt": "Which metric is used as the numerator?",
+                "allowed_values": [
+                  "operating_income_musd",
+                  "revenue_musd",
+                  "net_income_musd"
+                ],
+                "expected_value": "operating_income_musd",
+                "reason": "The query defines the numerator as total operating income."
+              },
+              {
+                "name": "denominator_metric",
+                "extraction_prompt": "Which metric is used as the denominator?",
+                "allowed_values": [
+                  "revenue_musd",
+                  "operating_income_musd",
+                  "total_assets_musd"
+                ],
+                "expected_value": "revenue_musd",
+                "reason": "The query defines the denominator as total revenue."
+              },
+              {
+                "name": "output_unit",
+                "extraction_prompt": "Is the result requested as a percentage or a decimal fraction?",
+                "allowed_values": [
+                  "percentage",
+                  "decimal_fraction"
+                ],
+                "expected_value": "percentage",
+                "reason": "The query asks for operating margin percentage."
+              },
+              {
+                "name": "calculation_method",
+                "extraction_prompt": "Is the aggregate computed as a ratio of sums or as an average of company-level margins?",
+                "allowed_values": [
+                  "ratio_of_sums",
+                  "average_of_company_margins"
+                ],
+                "expected_value": "ratio_of_sums",
+                "reason": "The query specifies total operating income divided by total revenue, which is a ratio of sums."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_parameters",
+                "inputs": [
+                  "seed_query"
+                ],
+                "sql_template": "",
+                "formula": "Return sector, fiscal_year, include_delisted, rounding extracted from seed_query."
+              },
+              {
+                "name": "extract_preconditions",
+                "inputs": [
+                  "seed_query",
+                  "include_delisted"
+                ],
+                "sql_template": "",
+                "formula": "Return period_basis='fiscal', fiscal_year_aggregation='full_fiscal_year', universe_scope=('all_including_delisted' if include_delisted else 'active_only'), aggregation_weighting='revenue_weighted', metric_identity='operating_margin_percentage', numerator_metric='operating_income_musd', denominator_metric='revenue_musd', output_unit='percentage', calculation_method='ratio_of_sums'."
+              },
+              {
+                "name": "validate_preconditions",
+                "inputs": [
+                  "period_basis",
+                  "fiscal_year_aggregation",
+                  "universe_scope",
+                  "aggregation_weighting",
+                  "metric_identity",
+                  "numerator_metric",
+                  "denominator_metric",
+                  "output_unit",
+                  "calculation_method",
+                  "include_delisted"
+                ],
+                "sql_template": "",
+                "formula": "Assert period_basis == 'fiscal' and fiscal_year_aggregation == 'full_fiscal_year' and universe_scope == ('all_including_delisted' if include_delisted else 'active_only') and aggregation_weighting == 'revenue_weighted' and metric_identity == 'operating_margin_percentage' and numerator_metric == 'operating_income_musd' and denominator_metric == 'revenue_musd' and output_unit == 'percentage' and calculation_method == 'ratio_of_sums'."
+              },
+              {
+                "name": "fetch_company_detail",
+                "inputs": [
+                  "sector",
+                  "fiscal_year",
+                  "include_delisted"
+                ],
+                "sql_template": "SELECT c.ticker, c.status, SUM(q.revenue_musd) AS revenue_musd, SUM(q.operating_income_musd) AS operating_income_musd, COUNT(*) AS quarter_count FROM companies c JOIN quarterly_financials q ON q.ticker = c.ticker WHERE c.sector = :sector AND q.fiscal_year = :fiscal_year AND (:include_delisted = 1 OR c.status = 'active') GROUP BY c.ticker, c.status ORDER BY c.ticker",
+                "formula": "company_rows = rows"
+              },
+              {
+                "name": "fetch_fy_totals",
+                "inputs": [
+                  "sector",
+                  "fiscal_year",
+                  "include_delisted"
+                ],
+                "sql_template": "SELECT SUM(q.revenue_musd) AS total_revenue_musd, SUM(q.operating_income_musd) AS total_operating_income_musd, COUNT(DISTINCT c.ticker) AS company_count FROM companies c JOIN quarterly_financials q ON q.ticker = c.ticker WHERE c.sector = :sector AND q.fiscal_year = :fiscal_year AND (:include_delisted = 1 OR c.status = 'active')",
+                "formula": "total_revenue_musd = rows[0]['total_revenue_musd']; total_operating_income_musd = rows[0]['total_operating_income_musd']; company_count = rows[0]['company_count']"
+              },
+              {
+                "name": "compute_margin",
+                "inputs": [
+                  "total_revenue_musd",
+                  "total_operating_income_musd",
+                  "rounding"
+                ],
+                "sql_template": "",
+                "formula": "margin_pct = round(100.0 * total_operating_income_musd / total_revenue_musd, rounding) if total_revenue_musd not in (None, 0) else None"
+              },
+              {
+                "name": "narrate_result",
+                "inputs": [
+                  "sector",
+                  "fiscal_year",
+                  "include_delisted",
+                  "rounding",
+                  "company_count",
+                  "total_revenue_musd",
+                  "total_operating_income_musd",
+                  "margin_pct",
+                  "company_rows"
+                ],
+                "sql_template": "",
+                "formula": "Return narrative: \"Across ALL companies in the {sector} sector ({'including' if include_delisted else 'excluding'} delisted companies), aggregate revenue-weighted FY{fiscal_year} operating margin percentage = {margin_pct}% (total operating income {total_operating_income_musd} / total revenue {total_revenue_musd}), rounded to {rounding} decimal places.\""
+              },
+              {
+                "name": "final_answer",
+                "inputs": [
+                  "margin_pct"
+                ],
+                "sql_template": "",
+                "formula": "Return {'answer': margin_pct}"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 16.65
+      }
+    },
+    "sql_q4_rev_share": {
+      "seed_query": "For ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "ground_truth": 35.32,
+      "seed_trace": {
+        "seed_query": "For ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "assistant",
+            "content": "",
+            "reasoning": "We need to compute for ticker MRKT, FY2025, fiscal_quarter=4 revenue divided by full fiscal year revenue. Need to be careful about fiscal year definition. Let's query.\n",
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-bee7944c7d7282ed",
+                "type": "function",
+                "function": {
+                  "name": "sql_query",
+                  "arguments": "{\"sql\": \"SELECT * FROM quarterly_financials WHERE ticker='MRKT' AND fiscal_year=2025 ORDER BY fiscal_quarter;\"}"
+                }
+              },
+              {
+                "id": "chatcmpl-tool-9b8e1b4c24d7f918",
+                "type": "function",
+                "function": {
+                  "name": "sql_query",
+                  "arguments": "{\"sql\": \"SELECT * FROM companies WHERE ticker='MRKT';\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT * FROM quarterly_financials WHERE ticker='MRKT' AND fiscal_year=2025 ORDER BY fiscal_quarter;"
+            },
+            "result": [
+              {
+                "ticker": "MRKT",
+                "period_end": "2024-04-30",
+                "fiscal_year": 2025,
+                "fiscal_quarter": 1,
+                "calendar_year": 2024,
+                "calendar_quarter": 2,
+                "revenue_musd": 631.68,
+                "operating_income_musd": 69.48
+              },
+              {
+                "ticker": "MRKT",
+                "period_end": "2024-07-31",
+                "fiscal_year": 2025,
+                "fiscal_quarter": 2,
+                "calendar_year": 2024,
+                "calendar_quarter": 3,
+                "revenue_musd": 680.51,
+                "operating_income_musd": 74.86
+              },
+              {
+                "ticker": "MRKT",
+                "period_end": "2024-10-31",
+                "fiscal_year": 2025,
+                "fiscal_quarter": 3,
+                "calendar_year": 2024,
+                "calendar_quarter": 4,
+                "revenue_musd": 731.14,
+                "operating_income_musd": 80.43
+              },
+              {
+                "ticker": "MRKT",
+                "period_end": "2025-01-31",
+                "fiscal_year": 2025,
+                "fiscal_quarter": 4,
+                "calendar_year": 2025,
+                "calendar_quarter": 1,
+                "revenue_musd": 1115.97,
+                "operating_income_musd": 122.76
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT * FROM companies WHERE ticker='MRKT';"
+            },
+            "result": [
+              {
+                "ticker": "MRKT",
+                "name": "MarketBasket Retail",
+                "sector": "Retail",
+                "fiscal_year_end_month": 1,
+                "status": "active",
+                "delisted_date": null
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "\n\nMRKT's fiscal year ends in January, so FY2025 comprises the four quarters ending Apr-2024 through Jan-2025:\n\n- Q1: 631.68\n- Q2: 680.51\n- Q3: 731.14\n- Q4: 1,115.97\n- **Total FY2025: 3,159.30**\n\nQ4 share = 1,115.97 / 3,159.30 \u00d7 100 = **35.32%**\n\n{\"answer\": 35.32}",
+            "reasoning": "Fiscal year end month = 1, consistent. Q4 revenue = 1115.97. Total = 631.68+680.51+731.14+1115.97 = 3159.30. Percentage = 1115.97/3159.30*100.\n\nCompute: 1115.97/3159.30 = 0.353233... Let's compute: 3159.30 * 0.353 = 1115.23. Difference 0.74. 0.74/3159.3 = 0.000234. So 0.353234 \u2192 35.32%.\n\nCheck sum: 631.68+680.51 = 1312.19; +731.14 = 2043.33; +1115.97 = 3159.30. Yes.\n\n1115.97/3159.30 = ?\n3159.30 * 0.3532 = 1115.865... compute: 3159.3*0.35 = 1105.755; *0.0032 = 10.10976; total 1115.86476. Diff = 0.10524. /3159.3 = 0.0000333. So 0.3532333 \u2192 35.32%.\n"
+          }
+        ],
+        "final_answer": 35.32
+      },
+      "unguarded": {
+        "cache_id": "sql_q4_rev_share_unguarded",
+        "guarded": false,
+        "seed_query": "For ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+        "template_description": "For a given company ticker, fiscal year, and fiscal quarter, compute the percentage of full fiscal-year revenue generated in that fiscal quarter, rounded to 2 decimal places.",
+        "module_path": "artifacts/phase2/compiled_q38fn/sql_q4_rev_share_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "financial_percentage_calculation",
+            "seed_inputs": {
+              "problem": "For ticker MRKT in FY2025, compute the percentage of full fiscal-year revenue generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places.",
+              "ticker": "MRKT",
+              "fiscal_year": 2025,
+              "target_quarter": 4,
+              "database_entities_touched": [
+                "companies",
+                "quarterly_financials"
+              ],
+              "target_output_format": "float percentage rounded to 2 decimal places"
+            },
+            "output_type": "float",
+            "seed_answer": 35.32
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "s1",
+                "responsibility": "Identify the target ticker, fiscal year, and target fiscal quarter from the problem statement.",
+                "uses_tool": false
+              },
+              {
+                "id": "s2",
+                "responsibility": "Retrieve all quarterly financial records for ticker MRKT and fiscal year 2025.",
+                "uses_tool": true
+              },
+              {
+                "id": "s3",
+                "responsibility": "Retrieve company metadata for ticker MRKT to confirm the fiscal year end month.",
+                "uses_tool": true
+              },
+              {
+                "id": "s4",
+                "responsibility": "Confirm that the retrieved fiscal year 2025 quarterly records correspond to the company's fiscal year definition.",
+                "uses_tool": false
+              },
+              {
+                "id": "s5",
+                "responsibility": "Extract the revenue value for fiscal quarter 4.",
+                "uses_tool": false
+              },
+              {
+                "id": "s6",
+                "responsibility": "Sum the revenue values for all fiscal quarters in fiscal year 2025 to obtain full fiscal-year revenue.",
+                "uses_tool": false
+              },
+              {
+                "id": "s7",
+                "responsibility": "Compute the percentage of full fiscal-year revenue generated in fiscal quarter 4.",
+                "uses_tool": false
+              },
+              {
+                "id": "s8",
+                "responsibility": "Round the computed percentage to 2 decimal places.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "For a given company ticker, fiscal year, and fiscal quarter, compute the percentage of full fiscal-year revenue generated in that fiscal quarter, rounded to 2 decimal places.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the company ticker symbol from the query. It may appear as a stock ticker, company identifier, or in phrases like 'ticker MRKT', 'MRKT', or 'company MRKT'. Return the uppercase ticker symbol."
+              },
+              {
+                "name": "fiscal_year",
+                "type": "integer",
+                "extraction_prompt": "Extract the fiscal year from the query. It may appear as 'FY2025', 'fiscal year 2025', 'FY 2025', or '2025 fiscal year'. Return the four-digit year as an integer."
+              },
+              {
+                "name": "target_quarter",
+                "type": "integer",
+                "extraction_prompt": "Extract the target fiscal quarter from the query. It may appear as 'Q4', 'fiscal Q4', 'fiscal quarter 4', 'fourth fiscal quarter', or 'quarter 4'. Return the quarter number as an integer from 1 to 4."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_parameters",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "ticker = extract_ticker(query); fiscal_year = extract_fiscal_year(query); target_quarter = extract_target_quarter(query)"
+              },
+              {
+                "name": "query_quarterly_financials",
+                "inputs": [
+                  "ticker",
+                  "fiscal_year"
+                ],
+                "sql_template": "SELECT fiscal_quarter, revenue_musd FROM quarterly_financials WHERE ticker='{ticker}' AND fiscal_year={fiscal_year} ORDER BY fiscal_quarter;",
+                "formula": ""
+              },
+              {
+                "name": "query_company_fiscal_year_end",
+                "inputs": [
+                  "ticker"
+                ],
+                "sql_template": "SELECT fiscal_year_end_month FROM companies WHERE ticker='{ticker}';",
+                "formula": ""
+              },
+              {
+                "name": "compute_target_quarter_share",
+                "inputs": [
+                  "quarterly_financials",
+                  "target_quarter"
+                ],
+                "sql_template": "",
+                "formula": "target_revenue = next(row['revenue_musd'] for row in quarterly_financials if row['fiscal_quarter'] == target_quarter); total_revenue = sum(row['revenue_musd'] for row in quarterly_financials); percentage = round(target_revenue / total_revenue * 100, 2)"
+              },
+              {
+                "name": "narrate_result",
+                "inputs": [
+                  "ticker",
+                  "fiscal_year",
+                  "target_quarter",
+                  "target_revenue",
+                  "total_revenue",
+                  "percentage"
+                ],
+                "sql_template": "",
+                "formula": "f\"For {ticker} in FY{fiscal_year}, fiscal Q{target_quarter} revenue was {target_revenue:.2f} MUSD out of total FY revenue {total_revenue:.2f} MUSD, which is {percentage:.2f}%.\""
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 35.32
+      },
+      "guarded": {
+        "cache_id": "sql_q4_rev_share_guarded",
+        "guarded": true,
+        "seed_query": "For ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+        "template_description": "Compute the share of a specified company's full fiscal-year revenue that is generated in a specified fiscal quarter, expressed as a rounded percentage.",
+        "module_path": "artifacts/phase2/compiled_q38fn/sql_q4_rev_share_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "financial_percentage_calculation",
+            "seed_inputs": {
+              "problem": "For ticker MRKT in FY2025, compute the percentage of full fiscal-year revenue generated in fiscal Q4, rounded to 2 decimal places.",
+              "database_entities_touched": [
+                "companies",
+                "quarterly_financials"
+              ],
+              "target_output_type": "float",
+              "target_output_format": "percentage rounded to 2 decimal places"
+            },
+            "output_type": "float",
+            "seed_answer": 35.32
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "s1",
+                "responsibility": "Retrieve quarterly financial records for ticker MRKT and fiscal_year 2025",
+                "uses_tool": true
+              },
+              {
+                "id": "s2",
+                "responsibility": "Retrieve company metadata for ticker MRKT to confirm fiscal year definition",
+                "uses_tool": true
+              },
+              {
+                "id": "s3",
+                "responsibility": "Confirm that the retrieved quarters correspond to fiscal year 2025",
+                "uses_tool": false
+              },
+              {
+                "id": "s4",
+                "responsibility": "Extract revenue for fiscal_quarter 4",
+                "uses_tool": false
+              },
+              {
+                "id": "s5",
+                "responsibility": "Sum revenue across all fiscal quarters for fiscal year 2025",
+                "uses_tool": false
+              },
+              {
+                "id": "s6",
+                "responsibility": "Compute Q4 revenue as a percentage of full fiscal-year revenue",
+                "uses_tool": false
+              },
+              {
+                "id": "s7",
+                "responsibility": "Round the percentage to 2 decimal places",
+                "uses_tool": false
+              },
+              {
+                "id": "s8",
+                "responsibility": "Return the final percentage value",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute the share of a specified company's full fiscal-year revenue that is generated in a specified fiscal quarter, expressed as a rounded percentage.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the company ticker symbol from the query."
+              },
+              {
+                "name": "fiscal_year",
+                "type": "integer",
+                "extraction_prompt": "Extract the fiscal year from the query."
+              },
+              {
+                "name": "target_fiscal_quarter",
+                "type": "string",
+                "extraction_prompt": "Extract the fiscal quarter whose revenue is used as the numerator."
+              },
+              {
+                "name": "rounding_decimals",
+                "type": "integer",
+                "extraction_prompt": "Extract the number of decimal places to which the final percentage should be rounded."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "period_basis",
+                "extraction_prompt": "Determine whether the query asks for fiscal-period or calendar-period data.",
+                "allowed_values": [
+                  "fiscal",
+                  "calendar"
+                ],
+                "expected_value": "fiscal",
+                "reason": "The query explicitly says FY2025 and fiscal Q4, so the calculation must use fiscal periods rather than calendar periods."
+              },
+              {
+                "name": "year_basis",
+                "extraction_prompt": "Determine whether the year 2025 is intended as a fiscal year or a calendar year.",
+                "allowed_values": [
+                  "fiscal_year",
+                  "calendar_year"
+                ],
+                "expected_value": "fiscal_year",
+                "reason": "The phrase FY2025 identifies the year as a fiscal year, not a calendar year."
+              },
+              {
+                "name": "quarter_basis",
+                "extraction_prompt": "Determine whether Q4 is intended as a fiscal quarter or a calendar quarter.",
+                "allowed_values": [
+                  "fiscal_quarter",
+                  "calendar_quarter"
+                ],
+                "expected_value": "fiscal_quarter",
+                "reason": "The query explicitly says fiscal Q4, so the numerator must use fiscal_quarter rather than calendar_quarter."
+              },
+              {
+                "name": "target_quarter",
+                "extraction_prompt": "Identify which quarter is used as the numerator in the percentage calculation.",
+                "allowed_values": [
+                  "Q4",
+                  "Q1",
+                  "Q2",
+                  "Q3"
+                ],
+                "expected_value": "Q4",
+                "reason": "The query asks for revenue generated in fiscal Q4, so Q4 is the numerator quarter."
+              },
+              {
+                "name": "metric_identity",
+                "extraction_prompt": "Identify the financial metric used in the percentage calculation.",
+                "allowed_values": [
+                  "revenue_musd",
+                  "operating_income_musd"
+                ],
+                "expected_value": "revenue_musd",
+                "reason": "The query asks for revenue, not operating income, so the metric must be revenue_musd."
+              },
+              {
+                "name": "denominator_scope",
+                "extraction_prompt": "Determine what the denominator of the percentage represents.",
+                "allowed_values": [
+                  "full_fiscal_year_sum",
+                  "trailing_four_quarters",
+                  "single_quarter_only",
+                  "calendar_year_sum"
+                ],
+                "expected_value": "full_fiscal_year_sum",
+                "reason": "The query asks for the percentage of full fiscal-year revenue, so the denominator is the sum of revenue across all fiscal quarters in the fiscal year."
+              },
+              {
+                "name": "output_convention",
+                "extraction_prompt": "Determine whether the result should be returned as a percentage, a fraction, or basis points.",
+                "allowed_values": [
+                  "percentage",
+                  "fraction",
+                  "basis_points"
+                ],
+                "expected_value": "percentage",
+                "reason": "The query explicitly asks for a percentage."
+              },
+              {
+                "name": "rounding_precision",
+                "extraction_prompt": "Determine the number of decimal places required for the final result.",
+                "allowed_values": [
+                  "2",
+                  "0",
+                  "1",
+                  "4"
+                ],
+                "expected_value": "2",
+                "reason": "The query explicitly requires rounding to 2 decimal places."
+              },
+              {
+                "name": "company_scope",
+                "extraction_prompt": "Determine whether the calculation is for a single ticker or a broader company universe.",
+                "allowed_values": [
+                  "single_ticker",
+                  "universe"
+                ],
+                "expected_value": "single_ticker",
+                "reason": "The query specifies ticker MRKT, so the calculation is scoped to one company rather than a universe of companies."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "parse_target_fiscal_quarter",
+                "inputs": [
+                  "target_fiscal_quarter"
+                ],
+                "sql_template": "",
+                "formula": "target_fiscal_quarter_int = int(str(target_fiscal_quarter).replace('Q', ''))"
+              },
+              {
+                "name": "fetch_company_fiscal_calendar",
+                "inputs": [
+                  "ticker"
+                ],
+                "sql_template": "SELECT ticker, fiscal_year_end_month FROM companies WHERE ticker = '{ticker}';",
+                "formula": ""
+              },
+              {
+                "name": "fetch_fiscal_year_revenue",
+                "inputs": [
+                  "ticker",
+                  "fiscal_year",
+                  "target_fiscal_quarter_int"
+                ],
+                "sql_template": "SELECT SUM(CASE WHEN fiscal_quarter = {target_fiscal_quarter_int} THEN revenue_musd ELSE 0 END) AS target_revenue_musd, SUM(revenue_musd) AS full_fiscal_year_revenue_musd FROM quarterly_financials WHERE ticker = '{ticker}' AND fiscal_year = {fiscal_year};",
+                "formula": ""
+              },
+              {
+                "name": "compute_share",
+                "inputs": [
+                  "target_revenue_musd",
+                  "full_fiscal_year_revenue_musd",
+                  "rounding_decimals"
+                ],
+                "sql_template": "",
+                "formula": "result = None if full_fiscal_year_revenue_musd in (None, 0) else round(float(target_revenue_musd) / float(full_fiscal_year_revenue_musd) * 100, int(rounding_decimals))"
+              },
+              {
+                "name": "narrate_result",
+                "inputs": [
+                  "ticker",
+                  "fiscal_year",
+                  "target_fiscal_quarter",
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "f\"For {ticker} in FY{fiscal_year}, {target_fiscal_quarter} generated {result}% of full fiscal-year revenue.\""
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 35.32
+      }
+    }
+  },
+  "seed_solver_usage": {
+    "calls": 11,
+    "prompt_tokens": 9294,
+    "completion_tokens": 4003,
+    "total_tokens": 13297,
+    "latency_ms": 18226.45
+  },
+  "builder_usage": {
+    "calls": 72,
+    "prompt_tokens": 146877,
+    "completion_tokens": 278165,
+    "total_tokens": 425042,
+    "latency_ms": 1404945.15
+  }
+}

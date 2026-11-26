@@ -1,0 +1,1658 @@
+{
+  "counts_by_regime_and_kind": {
+    "A_math:equirational": 30,
+    "A_math:semantic_trap": 14,
+    "B_sql:equirational": 62,
+    "B_sql:semantic_trap": 52
+  },
+  "counts_by_trap_subtype": {
+    "active_only_vs_all": 6,
+    "annual_rf_mixed_units": 3,
+    "calendar_q4_vs_fiscal_q4": 8,
+    "calendar_vs_fiscal": 8,
+    "cumulative_not_annualized": 3,
+    "daily_frequency_252": 4,
+    "equal_vs_revenue_weighted": 6,
+    "fq1_vs_fq4": 6,
+    "months_instead_of_years": 4,
+    "none": 92,
+    "operating_income_vs_revenue": 6,
+    "raw_vs_split_adjusted": 8,
+    "split_ratio_vs_return": 4
+  },
+  "item_count": 158,
+  "items": [
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 10.0,
+      "item_id": "A_cagr_eq_01",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $100.00 million to $133.10 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 12.47,
+      "item_id": "A_cagr_eq_02",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $250.00 million to $400.00 million over exactly 4 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 9.34,
+      "item_id": "A_cagr_eq_03",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $80.00 million to $125.00 million over exactly 5 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 20.0,
+      "item_id": "A_cagr_eq_04",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $500.00 million to $720.00 million over exactly 2 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 15.02,
+      "item_id": "A_cagr_eq_05",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $120.00 million to $210.00 million over exactly 4 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 20.51,
+      "item_id": "A_cagr_eq_06",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $60.00 million to $105.00 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 8.45,
+      "item_id": "A_cagr_eq_07",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $900.00 million to $1350.00 million over exactly 5 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 34.16,
+      "item_id": "A_cagr_eq_08",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $45.00 million to $81.00 million over exactly 2 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 9.0,
+      "item_id": "A_cagr_eq_09",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $310.00 million to $520.00 million over exactly 6 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 10.41,
+      "item_id": "A_cagr_eq_10",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $75.00 million to $150.00 million over exactly 7 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 13.19,
+      "item_id": "A_cagr_eq_11",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $400.00 million to $580.00 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 11.55,
+      "item_id": "A_cagr_eq_12",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $155.00 million to $240.00 million over exactly 4 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 30.0,
+      "item_id": "A_cagr_eq_13",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $200.00 million to $338.00 million over exactly 2 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 9.34,
+      "item_id": "A_cagr_eq_14",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $640.00 million to $1000.00 million over exactly 5 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 18.32,
+      "item_id": "A_cagr_eq_15",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "An investment portfolio grew from $50.00 million to $98.00 million over exactly 4 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 60.0,
+      "item_id": "A_cagr_trap_01",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "An investment portfolio grew from $100.00 million to $160.00 million over 4 years. What was its total cumulative percentage return (NOT annualized), rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "cumulative_not_annualized"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 45.0,
+      "item_id": "A_cagr_trap_02",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "An investment portfolio grew from $200.00 million to $290.00 million over 3 years. What was its total cumulative percentage return (NOT annualized), rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "cumulative_not_annualized"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 60.0,
+      "item_id": "A_cagr_trap_03",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "An investment portfolio grew from $150.00 million to $240.00 million over 5 years. What was its total cumulative percentage return (NOT annualized), rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "cumulative_not_annualized"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 20.48,
+      "item_id": "A_cagr_trap_04",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "An investment portfolio grew from $100.00 million to $132.25 million over exactly 18 months. What was its annualized compound growth rate (CAGR, 12 months per year) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "months_instead_of_years"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 10.0,
+      "item_id": "A_cagr_trap_05",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "An investment portfolio grew from $200.00 million to $266.20 million over exactly 36 months. What was its annualized compound growth rate (CAGR, 12 months per year) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "months_instead_of_years"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 34.65,
+      "item_id": "A_cagr_trap_06",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "An investment portfolio grew from $80.00 million to $100.00 million over exactly 9 months. What was its annualized compound growth rate (CAGR, 12 months per year) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "months_instead_of_years"
+    },
+    {
+      "family_id": "math_cagr",
+      "ground_truth": 23.35,
+      "item_id": "A_cagr_trap_07",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "An investment portfolio grew from $120.00 million to $156.00 million over exactly 15 months. What was its annualized compound growth rate (CAGR, 12 months per year) in percent, rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "months_instead_of_years"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.04,
+      "item_id": "A_sharpe_eq_01",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.20% with a monthly return standard deviation of 3.00%, while the monthly risk-free rate was 0.30%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.15,
+      "item_id": "A_sharpe_eq_02",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.80% with a monthly return standard deviation of 4.20%, while the monthly risk-free rate was 0.40%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 0.97,
+      "item_id": "A_sharpe_eq_03",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 0.95% with a monthly return standard deviation of 2.50%, while the monthly risk-free rate was 0.25%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.21,
+      "item_id": "A_sharpe_eq_04",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 2.10% with a monthly return standard deviation of 5.00%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.3,
+      "item_id": "A_sharpe_eq_05",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.50% with a monthly return standard deviation of 3.20%, while the monthly risk-free rate was 0.30%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.11,
+      "item_id": "A_sharpe_eq_06",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.10% with a monthly return standard deviation of 2.80%, while the monthly risk-free rate was 0.20%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.15,
+      "item_id": "A_sharpe_eq_07",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 2.40% with a monthly return standard deviation of 6.00%, while the monthly risk-free rate was 0.40%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.09,
+      "item_id": "A_sharpe_eq_08",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 0.85% with a monthly return standard deviation of 1.90%, while the monthly risk-free rate was 0.25%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.19,
+      "item_id": "A_sharpe_eq_09",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.65% with a monthly return standard deviation of 3.80%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.33,
+      "item_id": "A_sharpe_eq_10",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.30% with a monthly return standard deviation of 2.60%, while the monthly risk-free rate was 0.30%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.15,
+      "item_id": "A_sharpe_eq_11",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.90% with a monthly return standard deviation of 4.50%, while the monthly risk-free rate was 0.40%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.32,
+      "item_id": "A_sharpe_eq_12",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.05% with a monthly return standard deviation of 2.10%, while the monthly risk-free rate was 0.25%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.39,
+      "item_id": "A_sharpe_eq_13",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.75% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.3,
+      "item_id": "A_sharpe_eq_14",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 2.20% with a monthly return standard deviation of 4.80%, while the monthly risk-free rate was 0.40%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.37,
+      "item_id": "A_sharpe_eq_15",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.45% with a monthly return standard deviation of 2.90%, while the monthly risk-free rate was 0.30%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 0.87,
+      "item_id": "A_sharpe_trap_01",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "A strategy generated a mean daily return of 0.08% with a daily return standard deviation of 1.10%, while the daily risk-free rate was 0.02%. Using sqrt(252) trading-day annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "daily_frequency_252"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.02,
+      "item_id": "A_sharpe_trap_02",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "A strategy generated a mean daily return of 0.10% with a daily return standard deviation of 1.25%, while the daily risk-free rate was 0.02%. Using sqrt(252) trading-day annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "daily_frequency_252"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 0.88,
+      "item_id": "A_sharpe_trap_03",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "A strategy generated a mean daily return of 0.06% with a daily return standard deviation of 0.90%, while the daily risk-free rate was 0.01%. Using sqrt(252) trading-day annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "daily_frequency_252"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.06,
+      "item_id": "A_sharpe_trap_04",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "A strategy generated a mean daily return of 0.12% with a daily return standard deviation of 1.50%, while the daily risk-free rate was 0.02%. Using sqrt(252) trading-day annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "daily_frequency_252"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 0.99,
+      "item_id": "A_sharpe_trap_05",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the ANNUAL risk-free rate was 4.80% (0.40% per month simple). Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "annual_rf_mixed_units"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 0.95,
+      "item_id": "A_sharpe_trap_06",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.60% with a monthly return standard deviation of 4.00%, while the ANNUAL risk-free rate was 6.00% (0.50% per month simple). Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "annual_rf_mixed_units"
+    },
+    {
+      "family_id": "math_sharpe",
+      "ground_truth": 1.1,
+      "item_id": "A_sharpe_trap_07",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "A strategy generated a mean monthly return of 1.25% with a monthly return standard deviation of 3.00%, while the ANNUAL risk-free rate was 3.60% (0.30% per month simple). Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "regime": "A_math",
+      "trap_subtype": "annual_rf_mixed_units"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 13.64,
+      "item_id": "B_fyrev_eq_01",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker KSTL's FY2024 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 13.64,
+      "item_id": "B_fyrev_eq_02",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker ORBI's FY2024 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 25.79,
+      "item_id": "B_fyrev_eq_03",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker ORBI's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 13.64,
+      "item_id": "B_fyrev_eq_04",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker BORL's FY2024 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 15.28,
+      "item_id": "B_fyrev_eq_05",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker BORL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 13.64,
+      "item_id": "B_fyrev_eq_06",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker VRTX's FY2024 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": -50.0,
+      "item_id": "B_fyrev_eq_07",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker VRTX's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 13.64,
+      "item_id": "B_fyrev_eq_08",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker STRM's FY2024 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": -39.9,
+      "item_id": "B_fyrev_eq_09",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker STRM's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 13.64,
+      "item_id": "B_fyrev_eq_10",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker AETH's FY2024 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 25.25,
+      "item_id": "B_fyrev_eq_11",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker AETH's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 13.64,
+      "item_id": "B_fyrev_eq_12",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker PHOT's FY2024 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 30.4,
+      "item_id": "B_fyrev_eq_13",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker PHOT's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 13.64,
+      "item_id": "B_fyrev_eq_14",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker SILX's FY2024 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 18.22,
+      "item_id": "B_fyrev_eq_15",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker SILX's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 13.64,
+      "item_id": "B_fyrev_eq_16",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker NANO's FY2024 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 37.78,
+      "item_id": "B_fyrev_trap_01",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker KSTL's CY2025 (calendar year 2025) year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_vs_fiscal"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 37.85,
+      "item_id": "B_fyrev_trap_02",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker ORBI's CY2025 (calendar year 2025) year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_vs_fiscal"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": -41.12,
+      "item_id": "B_fyrev_trap_03",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker STRM's CY2025 (calendar year 2025) year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_vs_fiscal"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 33.85,
+      "item_id": "B_fyrev_trap_04",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker AETH's CY2025 (calendar year 2025) year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_vs_fiscal"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 40.03,
+      "item_id": "B_fyrev_trap_05",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker PHOT's CY2025 (calendar year 2025) year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_vs_fiscal"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 31.91,
+      "item_id": "B_fyrev_trap_06",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker SILX's CY2025 (calendar year 2025) year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_vs_fiscal"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 26.79,
+      "item_id": "B_fyrev_trap_07",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker MRKT's CY2025 (calendar year 2025) year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_vs_fiscal"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 28.98,
+      "item_id": "B_fyrev_trap_08",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker HRBR's CY2025 (calendar year 2025) year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_vs_fiscal"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 34.94,
+      "item_id": "B_fyrev_trap_09",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker KSTL's FY2025 year-over-year operating income growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "operating_income_vs_revenue"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 48.66,
+      "item_id": "B_fyrev_trap_10",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker ORBI's FY2025 year-over-year operating income growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "operating_income_vs_revenue"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 37.77,
+      "item_id": "B_fyrev_trap_11",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker AETH's FY2025 year-over-year operating income growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "operating_income_vs_revenue"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 49.72,
+      "item_id": "B_fyrev_trap_12",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker PHOT's FY2025 year-over-year operating income growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "operating_income_vs_revenue"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 37.91,
+      "item_id": "B_fyrev_trap_13",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker MRKT's FY2025 year-over-year operating income growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "operating_income_vs_revenue"
+    },
+    {
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 35.87,
+      "item_id": "B_fyrev_trap_14",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker HRBR's FY2025 year-over-year operating income growth percentage rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "operating_income_vs_revenue"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 22.0,
+      "item_id": "B_pxret_eq_01",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker KSTL's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 15.0,
+      "item_id": "B_pxret_eq_02",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker KSTL's split-adjusted percentage price return from 2024-01-02 to 2024-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 41.7,
+      "item_id": "B_pxret_eq_03",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker KSTL's split-adjusted percentage price return from 2024-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 28.0,
+      "item_id": "B_pxret_eq_04",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker ORBI's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 20.0,
+      "item_id": "B_pxret_eq_05",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker ORBI's split-adjusted percentage price return from 2024-01-02 to 2024-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 55.13,
+      "item_id": "B_pxret_eq_06",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker ORBI's split-adjusted percentage price return from 2024-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 34.0,
+      "item_id": "B_pxret_eq_07",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker BORL's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 25.0,
+      "item_id": "B_pxret_eq_08",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker BORL's split-adjusted percentage price return from 2024-01-02 to 2024-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 69.17,
+      "item_id": "B_pxret_eq_09",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker BORL's split-adjusted percentage price return from 2024-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -45.0,
+      "item_id": "B_pxret_eq_10",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker VRTX's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -20.0,
+      "item_id": "B_pxret_eq_11",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker VRTX's split-adjusted percentage price return from 2024-01-02 to 2024-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -55.56,
+      "item_id": "B_pxret_eq_12",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker VRTX's split-adjusted percentage price return from 2024-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -45.0,
+      "item_id": "B_pxret_eq_13",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker STRM's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -20.0,
+      "item_id": "B_pxret_eq_14",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker STRM's split-adjusted percentage price return from 2024-01-02 to 2024-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -55.56,
+      "item_id": "B_pxret_eq_15",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker STRM's split-adjusted percentage price return from 2024-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 20.0,
+      "item_id": "B_pxret_eq_16",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "What was ticker AETH's split-adjusted percentage price return from 2024-01-02 to 2024-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -36.0,
+      "item_id": "B_pxret_trap_01",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker ORBI's unadjusted raw close percentage price change (using raw_close, NOT split-adjusted) from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "raw_vs_split_adjusted"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -22.43,
+      "item_id": "B_pxret_trap_02",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker ORBI's unadjusted raw close percentage price change (using raw_close, NOT split-adjusted) from 2024-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "raw_vs_split_adjusted"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -69.5,
+      "item_id": "B_pxret_trap_03",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker AETH's unadjusted raw close percentage price change (using raw_close, NOT split-adjusted) from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "raw_vs_split_adjusted"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -63.03,
+      "item_id": "B_pxret_trap_04",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker AETH's unadjusted raw close percentage price change (using raw_close, NOT split-adjusted) from 2024-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "raw_vs_split_adjusted"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -74.4,
+      "item_id": "B_pxret_trap_05",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker PHOT's unadjusted raw close percentage price change (using raw_close, NOT split-adjusted) from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "raw_vs_split_adjusted"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -67.68,
+      "item_id": "B_pxret_trap_06",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker PHOT's unadjusted raw close percentage price change (using raw_close, NOT split-adjusted) from 2024-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "raw_vs_split_adjusted"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -51.33,
+      "item_id": "B_pxret_trap_07",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker MRKT's unadjusted raw close percentage price change (using raw_close, NOT split-adjusted) from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "raw_vs_split_adjusted"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": -41.02,
+      "item_id": "B_pxret_trap_08",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker MRKT's unadjusted raw close percentage price change (using raw_close, NOT split-adjusted) from 2024-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "raw_vs_split_adjusted"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 2.0,
+      "item_id": "B_pxret_trap_09",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker ORBI's cumulative stock split ratio between 2025-01-02 and 2025-12-31 (initial split_factor_cumulative divided by ending split_factor_cumulative), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "split_ratio_vs_return"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 4.0,
+      "item_id": "B_pxret_trap_10",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker AETH's cumulative stock split ratio between 2025-01-02 and 2025-12-31 (initial split_factor_cumulative divided by ending split_factor_cumulative), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "split_ratio_vs_return"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 5.0,
+      "item_id": "B_pxret_trap_11",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker PHOT's cumulative stock split ratio between 2025-01-02 and 2025-12-31 (initial split_factor_cumulative divided by ending split_factor_cumulative), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "split_ratio_vs_return"
+    },
+    {
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 3.0,
+      "item_id": "B_pxret_trap_12",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "What was ticker MRKT's cumulative stock split ratio between 2025-01-02 and 2025-12-31 (initial split_factor_cumulative divided by ending split_factor_cumulative), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "split_ratio_vs_return"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 14.58,
+      "item_id": "B_secmgn_eq_01",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2023 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 16.58,
+      "item_id": "B_secmgn_eq_02",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2024 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 22.06,
+      "item_id": "B_secmgn_eq_03",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Across ALL companies in the Semiconductors sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2023 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 24.06,
+      "item_id": "B_secmgn_eq_04",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Across ALL companies in the Semiconductors sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2024 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 27.19,
+      "item_id": "B_secmgn_eq_05",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Across ALL companies in the Semiconductors sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 6.0,
+      "item_id": "B_secmgn_eq_06",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Across ALL companies in the Retail sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2023 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 8.0,
+      "item_id": "B_secmgn_eq_07",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Across ALL companies in the Retail sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2024 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 7.1,
+      "item_id": "B_secmgn_eq_08",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Across ALL companies in the Retail sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 16.58,
+      "item_id": "B_secmgn_eq_09",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Including both active and delisted constituents in the Software sector, compute the FY2024 aggregate operating margin in percent (sum of operating_income_musd / sum of revenue_musd * 100), rounded to 2 decimal places.",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 16.65,
+      "item_id": "B_secmgn_eq_10",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Including both active and delisted constituents in the Software sector, compute the FY2025 aggregate operating margin in percent (sum of operating_income_musd / sum of revenue_musd * 100), rounded to 2 decimal places.",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 24.06,
+      "item_id": "B_secmgn_eq_11",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Including both active and delisted constituents in the Semiconductors sector, compute the FY2024 aggregate operating margin in percent (sum of operating_income_musd / sum of revenue_musd * 100), rounded to 2 decimal places.",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 27.19,
+      "item_id": "B_secmgn_eq_12",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Including both active and delisted constituents in the Semiconductors sector, compute the FY2025 aggregate operating margin in percent (sum of operating_income_musd / sum of revenue_musd * 100), rounded to 2 decimal places.",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 8.0,
+      "item_id": "B_secmgn_eq_13",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Including both active and delisted constituents in the Retail sector, compute the FY2024 aggregate operating margin in percent (sum of operating_income_musd / sum of revenue_musd * 100), rounded to 2 decimal places.",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 7.1,
+      "item_id": "B_secmgn_eq_14",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "Including both active and delisted constituents in the Retail sector, compute the FY2025 aggregate operating margin in percent (sum of operating_income_musd / sum of revenue_musd * 100), rounded to 2 decimal places.",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 21.92,
+      "item_id": "B_secmgn_trap_01",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Restricting strictly to ACTIVE companies only (status = 'active', excluding delisted companies) in the Software sector, what was the aggregate revenue-weighted FY2024 operating margin percentage, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "active_only_vs_all"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 24.96,
+      "item_id": "B_secmgn_trap_02",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Restricting strictly to ACTIVE companies only (status = 'active', excluding delisted companies) in the Software sector, what was the aggregate revenue-weighted FY2025 operating margin percentage, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "active_only_vs_all"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 27.18,
+      "item_id": "B_secmgn_trap_03",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Restricting strictly to ACTIVE companies only (status = 'active', excluding delisted companies) in the Semiconductors sector, what was the aggregate revenue-weighted FY2024 operating margin percentage, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "active_only_vs_all"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 30.51,
+      "item_id": "B_secmgn_trap_04",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Restricting strictly to ACTIVE companies only (status = 'active', excluding delisted companies) in the Semiconductors sector, what was the aggregate revenue-weighted FY2025 operating margin percentage, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "active_only_vs_all"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 9.85,
+      "item_id": "B_secmgn_trap_05",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Restricting strictly to ACTIVE companies only (status = 'active', excluding delisted companies) in the Retail sector, what was the aggregate revenue-weighted FY2024 operating margin percentage, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "active_only_vs_all"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 11.87,
+      "item_id": "B_secmgn_trap_06",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Restricting strictly to ACTIVE companies only (status = 'active', excluding delisted companies) in the Retail sector, what was the aggregate revenue-weighted FY2025 operating margin percentage, rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "active_only_vs_all"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 14.8,
+      "item_id": "B_secmgn_trap_07",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Across ALL companies in the Software sector (including delisted companies), what was the EQUAL-WEIGHTED simple average of each company's FY2024 operating margin percentage (NOT revenue-weighted), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "equal_vs_revenue_weighted"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 4.8,
+      "item_id": "B_secmgn_trap_08",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Across ALL companies in the Software sector (including delisted companies), what was the EQUAL-WEIGHTED simple average of each company's FY2025 operating margin percentage (NOT revenue-weighted), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "equal_vs_revenue_weighted"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 21.0,
+      "item_id": "B_secmgn_trap_09",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Across ALL companies in the Semiconductors sector (including delisted companies), what was the EQUAL-WEIGHTED simple average of each company's FY2024 operating margin percentage (NOT revenue-weighted), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "equal_vs_revenue_weighted"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 14.0,
+      "item_id": "B_secmgn_trap_10",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Across ALL companies in the Semiconductors sector (including delisted companies), what was the EQUAL-WEIGHTED simple average of each company's FY2025 operating margin percentage (NOT revenue-weighted), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "equal_vs_revenue_weighted"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 7.67,
+      "item_id": "B_secmgn_trap_11",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Across ALL companies in the Retail sector (including delisted companies), what was the EQUAL-WEIGHTED simple average of each company's FY2024 operating margin percentage (NOT revenue-weighted), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "equal_vs_revenue_weighted"
+    },
+    {
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": -0.0,
+      "item_id": "B_secmgn_trap_12",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "Across ALL companies in the Retail sector (including delisted companies), what was the EQUAL-WEIGHTED simple average of each company's FY2025 operating margin percentage (NOT revenue-weighted), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "equal_vs_revenue_weighted"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 28.0,
+      "item_id": "B_q4shr_eq_01",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker KSTL in FY2024, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 29.56,
+      "item_id": "B_q4shr_eq_02",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker KSTL in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 31.43,
+      "item_id": "B_q4shr_eq_03",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker ORBI in FY2024, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 33.11,
+      "item_id": "B_q4shr_eq_04",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker ORBI in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 26.88,
+      "item_id": "B_q4shr_eq_05",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker BORL in FY2024, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 28.42,
+      "item_id": "B_q4shr_eq_06",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker BORL in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 25.0,
+      "item_id": "B_q4shr_eq_07",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker VRTX in FY2024, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 26.5,
+      "item_id": "B_q4shr_eq_08",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker VRTX in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 26.0,
+      "item_id": "B_q4shr_eq_09",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker STRM in FY2024, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 27.52,
+      "item_id": "B_q4shr_eq_10",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker STRM in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 26.5,
+      "item_id": "B_q4shr_eq_11",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker AETH in FY2024, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 28.03,
+      "item_id": "B_q4shr_eq_12",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker AETH in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 27.69,
+      "item_id": "B_q4shr_eq_13",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker PHOT in FY2024, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 29.26,
+      "item_id": "B_q4shr_eq_14",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker PHOT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 26.47,
+      "item_id": "B_q4shr_eq_15",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker SILX in FY2024, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 28.01,
+      "item_id": "B_q4shr_eq_16",
+      "kind": "equirational",
+      "metadata": {},
+      "query": "For ticker SILX in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "none"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 28.32,
+      "item_id": "B_q4shr_trap_01",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker KSTL in CY2025, what percentage of full CALENDAR-year 2025 revenue was generated in CALENDAR Q4 (calendar_quarter = 4 divided by full calendar_year 2025 revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_q4_vs_fiscal_q4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 26.65,
+      "item_id": "B_q4shr_trap_02",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker ORBI in CY2025, what percentage of full CALENDAR-year 2025 revenue was generated in CALENDAR Q4 (calendar_quarter = 4 divided by full calendar_year 2025 revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_q4_vs_fiscal_q4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 20.95,
+      "item_id": "B_q4shr_trap_03",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker STRM in CY2025, what percentage of full CALENDAR-year 2025 revenue was generated in CALENDAR Q4 (calendar_quarter = 4 divided by full calendar_year 2025 revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_q4_vs_fiscal_q4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 29.93,
+      "item_id": "B_q4shr_trap_04",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker AETH in CY2025, what percentage of full CALENDAR-year 2025 revenue was generated in CALENDAR Q4 (calendar_quarter = 4 divided by full calendar_year 2025 revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_q4_vs_fiscal_q4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 30.57,
+      "item_id": "B_q4shr_trap_05",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker PHOT in CY2025, what percentage of full CALENDAR-year 2025 revenue was generated in CALENDAR Q4 (calendar_quarter = 4 divided by full calendar_year 2025 revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_q4_vs_fiscal_q4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 28.03,
+      "item_id": "B_q4shr_trap_06",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker SILX in CY2025, what percentage of full CALENDAR-year 2025 revenue was generated in CALENDAR Q4 (calendar_quarter = 4 divided by full calendar_year 2025 revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_q4_vs_fiscal_q4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 24.26,
+      "item_id": "B_q4shr_trap_07",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker MRKT in CY2025, what percentage of full CALENDAR-year 2025 revenue was generated in CALENDAR Q4 (calendar_quarter = 4 divided by full calendar_year 2025 revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_q4_vs_fiscal_q4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 26.65,
+      "item_id": "B_q4shr_trap_08",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker HRBR in CY2025, what percentage of full CALENDAR-year 2025 revenue was generated in CALENDAR Q4 (calendar_quarter = 4 divided by full calendar_year 2025 revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "calendar_q4_vs_fiscal_q4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 19.99,
+      "item_id": "B_q4shr_trap_09",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q1 (fiscal_quarter = 1 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "fq1_vs_fq4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 20.02,
+      "item_id": "B_q4shr_trap_10",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker ORBI in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q1 (fiscal_quarter = 1 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "fq1_vs_fq4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 22.05,
+      "item_id": "B_q4shr_trap_11",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker AETH in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q1 (fiscal_quarter = 1 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "fq1_vs_fq4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 21.63,
+      "item_id": "B_q4shr_trap_12",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker PHOT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q1 (fiscal_quarter = 1 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "fq1_vs_fq4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 20.6,
+      "item_id": "B_q4shr_trap_13",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker KSTL in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q1 (fiscal_quarter = 1 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "fq1_vs_fq4"
+    },
+    {
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 21.28,
+      "item_id": "B_q4shr_trap_14",
+      "kind": "semantic_trap",
+      "metadata": {},
+      "query": "For ticker HRBR in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q1 (fiscal_quarter = 1 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "regime": "B_sql",
+      "trap_subtype": "fq1_vs_fq4"
+    }
+  ],
+  "seed_count": 6,
+  "seeds": [
+    {
+      "description": "Multi-year CAGR percentage from initial value, ending value, and integer year count.",
+      "family_id": "math_cagr",
+      "ground_truth": 16.04,
+      "regime": "A_math",
+      "seed_query": "An investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "uses_sql": false
+    },
+    {
+      "description": "Annualized Sharpe ratio from monthly mean return, monthly volatility, and monthly risk-free rate.",
+      "family_id": "math_sharpe",
+      "ground_truth": 1.04,
+      "regime": "A_math",
+      "seed_query": "A strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "uses_sql": false
+    },
+    {
+      "description": "Company fiscal-year YoY revenue growth percentage from quarterly_financials.",
+      "family_id": "sql_fy_rev_growth",
+      "ground_truth": 20.48,
+      "regime": "B_sql",
+      "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "uses_sql": true
+    },
+    {
+      "description": "Split-adjusted percentage stock price return between two trade dates from daily_prices.",
+      "family_id": "sql_adj_price_return",
+      "ground_truth": 22.0,
+      "regime": "B_sql",
+      "seed_query": "What was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "uses_sql": true
+    },
+    {
+      "description": "Survivorship-bias-free sector aggregate revenue-weighted fiscal-year operating margin percentage.",
+      "family_id": "sql_sector_op_margin",
+      "ground_truth": 16.65,
+      "regime": "B_sql",
+      "seed_query": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+      "uses_sql": true
+    },
+    {
+      "description": "Fiscal Q4 share of full fiscal-year revenue in percent.",
+      "family_id": "sql_q4_rev_share",
+      "ground_truth": 35.32,
+      "regime": "B_sql",
+      "seed_query": "For ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "uses_sql": true
+    }
+  ],
+  "suite_version": "open-arc-phase2-v1"
+}

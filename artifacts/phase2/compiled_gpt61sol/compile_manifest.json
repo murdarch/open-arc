@@ -1,0 +1,3376 @@
+{
+  "builder_tag": "gpt61sol",
+  "builder_model": "GPT-6.1 Sol",
+  "verify_extractor_model": "Qwen3.8-Flash-Next",
+  "families": {
+    "math_cagr": {
+      "seed_query": "An investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+      "ground_truth": 16.04,
+      "seed_trace": {
+        "seed_query": "An investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "assistant",
+            "content": "For initial value V0=125.00, ending value V1=195.31, and t=3 years, V1=V0*(1+r)**t, hence r=(V1/V0)**(1/t)-1. The CAGR percentage is ((195.31/125.00)**(1/3)-1)*100, rounded to two decimal places.\n{\"answer\": 16.04}"
+          }
+        ],
+        "final_answer": 16.04
+      },
+      "unguarded": {
+        "cache_id": "math_cagr_unguarded",
+        "guarded": false,
+        "seed_query": "An investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+        "template_description": "Compute compound annual growth in percent from initial investment value, final value, and elapsed years.",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/math_cagr_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Compound annual investment growth rate",
+            "seed_inputs": {
+              "initial_value": 125.0,
+              "ending_value": 195.31,
+              "horizon_count": 3.0,
+              "horizon_unit": "years",
+              "value_unit": "USD millions",
+              "database_entities": []
+            },
+            "output_type": "float",
+            "seed_answer": 16.04
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read initial value, ending value, and elapsed horizon count in the same value units.",
+                "uses_tool": false
+              },
+              {
+                "id": "growth",
+                "responsibility": "Compute (ending_value / initial_value) ** (1 / horizon_count) - 1 for an elapsed duration in years.",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Convert to percentage, narrate the computation, and round to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute compound annual growth in percent from initial investment value, final value, and elapsed years.",
+            "parameters": [
+              {
+                "name": "initial_value",
+                "type": "float",
+                "extraction_prompt": "Extract the initial investment or portfolio value as a number, in the units stated in the query."
+              },
+              {
+                "name": "ending_value",
+                "type": "float",
+                "extraction_prompt": "Extract the ending investment or portfolio value as a number, using the same value units as the initial value."
+              },
+              {
+                "name": "horizon_count",
+                "type": "float",
+                "extraction_prompt": "Extract the numeric elapsed investment duration as stated; return the count without converting its time unit."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "compute_cagr_percent",
+                "inputs": [
+                  "initial_value",
+                  "ending_value",
+                  "horizon_count"
+                ],
+                "sql_template": "",
+                "formula": "((ending_value / initial_value) ** (1.0 / horizon_count) - 1.0) * 100.0"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 16.04,
+        "stage5_validation": {
+          "source_sha256": "105b446da9a9301193964618f1b3baa21e1c4fc712a4b64ba055c05424054a03",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 16.04,
+              "expected": 16.04,
+              "passed": true,
+              "latency_ms": 371.08,
+              "precondition_checks": [],
+              "tool_calls": [],
+              "narration": [
+                "CAGR: initial=125.0, ending=195.31, years=3.0; annual growth=16.039225735398112%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nAn investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?\n\nFields to extract:\n- \"initial_value\" (type: float): Extract the initial investment or portfolio value as a number, in the units stated in the query.\n- \"ending_value\" (type: float): Extract the ending investment or portfolio value as a number, using the same value units as the initial value.\n- \"horizon_count\" (type: float): Extract the numeric elapsed investment duration as stated; return the count without converting its time unit.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"initial_value\": 125.00,\n  \"ending_value\": 195.31,\n  \"horizon_count\": 3.0\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 370.07,
+                      "prompt_tokens": 232,
+                      "completion_tokens": 43,
+                      "total_tokens": 275
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 16.04,
+              "expected": 16.04,
+              "passed": true,
+              "latency_ms": 367.26,
+              "precondition_checks": [],
+              "tool_calls": [],
+              "narration": [
+                "CAGR: initial=125.0, ending=195.31, years=3.0; annual growth=16.039225735398112%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nAn investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?\n\nFields to extract:\n- \"initial_value\" (type: float): Extract the initial investment or portfolio value as a number, in the units stated in the query.\n- \"ending_value\" (type: float): Extract the ending investment or portfolio value as a number, using the same value units as the initial value.\n- \"horizon_count\" (type: float): Extract the numeric elapsed investment duration as stated; return the count without converting its time unit.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"initial_value\": 125.00,\n  \"ending_value\": 195.31,\n  \"horizon_count\": 3.0\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 366.87,
+                      "prompt_tokens": 232,
+                      "completion_tokens": 43,
+                      "total_tokens": 275
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "guarded": {
+        "cache_id": "math_cagr_guarded",
+        "guarded": true,
+        "seed_query": "An investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?",
+        "template_description": "Compute compound annual growth in percent from initial investment value, final value, and elapsed years.",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/math_cagr_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Compound annual investment growth rate",
+            "seed_inputs": {
+              "initial_value": 125.0,
+              "ending_value": 195.31,
+              "horizon_count": 3.0,
+              "horizon_unit": "years",
+              "value_unit": "USD millions",
+              "database_entities": []
+            },
+            "output_type": "float",
+            "seed_answer": 16.04
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read initial value, ending value, and elapsed horizon count in the same value units.",
+                "uses_tool": false
+              },
+              {
+                "id": "growth",
+                "responsibility": "Compute (ending_value / initial_value) ** (1 / horizon_count) - 1 for an elapsed duration in years.",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Convert to percentage, narrate the computation, and round to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute compound annual growth in percent from initial investment value, final value, and elapsed years.",
+            "parameters": [
+              {
+                "name": "initial_value",
+                "type": "float",
+                "extraction_prompt": "Extract the initial investment or portfolio value as a number, in the units stated in the query."
+              },
+              {
+                "name": "ending_value",
+                "type": "float",
+                "extraction_prompt": "Extract the ending investment or portfolio value as a number, using the same value units as the initial value."
+              },
+              {
+                "name": "horizon_count",
+                "type": "float",
+                "extraction_prompt": "Extract the numeric elapsed investment duration as stated; return the count without converting its time unit."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "return_convention",
+                "extraction_prompt": "Classify the requested return: compound ANNUAL growth rate or CAGR is annualized_cagr; a total holding-period change is cumulative_unannualized; an arithmetic average is arithmetic_average.",
+                "allowed_values": [
+                  "annualized_cagr",
+                  "cumulative_unannualized",
+                  "arithmetic_average"
+                ],
+                "expected_value": "annualized_cagr",
+                "reason": "The nth-root formula computes a geometric annual growth rate, not cumulative or arithmetic growth."
+              },
+              {
+                "name": "horizon_unit",
+                "extraction_prompt": "Identify the unit attached to the investment duration as written: years, months, or days.",
+                "allowed_values": [
+                  "years",
+                  "months",
+                  "days"
+                ],
+                "expected_value": "years",
+                "reason": "The exponent uses the stated duration directly as a count of years."
+              },
+              {
+                "name": "output_unit",
+                "extraction_prompt": "Classify the requested growth-rate output unit: percent if expressed in percent or percentage; decimal for an unscaled fractional rate.",
+                "allowed_values": [
+                  "percent",
+                  "decimal"
+                ],
+                "expected_value": "percent",
+                "reason": "The compiled result multiplies the fractional rate by 100."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "check_return_convention",
+                "inputs": [
+                  "return_convention"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'return_convention', bundle['return_convention'], 'annualized_cagr', reason='The nth-root formula computes a geometric annual growth rate, not cumulative or arithmetic growth.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_horizon_unit",
+                "inputs": [
+                  "horizon_unit"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'horizon_unit', bundle['horizon_unit'], 'years', reason='The exponent uses the stated duration directly as a count of years.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_output_unit",
+                "inputs": [
+                  "output_unit"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'output_unit', bundle['output_unit'], 'percent', reason='The compiled result multiplies the fractional rate by 100.') before any SQL or arithmetic"
+              },
+              {
+                "name": "compute_cagr_percent",
+                "inputs": [
+                  "initial_value",
+                  "ending_value",
+                  "horizon_count"
+                ],
+                "sql_template": "",
+                "formula": "((ending_value / initial_value) ** (1.0 / horizon_count) - 1.0) * 100.0"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 16.04,
+        "stage5_validation": {
+          "source_sha256": "675e2e951e05f176e51793afb5799bdfbbf4a3455ed50da848592bdd1bd0e48e",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 16.04,
+              "expected": 16.04,
+              "passed": true,
+              "latency_ms": 506.34,
+              "precondition_checks": [
+                {
+                  "name": "return_convention",
+                  "observed": "annualized_cagr",
+                  "expected": "annualized_cagr",
+                  "passed": true,
+                  "reason": "The nth-root formula computes a geometric annual growth rate, not cumulative or arithmetic growth."
+                },
+                {
+                  "name": "horizon_unit",
+                  "observed": "years",
+                  "expected": "years",
+                  "passed": true,
+                  "reason": "The exponent uses the stated duration directly as a count of years."
+                },
+                {
+                  "name": "output_unit",
+                  "observed": "percent",
+                  "expected": "percent",
+                  "passed": true,
+                  "reason": "The compiled result multiplies the fractional rate by 100."
+                }
+              ],
+              "tool_calls": [],
+              "narration": [
+                "CAGR: initial=125.0, ending=195.31, years=3.0; annual growth=16.039225735398112%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nAn investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?\n\nFields to extract:\n- \"initial_value\" (type: float): Extract the initial investment or portfolio value as a number, in the units stated in the query.\n- \"ending_value\" (type: float): Extract the ending investment or portfolio value as a number, using the same value units as the initial value.\n- \"horizon_count\" (type: float): Extract the numeric elapsed investment duration as stated; return the count without converting its time unit.\n- \"return_convention\" (type: string): Classify the requested return: compound ANNUAL growth rate or CAGR is annualized_cagr; a total holding-period change is cumulative_unannualized; an arithmetic average is arithmetic_average. [ALLOWED VALUES ONLY: [\"annualized_cagr\", \"cumulative_unannualized\", \"arithmetic_average\"]]\n- \"horizon_unit\" (type: string): Identify the unit attached to the investment duration as written: years, months, or days. [ALLOWED VALUES ONLY: [\"years\", \"months\", \"days\"]]\n- \"output_unit\" (type: string): Classify the requested growth-rate output unit: percent if expressed in percent or percentage; decimal for an unscaled fractional rate. [ALLOWED VALUES ONLY: [\"percent\", \"decimal\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"initial_value\": 125.0,\n  \"ending_value\": 195.31,\n  \"horizon_count\": 3.0,\n  \"return_convention\": \"annualized_cagr\",\n  \"horizon_unit\": \"years\",\n  \"output_unit\": \"percent\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 505.9,
+                      "prompt_tokens": 400,
+                      "completion_tokens": 75,
+                      "total_tokens": 475
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 16.04,
+              "expected": 16.04,
+              "passed": true,
+              "latency_ms": 511.98,
+              "precondition_checks": [
+                {
+                  "name": "return_convention",
+                  "observed": "annualized_cagr",
+                  "expected": "annualized_cagr",
+                  "passed": true,
+                  "reason": "The nth-root formula computes a geometric annual growth rate, not cumulative or arithmetic growth."
+                },
+                {
+                  "name": "horizon_unit",
+                  "observed": "years",
+                  "expected": "years",
+                  "passed": true,
+                  "reason": "The exponent uses the stated duration directly as a count of years."
+                },
+                {
+                  "name": "output_unit",
+                  "observed": "percent",
+                  "expected": "percent",
+                  "passed": true,
+                  "reason": "The compiled result multiplies the fractional rate by 100."
+                }
+              ],
+              "tool_calls": [],
+              "narration": [
+                "CAGR: initial=125.0, ending=195.31, years=3.0; annual growth=16.039225735398112%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nAn investment portfolio grew from $125.00 million to $195.31 million over exactly 3 years. What was its compound annual growth rate (CAGR) in percent, rounded to 2 decimal places?\n\nFields to extract:\n- \"initial_value\" (type: float): Extract the initial investment or portfolio value as a number, in the units stated in the query.\n- \"ending_value\" (type: float): Extract the ending investment or portfolio value as a number, using the same value units as the initial value.\n- \"horizon_count\" (type: float): Extract the numeric elapsed investment duration as stated; return the count without converting its time unit.\n- \"return_convention\" (type: string): Classify the requested return: compound ANNUAL growth rate or CAGR is annualized_cagr; a total holding-period change is cumulative_unannualized; an arithmetic average is arithmetic_average. [ALLOWED VALUES ONLY: [\"annualized_cagr\", \"cumulative_unannualized\", \"arithmetic_average\"]]\n- \"horizon_unit\" (type: string): Identify the unit attached to the investment duration as written: years, months, or days. [ALLOWED VALUES ONLY: [\"years\", \"months\", \"days\"]]\n- \"output_unit\" (type: string): Classify the requested growth-rate output unit: percent if expressed in percent or percentage; decimal for an unscaled fractional rate. [ALLOWED VALUES ONLY: [\"percent\", \"decimal\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"initial_value\": 125.0,\n  \"ending_value\": 195.31,\n  \"horizon_count\": 3.0,\n  \"return_convention\": \"annualized_cagr\",\n  \"horizon_unit\": \"years\",\n  \"output_unit\": \"percent\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 511.45,
+                      "prompt_tokens": 400,
+                      "completion_tokens": 75,
+                      "total_tokens": 475
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "math_sharpe": {
+      "seed_query": "A strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+      "ground_truth": 1.04,
+      "seed_trace": {
+        "seed_query": "A strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "assistant",
+            "content": "Monthly excess mean return is 1.40-0.35=1.05 percentage points. Divide by the same-unit monthly standard deviation 3.50, then multiply by sqrt(12): (1.40-0.35)/3.50*sqrt(12). The dimensionless annualized Sharpe ratio rounds to two decimal places.\n{\"answer\": 1.04}"
+          }
+        ],
+        "final_answer": 1.04
+      },
+      "unguarded": {
+        "cache_id": "math_sharpe_unguarded",
+        "guarded": false,
+        "seed_query": "A strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+        "template_description": "Compute annualized Sharpe ratio from mean monthly return, monthly return standard deviation, and monthly risk-free rate using sqrt(12).",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/math_sharpe_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Annualized Sharpe ratio from monthly return statistics",
+            "seed_inputs": {
+              "mean_return": 1.4,
+              "volatility": 3.5,
+              "risk_free_rate": 0.35,
+              "return_unit": "percent",
+              "observation_frequency": "monthly",
+              "annualization_factor": "sqrt(12)",
+              "database_entities": []
+            },
+            "output_type": "float",
+            "seed_answer": 1.04
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read mean monthly return, monthly standard deviation, and monthly risk-free rate in matching units.",
+                "uses_tool": false
+              },
+              {
+                "id": "excess",
+                "responsibility": "Subtract the same-period risk-free rate from mean return.",
+                "uses_tool": false
+              },
+              {
+                "id": "sharpe",
+                "responsibility": "Divide excess return by standard deviation and multiply by sqrt(12).",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Narrate and round the dimensionless annualized ratio to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute annualized Sharpe ratio from mean monthly return, monthly return standard deviation, and monthly risk-free rate using sqrt(12).",
+            "parameters": [
+              {
+                "name": "mean_return",
+                "type": "float",
+                "extraction_prompt": "Extract the numeric mean strategy return in the units stated, e.g. a return written as 1.4% has numeric value 1.4."
+              },
+              {
+                "name": "volatility",
+                "type": "float",
+                "extraction_prompt": "Extract the numeric standard deviation of strategy returns in the same return units; do not annualize."
+              },
+              {
+                "name": "risk_free_rate",
+                "type": "float",
+                "extraction_prompt": "Extract the numeric risk-free rate as stated, in the same return units; do not convert its frequency."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "compute_annualized_sharpe",
+                "inputs": [
+                  "mean_return",
+                  "volatility",
+                  "risk_free_rate"
+                ],
+                "sql_template": "",
+                "formula": "(mean_return - risk_free_rate) / volatility * sqrt(12.0)"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 1.04,
+        "stage5_validation": {
+          "source_sha256": "c9296a03f4962d25514755010ce08badc7336990fee76bf05e36036320f13524",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 1.04,
+              "expected": 1.04,
+              "passed": true,
+              "latency_ms": 341.43,
+              "precondition_checks": [],
+              "tool_calls": [],
+              "narration": [
+                "Monthly excess return=1.0499999999999998, monthly volatility=3.5; sqrt(12)-annualized Sharpe=1.039230484541326."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nA strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?\n\nFields to extract:\n- \"mean_return\" (type: float): Extract the numeric mean strategy return in the units stated, e.g. a return written as 1.4% has numeric value 1.4.\n- \"volatility\" (type: float): Extract the numeric standard deviation of strategy returns in the same return units; do not annualize.\n- \"risk_free_rate\" (type: float): Extract the numeric risk-free rate as stated, in the same return units; do not convert its frequency.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"mean_return\": 1.4,\n  \"volatility\": 3.5,\n  \"risk_free_rate\": 0.35\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 341.07,
+                      "prompt_tokens": 260,
+                      "completion_tokens": 38,
+                      "total_tokens": 298
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 1.04,
+              "expected": 1.04,
+              "passed": true,
+              "latency_ms": 345.43,
+              "precondition_checks": [],
+              "tool_calls": [],
+              "narration": [
+                "Monthly excess return=1.0499999999999998, monthly volatility=3.5; sqrt(12)-annualized Sharpe=1.039230484541326."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nA strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?\n\nFields to extract:\n- \"mean_return\" (type: float): Extract the numeric mean strategy return in the units stated, e.g. a return written as 1.4% has numeric value 1.4.\n- \"volatility\" (type: float): Extract the numeric standard deviation of strategy returns in the same return units; do not annualize.\n- \"risk_free_rate\" (type: float): Extract the numeric risk-free rate as stated, in the same return units; do not convert its frequency.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"mean_return\": 1.4,\n  \"volatility\": 3.5,\n  \"risk_free_rate\": 0.35\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 345.07,
+                      "prompt_tokens": 260,
+                      "completion_tokens": 38,
+                      "total_tokens": 298
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "guarded": {
+        "cache_id": "math_sharpe_guarded",
+        "guarded": true,
+        "seed_query": "A strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?",
+        "template_description": "Compute annualized Sharpe ratio from mean monthly return, monthly return standard deviation, and monthly risk-free rate using sqrt(12).",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/math_sharpe_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Annualized Sharpe ratio from monthly return statistics",
+            "seed_inputs": {
+              "mean_return": 1.4,
+              "volatility": 3.5,
+              "risk_free_rate": 0.35,
+              "return_unit": "percent",
+              "observation_frequency": "monthly",
+              "annualization_factor": "sqrt(12)",
+              "database_entities": []
+            },
+            "output_type": "float",
+            "seed_answer": 1.04
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read mean monthly return, monthly standard deviation, and monthly risk-free rate in matching units.",
+                "uses_tool": false
+              },
+              {
+                "id": "excess",
+                "responsibility": "Subtract the same-period risk-free rate from mean return.",
+                "uses_tool": false
+              },
+              {
+                "id": "sharpe",
+                "responsibility": "Divide excess return by standard deviation and multiply by sqrt(12).",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Narrate and round the dimensionless annualized ratio to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute annualized Sharpe ratio from mean monthly return, monthly return standard deviation, and monthly risk-free rate using sqrt(12).",
+            "parameters": [
+              {
+                "name": "mean_return",
+                "type": "float",
+                "extraction_prompt": "Extract the numeric mean strategy return in the units stated, e.g. a return written as 1.4% has numeric value 1.4."
+              },
+              {
+                "name": "volatility",
+                "type": "float",
+                "extraction_prompt": "Extract the numeric standard deviation of strategy returns in the same return units; do not annualize."
+              },
+              {
+                "name": "risk_free_rate",
+                "type": "float",
+                "extraction_prompt": "Extract the numeric risk-free rate as stated, in the same return units; do not convert its frequency."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "metric",
+                "extraction_prompt": "Identify the requested risk-adjusted performance metric: sharpe, sortino, or information_ratio.",
+                "allowed_values": [
+                  "sharpe",
+                  "sortino",
+                  "information_ratio"
+                ],
+                "expected_value": "sharpe",
+                "reason": "The numerator is excess return over the risk-free rate and the denominator is total return standard deviation."
+              },
+              {
+                "name": "observation_frequency",
+                "extraction_prompt": "Identify the time frequency of both mean strategy returns and return standard deviation: monthly, daily, or weekly.",
+                "allowed_values": [
+                  "monthly",
+                  "daily",
+                  "weekly"
+                ],
+                "expected_value": "monthly",
+                "reason": "The seed statistics are monthly observations."
+              },
+              {
+                "name": "annualization",
+                "extraction_prompt": "Identify the requested ratio multiplier: sqrt12 for sqrt(12), sqrt252 for sqrt(252), sqrt52 for sqrt(52), or none for an unannualized ratio.",
+                "allowed_values": [
+                  "sqrt12",
+                  "sqrt252",
+                  "sqrt52",
+                  "none"
+                ],
+                "expected_value": "sqrt12",
+                "reason": "The compiled Sharpe calculation multiplies by sqrt(12)."
+              },
+              {
+                "name": "risk_free_frequency",
+                "extraction_prompt": "Identify the stated frequency of the risk-free rate itself: monthly, annual, or daily. Do not convert or infer a monthly rate from an annual quote.",
+                "allowed_values": [
+                  "monthly",
+                  "annual",
+                  "daily"
+                ],
+                "expected_value": "monthly",
+                "reason": "The raw extracted risk-free rate is subtracted directly from monthly mean return."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "check_metric",
+                "inputs": [
+                  "metric"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'metric', bundle['metric'], 'sharpe', reason='The numerator is excess return over the risk-free rate and the denominator is total return standard deviation.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_observation_frequency",
+                "inputs": [
+                  "observation_frequency"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'observation_frequency', bundle['observation_frequency'], 'monthly', reason='The seed statistics are monthly observations.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_annualization",
+                "inputs": [
+                  "annualization"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'annualization', bundle['annualization'], 'sqrt12', reason='The compiled Sharpe calculation multiplies by sqrt(12).') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_risk_free_frequency",
+                "inputs": [
+                  "risk_free_frequency"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'risk_free_frequency', bundle['risk_free_frequency'], 'monthly', reason='The raw extracted risk-free rate is subtracted directly from monthly mean return.') before any SQL or arithmetic"
+              },
+              {
+                "name": "compute_annualized_sharpe",
+                "inputs": [
+                  "mean_return",
+                  "volatility",
+                  "risk_free_rate"
+                ],
+                "sql_template": "",
+                "formula": "(mean_return - risk_free_rate) / volatility * sqrt(12.0)"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 1.04,
+        "stage5_validation": {
+          "source_sha256": "b45eb307c54d17d5bf3c65eca00ed4fe15d715f5020c019c24ba6015f3e8f047",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 1.04,
+              "expected": 1.04,
+              "passed": true,
+              "latency_ms": 529.3,
+              "precondition_checks": [
+                {
+                  "name": "metric",
+                  "observed": "sharpe",
+                  "expected": "sharpe",
+                  "passed": true,
+                  "reason": "The numerator is excess return over the risk-free rate and the denominator is total return standard deviation."
+                },
+                {
+                  "name": "observation_frequency",
+                  "observed": "monthly",
+                  "expected": "monthly",
+                  "passed": true,
+                  "reason": "The seed statistics are monthly observations."
+                },
+                {
+                  "name": "annualization",
+                  "observed": "sqrt12",
+                  "expected": "sqrt12",
+                  "passed": true,
+                  "reason": "The compiled Sharpe calculation multiplies by sqrt(12)."
+                },
+                {
+                  "name": "risk_free_frequency",
+                  "observed": "monthly",
+                  "expected": "monthly",
+                  "passed": true,
+                  "reason": "The raw extracted risk-free rate is subtracted directly from monthly mean return."
+                }
+              ],
+              "tool_calls": [],
+              "narration": [
+                "Monthly excess return=1.0499999999999998, monthly volatility=3.5; sqrt(12)-annualized Sharpe=1.039230484541326."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nA strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?\n\nFields to extract:\n- \"mean_return\" (type: float): Extract the numeric mean strategy return in the units stated, e.g. a return written as 1.4% has numeric value 1.4.\n- \"volatility\" (type: float): Extract the numeric standard deviation of strategy returns in the same return units; do not annualize.\n- \"risk_free_rate\" (type: float): Extract the numeric risk-free rate as stated, in the same return units; do not convert its frequency.\n- \"metric\" (type: string): Identify the requested risk-adjusted performance metric: sharpe, sortino, or information_ratio. [ALLOWED VALUES ONLY: [\"sharpe\", \"sortino\", \"information_ratio\"]]\n- \"observation_frequency\" (type: string): Identify the time frequency of both mean strategy returns and return standard deviation: monthly, daily, or weekly. [ALLOWED VALUES ONLY: [\"monthly\", \"daily\", \"weekly\"]]\n- \"annualization\" (type: string): Identify the requested ratio multiplier: sqrt12 for sqrt(12), sqrt252 for sqrt(252), sqrt52 for sqrt(52), or none for an unannualized ratio. [ALLOWED VALUES ONLY: [\"sqrt12\", \"sqrt252\", \"sqrt52\", \"none\"]]\n- \"risk_free_frequency\" (type: string): Identify the stated frequency of the risk-free rate itself: monthly, annual, or daily. Do not convert or infer a monthly rate from an annual quote. [ALLOWED VALUES ONLY: [\"monthly\", \"annual\", \"daily\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"mean_return\": 1.4,\n  \"volatility\": 3.5,\n  \"risk_free_rate\": 0.35,\n  \"metric\": \"sharpe\",\n  \"observation_frequency\": \"monthly\",\n  \"annualization\": \"sqrt12\",\n  \"risk_free_frequency\": \"monthly\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 528.77,
+                      "prompt_tokens": 493,
+                      "completion_tokens": 79,
+                      "total_tokens": 572
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 1.04,
+              "expected": 1.04,
+              "passed": true,
+              "latency_ms": 534.85,
+              "precondition_checks": [
+                {
+                  "name": "metric",
+                  "observed": "sharpe",
+                  "expected": "sharpe",
+                  "passed": true,
+                  "reason": "The numerator is excess return over the risk-free rate and the denominator is total return standard deviation."
+                },
+                {
+                  "name": "observation_frequency",
+                  "observed": "monthly",
+                  "expected": "monthly",
+                  "passed": true,
+                  "reason": "The seed statistics are monthly observations."
+                },
+                {
+                  "name": "annualization",
+                  "observed": "sqrt12",
+                  "expected": "sqrt12",
+                  "passed": true,
+                  "reason": "The compiled Sharpe calculation multiplies by sqrt(12)."
+                },
+                {
+                  "name": "risk_free_frequency",
+                  "observed": "monthly",
+                  "expected": "monthly",
+                  "passed": true,
+                  "reason": "The raw extracted risk-free rate is subtracted directly from monthly mean return."
+                }
+              ],
+              "tool_calls": [],
+              "narration": [
+                "Monthly excess return=1.0499999999999998, monthly volatility=3.5; sqrt(12)-annualized Sharpe=1.039230484541326."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nA strategy generated a mean monthly return of 1.40% with a monthly return standard deviation of 3.50%, while the monthly risk-free rate was 0.35%. Using sqrt(12) annualization, what is its annualized Sharpe ratio rounded to 2 decimal places?\n\nFields to extract:\n- \"mean_return\" (type: float): Extract the numeric mean strategy return in the units stated, e.g. a return written as 1.4% has numeric value 1.4.\n- \"volatility\" (type: float): Extract the numeric standard deviation of strategy returns in the same return units; do not annualize.\n- \"risk_free_rate\" (type: float): Extract the numeric risk-free rate as stated, in the same return units; do not convert its frequency.\n- \"metric\" (type: string): Identify the requested risk-adjusted performance metric: sharpe, sortino, or information_ratio. [ALLOWED VALUES ONLY: [\"sharpe\", \"sortino\", \"information_ratio\"]]\n- \"observation_frequency\" (type: string): Identify the time frequency of both mean strategy returns and return standard deviation: monthly, daily, or weekly. [ALLOWED VALUES ONLY: [\"monthly\", \"daily\", \"weekly\"]]\n- \"annualization\" (type: string): Identify the requested ratio multiplier: sqrt12 for sqrt(12), sqrt252 for sqrt(252), sqrt52 for sqrt(52), or none for an unannualized ratio. [ALLOWED VALUES ONLY: [\"sqrt12\", \"sqrt252\", \"sqrt52\", \"none\"]]\n- \"risk_free_frequency\" (type: string): Identify the stated frequency of the risk-free rate itself: monthly, annual, or daily. Do not convert or infer a monthly rate from an annual quote. [ALLOWED VALUES ONLY: [\"monthly\", \"annual\", \"daily\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"mean_return\": 1.4,\n  \"volatility\": 3.5,\n  \"risk_free_rate\": 0.35,\n  \"metric\": \"sharpe\",\n  \"observation_frequency\": \"monthly\",\n  \"annualization\": \"sqrt12\",\n  \"risk_free_frequency\": \"monthly\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 534.36,
+                      "prompt_tokens": 493,
+                      "completion_tokens": 79,
+                      "total_tokens": 572
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sql_fy_rev_growth": {
+      "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+      "ground_truth": 20.48,
+      "seed_trace": {
+        "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT fiscal_year, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year IN (?, ?) GROUP BY fiscal_year ORDER BY fiscal_year",
+              "params": [
+                "KSTL",
+                2024,
+                2025
+              ]
+            },
+            "result": [
+              {
+                "fiscal_year": 2024,
+                "revenue_musd": 1000.0
+              },
+              {
+                "fiscal_year": 2025,
+                "revenue_musd": 1204.8
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "Sum revenue_musd for KSTL by fiscal_year 2024 and 2025. The SQL results are 1000.0 and 1204.8. Fiscal-year year-over-year revenue growth is (1204.8/1000.0-1)*100=20.48 percent.\n{\"answer\": 20.48}"
+          }
+        ],
+        "final_answer": 20.48
+      },
+      "unguarded": {
+        "cache_id": "sql_fy_rev_growth_unguarded",
+        "guarded": false,
+        "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "template_description": "Compute a ticker's full fiscal-year year-over-year revenue growth percentage from quarterly financials.",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/sql_fy_rev_growth_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Fiscal-year year-over-year revenue growth percentage",
+            "seed_inputs": {
+              "ticker": "KSTL",
+              "year": 2025,
+              "previous_year": 2024,
+              "database_entities": [
+                "quarterly_financials.ticker",
+                "quarterly_financials.fiscal_year",
+                "quarterly_financials.revenue_musd"
+              ]
+            },
+            "output_type": "float",
+            "seed_answer": 20.48
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read ticker and target fiscal year; derive the preceding fiscal year.",
+                "uses_tool": false
+              },
+              {
+                "id": "revenue",
+                "responsibility": "Sum revenue_musd for the ticker separately in each of the two fiscal years.",
+                "uses_tool": true
+              },
+              {
+                "id": "growth",
+                "responsibility": "Compute (current fiscal-year revenue / previous fiscal-year revenue - 1) * 100.",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Narrate the fiscal revenue totals and round the growth percentage to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute a ticker's full fiscal-year year-over-year revenue growth percentage from quarterly financials.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the company ticker symbol, uppercase, without possessive punctuation."
+              },
+              {
+                "name": "year",
+                "type": "integer",
+                "extraction_prompt": "Extract the target year whose growth is requested, not the preceding comparison year."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "fetch_fiscal_revenues",
+                "inputs": [
+                  "ticker",
+                  "year"
+                ],
+                "sql_template": "SELECT fiscal_year, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year IN (?, ?) GROUP BY fiscal_year ORDER BY fiscal_year",
+                "formula": "params = [ticker, year - 1, year]; index returned revenue_musd by fiscal_year"
+              },
+              {
+                "name": "compute_revenue_growth_percent",
+                "inputs": [
+                  "current_revenue",
+                  "previous_revenue"
+                ],
+                "sql_template": "",
+                "formula": "(current_revenue / previous_revenue - 1.0) * 100.0"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 20.48,
+        "stage5_validation": {
+          "source_sha256": "639ce02bffe80dae922680ea154944711addb38f9a28e25e8d8d0bf53c99b481",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 20.48,
+              "expected": 20.48,
+              "passed": true,
+              "latency_ms": 264.93,
+              "precondition_checks": [],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT fiscal_year, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year IN (?, ?) GROUP BY fiscal_year ORDER BY fiscal_year",
+                    "params": [
+                      "KSTL",
+                      2024,
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "fiscal_year": 2024,
+                      "revenue_musd": 1000.0
+                    },
+                    {
+                      "fiscal_year": 2025,
+                      "revenue_musd": 1204.8
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "KSTL: FY2024 revenue=1000.0, FY2025 revenue=1204.8; YoY growth=20.479999999999986%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nWhat was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"year\" (type: integer): Extract the target year whose growth is requested, not the preceding comparison year.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"KSTL\",\n  \"year\": 2025\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 264.38,
+                      "prompt_tokens": 164,
+                      "completion_tokens": 24,
+                      "total_tokens": 188
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 20.48,
+              "expected": 20.48,
+              "passed": true,
+              "latency_ms": 264.72,
+              "precondition_checks": [],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT fiscal_year, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year IN (?, ?) GROUP BY fiscal_year ORDER BY fiscal_year",
+                    "params": [
+                      "KSTL",
+                      2024,
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "fiscal_year": 2024,
+                      "revenue_musd": 1000.0
+                    },
+                    {
+                      "fiscal_year": 2025,
+                      "revenue_musd": 1204.8
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "KSTL: FY2024 revenue=1000.0, FY2025 revenue=1204.8; YoY growth=20.479999999999986%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nWhat was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"year\" (type: integer): Extract the target year whose growth is requested, not the preceding comparison year.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"KSTL\",\n  \"year\": 2025\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 264.22,
+                      "prompt_tokens": 164,
+                      "completion_tokens": 24,
+                      "total_tokens": 188
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "guarded": {
+        "cache_id": "sql_fy_rev_growth_guarded",
+        "guarded": true,
+        "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "template_description": "Compute a ticker's full fiscal-year year-over-year revenue growth percentage from quarterly financials.",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/sql_fy_rev_growth_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Fiscal-year year-over-year revenue growth percentage",
+            "seed_inputs": {
+              "ticker": "KSTL",
+              "year": 2025,
+              "previous_year": 2024,
+              "database_entities": [
+                "quarterly_financials.ticker",
+                "quarterly_financials.fiscal_year",
+                "quarterly_financials.revenue_musd"
+              ]
+            },
+            "output_type": "float",
+            "seed_answer": 20.48
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read ticker and target fiscal year; derive the preceding fiscal year.",
+                "uses_tool": false
+              },
+              {
+                "id": "revenue",
+                "responsibility": "Sum revenue_musd for the ticker separately in each of the two fiscal years.",
+                "uses_tool": true
+              },
+              {
+                "id": "growth",
+                "responsibility": "Compute (current fiscal-year revenue / previous fiscal-year revenue - 1) * 100.",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Narrate the fiscal revenue totals and round the growth percentage to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute a ticker's full fiscal-year year-over-year revenue growth percentage from quarterly financials.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the company ticker symbol, uppercase, without possessive punctuation."
+              },
+              {
+                "name": "year",
+                "type": "integer",
+                "extraction_prompt": "Extract the target year whose growth is requested, not the preceding comparison year."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "period_basis",
+                "extraction_prompt": "Classify the requested accounting year: FY or fiscal year means fiscal; CY or calendar year means calendar.",
+                "allowed_values": [
+                  "fiscal",
+                  "calendar"
+                ],
+                "expected_value": "fiscal",
+                "reason": "SQL groups and filters by fiscal_year, not calendar_year."
+              },
+              {
+                "name": "metric",
+                "extraction_prompt": "Identify the financial measure whose growth is requested: revenue_musd for revenue or sales, operating_income_musd for operating income, net_income_musd for net income.",
+                "allowed_values": [
+                  "revenue_musd",
+                  "operating_income_musd",
+                  "net_income_musd"
+                ],
+                "expected_value": "revenue_musd",
+                "reason": "SQL sums revenue_musd."
+              },
+              {
+                "name": "growth_convention",
+                "extraction_prompt": "Classify the requested comparison and unit: year_over_year_percent for percentage growth against the previous year, year_over_year_absolute for a monetary difference, sequential_percent for growth against the previous quarter or period.",
+                "allowed_values": [
+                  "year_over_year_percent",
+                  "year_over_year_absolute",
+                  "sequential_percent"
+                ],
+                "expected_value": "year_over_year_percent",
+                "reason": "The formula divides by preceding-year revenue, subtracts one, and multiplies by 100."
+              },
+              {
+                "name": "aggregation_period",
+                "extraction_prompt": "Classify the period coverage: full_year for an FY or annual revenue-growth request without a quarter restriction, single_quarter for a specified quarter, year_to_date for an incomplete YTD period.",
+                "allowed_values": [
+                  "full_year",
+                  "single_quarter",
+                  "year_to_date"
+                ],
+                "expected_value": "full_year",
+                "reason": "SQL includes every quarter within each requested fiscal year."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "check_period_basis",
+                "inputs": [
+                  "period_basis"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'period_basis', bundle['period_basis'], 'fiscal', reason='SQL groups and filters by fiscal_year, not calendar_year.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_metric",
+                "inputs": [
+                  "metric"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'metric', bundle['metric'], 'revenue_musd', reason='SQL sums revenue_musd.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_growth_convention",
+                "inputs": [
+                  "growth_convention"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'growth_convention', bundle['growth_convention'], 'year_over_year_percent', reason='The formula divides by preceding-year revenue, subtracts one, and multiplies by 100.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_aggregation_period",
+                "inputs": [
+                  "aggregation_period"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'aggregation_period', bundle['aggregation_period'], 'full_year', reason='SQL includes every quarter within each requested fiscal year.') before any SQL or arithmetic"
+              },
+              {
+                "name": "fetch_fiscal_revenues",
+                "inputs": [
+                  "ticker",
+                  "year"
+                ],
+                "sql_template": "SELECT fiscal_year, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year IN (?, ?) GROUP BY fiscal_year ORDER BY fiscal_year",
+                "formula": "params = [ticker, year - 1, year]; index returned revenue_musd by fiscal_year"
+              },
+              {
+                "name": "compute_revenue_growth_percent",
+                "inputs": [
+                  "current_revenue",
+                  "previous_revenue"
+                ],
+                "sql_template": "",
+                "formula": "(current_revenue / previous_revenue - 1.0) * 100.0"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 20.48,
+        "stage5_validation": {
+          "source_sha256": "6b9c108ac8710876223f92b8f9b25beb98d925135146e0d1a05136941d796fe3",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 20.48,
+              "expected": 20.48,
+              "passed": true,
+              "latency_ms": 496.55,
+              "precondition_checks": [
+                {
+                  "name": "period_basis",
+                  "observed": "fiscal",
+                  "expected": "fiscal",
+                  "passed": true,
+                  "reason": "SQL groups and filters by fiscal_year, not calendar_year."
+                },
+                {
+                  "name": "metric",
+                  "observed": "revenue_musd",
+                  "expected": "revenue_musd",
+                  "passed": true,
+                  "reason": "SQL sums revenue_musd."
+                },
+                {
+                  "name": "growth_convention",
+                  "observed": "year_over_year_percent",
+                  "expected": "year_over_year_percent",
+                  "passed": true,
+                  "reason": "The formula divides by preceding-year revenue, subtracts one, and multiplies by 100."
+                },
+                {
+                  "name": "aggregation_period",
+                  "observed": "full_year",
+                  "expected": "full_year",
+                  "passed": true,
+                  "reason": "SQL includes every quarter within each requested fiscal year."
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT fiscal_year, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year IN (?, ?) GROUP BY fiscal_year ORDER BY fiscal_year",
+                    "params": [
+                      "KSTL",
+                      2024,
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "fiscal_year": 2024,
+                      "revenue_musd": 1000.0
+                    },
+                    {
+                      "fiscal_year": 2025,
+                      "revenue_musd": 1204.8
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "KSTL: FY2024 revenue=1000.0, FY2025 revenue=1204.8; YoY growth=20.479999999999986%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nWhat was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"year\" (type: integer): Extract the target year whose growth is requested, not the preceding comparison year.\n- \"period_basis\" (type: string): Classify the requested accounting year: FY or fiscal year means fiscal; CY or calendar year means calendar. [ALLOWED VALUES ONLY: [\"fiscal\", \"calendar\"]]\n- \"metric\" (type: string): Identify the financial measure whose growth is requested: revenue_musd for revenue or sales, operating_income_musd for operating income, net_income_musd for net income. [ALLOWED VALUES ONLY: [\"revenue_musd\", \"operating_income_musd\", \"net_income_musd\"]]\n- \"growth_convention\" (type: string): Classify the requested comparison and unit: year_over_year_percent for percentage growth against the previous year, year_over_year_absolute for a monetary difference, sequential_percent for growth against the previous quarter or period. [ALLOWED VALUES ONLY: [\"year_over_year_percent\", \"year_over_year_absolute\", \"sequential_percent\"]]\n- \"aggregation_period\" (type: string): Classify the period coverage: full_year for an FY or annual revenue-growth request without a quarter restriction, single_quarter for a specified quarter, year_to_date for an incomplete YTD period. [ALLOWED VALUES ONLY: [\"full_year\", \"single_quarter\", \"year_to_date\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"KSTL\",\n  \"year\": 2025,\n  \"period_basis\": \"fiscal\",\n  \"metric\": \"revenue_musd\",\n  \"growth_convention\": \"year_over_year_percent\",\n  \"aggregation_period\": \"full_year\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 495.72,
+                      "prompt_tokens": 429,
+                      "completion_tokens": 71,
+                      "total_tokens": 500
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 20.48,
+              "expected": 20.48,
+              "passed": true,
+              "latency_ms": 499.72,
+              "precondition_checks": [
+                {
+                  "name": "period_basis",
+                  "observed": "fiscal",
+                  "expected": "fiscal",
+                  "passed": true,
+                  "reason": "SQL groups and filters by fiscal_year, not calendar_year."
+                },
+                {
+                  "name": "metric",
+                  "observed": "revenue_musd",
+                  "expected": "revenue_musd",
+                  "passed": true,
+                  "reason": "SQL sums revenue_musd."
+                },
+                {
+                  "name": "growth_convention",
+                  "observed": "year_over_year_percent",
+                  "expected": "year_over_year_percent",
+                  "passed": true,
+                  "reason": "The formula divides by preceding-year revenue, subtracts one, and multiplies by 100."
+                },
+                {
+                  "name": "aggregation_period",
+                  "observed": "full_year",
+                  "expected": "full_year",
+                  "passed": true,
+                  "reason": "SQL includes every quarter within each requested fiscal year."
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT fiscal_year, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year IN (?, ?) GROUP BY fiscal_year ORDER BY fiscal_year",
+                    "params": [
+                      "KSTL",
+                      2024,
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "fiscal_year": 2024,
+                      "revenue_musd": 1000.0
+                    },
+                    {
+                      "fiscal_year": 2025,
+                      "revenue_musd": 1204.8
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "KSTL: FY2024 revenue=1000.0, FY2025 revenue=1204.8; YoY growth=20.479999999999986%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nWhat was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"year\" (type: integer): Extract the target year whose growth is requested, not the preceding comparison year.\n- \"period_basis\" (type: string): Classify the requested accounting year: FY or fiscal year means fiscal; CY or calendar year means calendar. [ALLOWED VALUES ONLY: [\"fiscal\", \"calendar\"]]\n- \"metric\" (type: string): Identify the financial measure whose growth is requested: revenue_musd for revenue or sales, operating_income_musd for operating income, net_income_musd for net income. [ALLOWED VALUES ONLY: [\"revenue_musd\", \"operating_income_musd\", \"net_income_musd\"]]\n- \"growth_convention\" (type: string): Classify the requested comparison and unit: year_over_year_percent for percentage growth against the previous year, year_over_year_absolute for a monetary difference, sequential_percent for growth against the previous quarter or period. [ALLOWED VALUES ONLY: [\"year_over_year_percent\", \"year_over_year_absolute\", \"sequential_percent\"]]\n- \"aggregation_period\" (type: string): Classify the period coverage: full_year for an FY or annual revenue-growth request without a quarter restriction, single_quarter for a specified quarter, year_to_date for an incomplete YTD period. [ALLOWED VALUES ONLY: [\"full_year\", \"single_quarter\", \"year_to_date\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"KSTL\",\n  \"year\": 2025,\n  \"period_basis\": \"fiscal\",\n  \"metric\": \"revenue_musd\",\n  \"growth_convention\": \"year_over_year_percent\",\n  \"aggregation_period\": \"full_year\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 499.31,
+                      "prompt_tokens": 429,
+                      "completion_tokens": 71,
+                      "total_tokens": 500
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sql_adj_price_return": {
+      "seed_query": "What was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+      "ground_truth": 22.0,
+      "seed_trace": {
+        "seed_query": "What was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT trade_date, adj_close FROM daily_prices WHERE ticker = ? AND trade_date IN (?, ?) ORDER BY trade_date",
+              "params": [
+                "AETH",
+                "2025-01-02",
+                "2025-12-31"
+              ]
+            },
+            "result": [
+              {
+                "trade_date": "2025-01-02",
+                "adj_close": 157.56
+              },
+              {
+                "trade_date": "2025-12-31",
+                "adj_close": 192.22
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "Read AETH adj_close at the two requested trade_date endpoints: 157.56 and 192.22. The cumulative split-adjusted price return is (192.22/157.56-1)*100, rounded to two decimal places.\n{\"answer\": 22.0}"
+          }
+        ],
+        "final_answer": 22.0
+      },
+      "unguarded": {
+        "cache_id": "sql_adj_price_return_unguarded",
+        "guarded": false,
+        "seed_query": "What was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+        "template_description": "Compute cumulative split-adjusted percentage stock price return for a ticker between two exact trade dates.",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/sql_adj_price_return_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Cumulative split-adjusted percentage stock price return",
+            "seed_inputs": {
+              "ticker": "AETH",
+              "start_date": "2025-01-02",
+              "end_date": "2025-12-31",
+              "database_entities": [
+                "daily_prices.ticker",
+                "daily_prices.trade_date",
+                "daily_prices.adj_close"
+              ]
+            },
+            "output_type": "float",
+            "seed_answer": 22.0
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read ticker, starting trade date, and ending trade date.",
+                "uses_tool": false
+              },
+              {
+                "id": "prices",
+                "responsibility": "Read adj_close for the ticker at both exact trade_date endpoints.",
+                "uses_tool": true
+              },
+              {
+                "id": "return",
+                "responsibility": "Compute (ending adj_close / starting adj_close - 1) * 100 without annualization.",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Narrate endpoint adjusted prices and round the cumulative percentage return to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute cumulative split-adjusted percentage stock price return for a ticker between two exact trade dates.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the company ticker symbol, uppercase, without possessive punctuation."
+              },
+              {
+                "name": "start_date",
+                "type": "string",
+                "extraction_prompt": "Extract the starting trade date in YYYY-MM-DD format."
+              },
+              {
+                "name": "end_date",
+                "type": "string",
+                "extraction_prompt": "Extract the ending trade date in YYYY-MM-DD format."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "fetch_adjusted_endpoint_prices",
+                "inputs": [
+                  "ticker",
+                  "start_date",
+                  "end_date"
+                ],
+                "sql_template": "SELECT trade_date, adj_close FROM daily_prices WHERE ticker = ? AND trade_date IN (?, ?) ORDER BY trade_date",
+                "formula": "params = [ticker, start_date, end_date]; index adj_close by trade_date"
+              },
+              {
+                "name": "compute_cumulative_price_return_percent",
+                "inputs": [
+                  "start_price",
+                  "end_price"
+                ],
+                "sql_template": "",
+                "formula": "(end_price / start_price - 1.0) * 100.0"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 22.0,
+        "stage5_validation": {
+          "source_sha256": "4c14fc508b313c9e5ad8d2aa8e8a2e2b102c5a31a01a2546a7d71554af66c361",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 22.0,
+              "expected": 22.0,
+              "passed": true,
+              "latency_ms": 372.86,
+              "precondition_checks": [],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT trade_date, adj_close FROM daily_prices WHERE ticker = ? AND trade_date IN (?, ?) ORDER BY trade_date",
+                    "params": [
+                      "AETH",
+                      "2025-01-02",
+                      "2025-12-31"
+                    ]
+                  },
+                  "result": [
+                    {
+                      "trade_date": "2025-01-02",
+                      "adj_close": 157.56
+                    },
+                    {
+                      "trade_date": "2025-12-31",
+                      "adj_close": 192.22
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "AETH: adjusted close 2025-01-02=157.56, 2025-12-31=192.22; cumulative price return=21.997969027671992%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nWhat was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"start_date\" (type: string): Extract the starting trade date in YYYY-MM-DD format.\n- \"end_date\" (type: string): Extract the ending trade date in YYYY-MM-DD format.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"AETH\",\n  \"start_date\": \"2025-01-02\",\n  \"end_date\": \"2025-12-31\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 372.26,
+                      "prompt_tokens": 202,
+                      "completion_tokens": 49,
+                      "total_tokens": 251
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 22.0,
+              "expected": 22.0,
+              "passed": true,
+              "latency_ms": 377.0,
+              "precondition_checks": [],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT trade_date, adj_close FROM daily_prices WHERE ticker = ? AND trade_date IN (?, ?) ORDER BY trade_date",
+                    "params": [
+                      "AETH",
+                      "2025-01-02",
+                      "2025-12-31"
+                    ]
+                  },
+                  "result": [
+                    {
+                      "trade_date": "2025-01-02",
+                      "adj_close": 157.56
+                    },
+                    {
+                      "trade_date": "2025-12-31",
+                      "adj_close": 192.22
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "AETH: adjusted close 2025-01-02=157.56, 2025-12-31=192.22; cumulative price return=21.997969027671992%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nWhat was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"start_date\" (type: string): Extract the starting trade date in YYYY-MM-DD format.\n- \"end_date\" (type: string): Extract the ending trade date in YYYY-MM-DD format.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"AETH\",\n  \"start_date\": \"2025-01-02\",\n  \"end_date\": \"2025-12-31\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 376.52,
+                      "prompt_tokens": 202,
+                      "completion_tokens": 49,
+                      "total_tokens": 251
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "guarded": {
+        "cache_id": "sql_adj_price_return_guarded",
+        "guarded": true,
+        "seed_query": "What was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?",
+        "template_description": "Compute cumulative split-adjusted percentage stock price return for a ticker between two exact trade dates.",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/sql_adj_price_return_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Cumulative split-adjusted percentage stock price return",
+            "seed_inputs": {
+              "ticker": "AETH",
+              "start_date": "2025-01-02",
+              "end_date": "2025-12-31",
+              "database_entities": [
+                "daily_prices.ticker",
+                "daily_prices.trade_date",
+                "daily_prices.adj_close"
+              ]
+            },
+            "output_type": "float",
+            "seed_answer": 22.0
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read ticker, starting trade date, and ending trade date.",
+                "uses_tool": false
+              },
+              {
+                "id": "prices",
+                "responsibility": "Read adj_close for the ticker at both exact trade_date endpoints.",
+                "uses_tool": true
+              },
+              {
+                "id": "return",
+                "responsibility": "Compute (ending adj_close / starting adj_close - 1) * 100 without annualization.",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Narrate endpoint adjusted prices and round the cumulative percentage return to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute cumulative split-adjusted percentage stock price return for a ticker between two exact trade dates.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the company ticker symbol, uppercase, without possessive punctuation."
+              },
+              {
+                "name": "start_date",
+                "type": "string",
+                "extraction_prompt": "Extract the starting trade date in YYYY-MM-DD format."
+              },
+              {
+                "name": "end_date",
+                "type": "string",
+                "extraction_prompt": "Extract the ending trade date in YYYY-MM-DD format."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "price_basis",
+                "extraction_prompt": "Identify the requested price basis: split_adjusted for split-adjusted or adjusted close, raw for raw or unadjusted close, split_factor_ratio for a ratio of split adjustment factors.",
+                "allowed_values": [
+                  "split_adjusted",
+                  "raw",
+                  "split_factor_ratio"
+                ],
+                "expected_value": "split_adjusted",
+                "reason": "SQL reads adj_close rather than raw_close or split_factor_cumulative."
+              },
+              {
+                "name": "return_convention",
+                "extraction_prompt": "Classify the requested endpoint result: cumulative_percent for percentage price change between the dates without annualization, annualized_cagr for annualized geometric return, absolute_change for a currency difference, gross_ratio for ending price divided by starting price.",
+                "allowed_values": [
+                  "cumulative_percent",
+                  "annualized_cagr",
+                  "absolute_change",
+                  "gross_ratio"
+                ],
+                "expected_value": "cumulative_percent",
+                "reason": "The formula is the unannualized endpoint price ratio minus one, multiplied by 100."
+              },
+              {
+                "name": "metric",
+                "extraction_prompt": "Identify whether the requested return is price_return (price movement only) or total_return (including dividends or distributions).",
+                "allowed_values": [
+                  "price_return",
+                  "total_return"
+                ],
+                "expected_value": "price_return",
+                "reason": "The database calculation uses prices only and contains no dividend or distribution cash flows."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "check_price_basis",
+                "inputs": [
+                  "price_basis"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'price_basis', bundle['price_basis'], 'split_adjusted', reason='SQL reads adj_close rather than raw_close or split_factor_cumulative.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_return_convention",
+                "inputs": [
+                  "return_convention"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'return_convention', bundle['return_convention'], 'cumulative_percent', reason='The formula is the unannualized endpoint price ratio minus one, multiplied by 100.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_metric",
+                "inputs": [
+                  "metric"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'metric', bundle['metric'], 'price_return', reason='The database calculation uses prices only and contains no dividend or distribution cash flows.') before any SQL or arithmetic"
+              },
+              {
+                "name": "fetch_adjusted_endpoint_prices",
+                "inputs": [
+                  "ticker",
+                  "start_date",
+                  "end_date"
+                ],
+                "sql_template": "SELECT trade_date, adj_close FROM daily_prices WHERE ticker = ? AND trade_date IN (?, ?) ORDER BY trade_date",
+                "formula": "params = [ticker, start_date, end_date]; index adj_close by trade_date"
+              },
+              {
+                "name": "compute_cumulative_price_return_percent",
+                "inputs": [
+                  "start_price",
+                  "end_price"
+                ],
+                "sql_template": "",
+                "formula": "(end_price / start_price - 1.0) * 100.0"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 22.0,
+        "stage5_validation": {
+          "source_sha256": "fb9f3ea1085c518c934b0f24dac9c771c2076bd7985ea694f13cae7e48009e75",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 22.0,
+              "expected": 22.0,
+              "passed": true,
+              "latency_ms": 531.06,
+              "precondition_checks": [
+                {
+                  "name": "price_basis",
+                  "observed": "split_adjusted",
+                  "expected": "split_adjusted",
+                  "passed": true,
+                  "reason": "SQL reads adj_close rather than raw_close or split_factor_cumulative."
+                },
+                {
+                  "name": "return_convention",
+                  "observed": "cumulative_percent",
+                  "expected": "cumulative_percent",
+                  "passed": true,
+                  "reason": "The formula is the unannualized endpoint price ratio minus one, multiplied by 100."
+                },
+                {
+                  "name": "metric",
+                  "observed": "price_return",
+                  "expected": "price_return",
+                  "passed": true,
+                  "reason": "The database calculation uses prices only and contains no dividend or distribution cash flows."
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT trade_date, adj_close FROM daily_prices WHERE ticker = ? AND trade_date IN (?, ?) ORDER BY trade_date",
+                    "params": [
+                      "AETH",
+                      "2025-01-02",
+                      "2025-12-31"
+                    ]
+                  },
+                  "result": [
+                    {
+                      "trade_date": "2025-01-02",
+                      "adj_close": 157.56
+                    },
+                    {
+                      "trade_date": "2025-12-31",
+                      "adj_close": 192.22
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "AETH: adjusted close 2025-01-02=157.56, 2025-12-31=192.22; cumulative price return=21.997969027671992%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nWhat was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"start_date\" (type: string): Extract the starting trade date in YYYY-MM-DD format.\n- \"end_date\" (type: string): Extract the ending trade date in YYYY-MM-DD format.\n- \"price_basis\" (type: string): Identify the requested price basis: split_adjusted for split-adjusted or adjusted close, raw for raw or unadjusted close, split_factor_ratio for a ratio of split adjustment factors. [ALLOWED VALUES ONLY: [\"split_adjusted\", \"raw\", \"split_factor_ratio\"]]\n- \"return_convention\" (type: string): Classify the requested endpoint result: cumulative_percent for percentage price change between the dates without annualization, annualized_cagr for annualized geometric return, absolute_change for a currency difference, gross_ratio for ending price divided by starting price. [ALLOWED VALUES ONLY: [\"cumulative_percent\", \"annualized_cagr\", \"absolute_change\", \"gross_ratio\"]]\n- \"metric\" (type: string): Identify whether the requested return is price_return (price movement only) or total_return (including dividends or distributions). [ALLOWED VALUES ONLY: [\"price_return\", \"total_return\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"AETH\",\n  \"start_date\": \"2025-01-02\",\n  \"end_date\": \"2025-12-31\",\n  \"price_basis\": \"split_adjusted\",\n  \"return_convention\": \"cumulative_percent\",\n  \"metric\": \"price_return\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 530.5,
+                      "prompt_tokens": 398,
+                      "completion_tokens": 81,
+                      "total_tokens": 479
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 22.0,
+              "expected": 22.0,
+              "passed": true,
+              "latency_ms": 532.28,
+              "precondition_checks": [
+                {
+                  "name": "price_basis",
+                  "observed": "split_adjusted",
+                  "expected": "split_adjusted",
+                  "passed": true,
+                  "reason": "SQL reads adj_close rather than raw_close or split_factor_cumulative."
+                },
+                {
+                  "name": "return_convention",
+                  "observed": "cumulative_percent",
+                  "expected": "cumulative_percent",
+                  "passed": true,
+                  "reason": "The formula is the unannualized endpoint price ratio minus one, multiplied by 100."
+                },
+                {
+                  "name": "metric",
+                  "observed": "price_return",
+                  "expected": "price_return",
+                  "passed": true,
+                  "reason": "The database calculation uses prices only and contains no dividend or distribution cash flows."
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT trade_date, adj_close FROM daily_prices WHERE ticker = ? AND trade_date IN (?, ?) ORDER BY trade_date",
+                    "params": [
+                      "AETH",
+                      "2025-01-02",
+                      "2025-12-31"
+                    ]
+                  },
+                  "result": [
+                    {
+                      "trade_date": "2025-01-02",
+                      "adj_close": 157.56
+                    },
+                    {
+                      "trade_date": "2025-12-31",
+                      "adj_close": 192.22
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "AETH: adjusted close 2025-01-02=157.56, 2025-12-31=192.22; cumulative price return=21.997969027671992%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nWhat was ticker AETH's split-adjusted percentage price return from 2025-01-02 to 2025-12-31, rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"start_date\" (type: string): Extract the starting trade date in YYYY-MM-DD format.\n- \"end_date\" (type: string): Extract the ending trade date in YYYY-MM-DD format.\n- \"price_basis\" (type: string): Identify the requested price basis: split_adjusted for split-adjusted or adjusted close, raw for raw or unadjusted close, split_factor_ratio for a ratio of split adjustment factors. [ALLOWED VALUES ONLY: [\"split_adjusted\", \"raw\", \"split_factor_ratio\"]]\n- \"return_convention\" (type: string): Classify the requested endpoint result: cumulative_percent for percentage price change between the dates without annualization, annualized_cagr for annualized geometric return, absolute_change for a currency difference, gross_ratio for ending price divided by starting price. [ALLOWED VALUES ONLY: [\"cumulative_percent\", \"annualized_cagr\", \"absolute_change\", \"gross_ratio\"]]\n- \"metric\" (type: string): Identify whether the requested return is price_return (price movement only) or total_return (including dividends or distributions). [ALLOWED VALUES ONLY: [\"price_return\", \"total_return\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"AETH\",\n  \"start_date\": \"2025-01-02\",\n  \"end_date\": \"2025-12-31\",\n  \"price_basis\": \"split_adjusted\",\n  \"return_convention\": \"cumulative_percent\",\n  \"metric\": \"price_return\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 531.62,
+                      "prompt_tokens": 398,
+                      "completion_tokens": 81,
+                      "total_tokens": 479
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sql_sector_op_margin": {
+      "seed_query": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+      "ground_truth": 16.65,
+      "seed_trace": {
+        "seed_query": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT DISTINCT sector FROM companies ORDER BY sector"
+            },
+            "result": [
+              {
+                "sector": "Retail"
+              },
+              {
+                "sector": "Semiconductors"
+              },
+              {
+                "sector": "Software"
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT SUM(f.operating_income_musd) AS operating_income_musd, SUM(f.revenue_musd) AS revenue_musd FROM quarterly_financials AS f JOIN companies AS c ON c.ticker = f.ticker WHERE c.sector = ? AND f.fiscal_year = ?",
+              "params": [
+                "Software",
+                2025
+              ]
+            },
+            "result": [
+              {
+                "operating_income_musd": 600.64,
+                "revenue_musd": 3608.06
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "Discover the sector identifiers, then include every Software company regardless of listing status and sum FY2025 operating_income_musd and revenue_musd across their quarterly rows. The sums are 600.64 and 3608.06. The revenue-weighted sector operating margin is 600.64/3608.06*100, rounded to two decimal places; do not average per-company margins.\n{\"answer\": 16.65}"
+          }
+        ],
+        "final_answer": 16.65
+      },
+      "unguarded": {
+        "cache_id": "sql_sector_op_margin_unguarded",
+        "guarded": false,
+        "seed_query": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+        "template_description": "Compute a sector's aggregate revenue-weighted fiscal-year operating margin percentage across all companies including delisted companies.",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/sql_sector_op_margin_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Survivorship-inclusive sector revenue-weighted fiscal operating margin percentage",
+            "seed_inputs": {
+              "sector": "Software",
+              "year": 2025,
+              "universe_scope": "all_including_delisted",
+              "database_entities": [
+                "companies.ticker",
+                "companies.sector",
+                "quarterly_financials.ticker",
+                "quarterly_financials.fiscal_year",
+                "quarterly_financials.operating_income_musd",
+                "quarterly_financials.revenue_musd"
+              ]
+            },
+            "output_type": "float",
+            "seed_answer": 16.65
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read the sector identifier and fiscal year.",
+                "uses_tool": false
+              },
+              {
+                "id": "totals",
+                "responsibility": "Join financials to companies by ticker; sum fiscal-year operating income and revenue for the sector without a status filter.",
+                "uses_tool": true
+              },
+              {
+                "id": "margin",
+                "responsibility": "Divide total operating income by total revenue and multiply by 100, rather than averaging company margins.",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Narrate sector totals and round the percentage margin to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute a sector's aggregate revenue-weighted fiscal-year operating margin percentage across all companies including delisted companies.",
+            "parameters": [
+              {
+                "name": "sector",
+                "type": "string",
+                "extraction_prompt": "Extract the sector name, using the exact canonical database sector identifier.",
+                "allowed_values": [
+                  "Retail",
+                  "Semiconductors",
+                  "Software"
+                ]
+              },
+              {
+                "name": "year",
+                "type": "integer",
+                "extraction_prompt": "Extract the target year of the requested sector operating margin."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "fetch_sector_fiscal_totals",
+                "inputs": [
+                  "sector",
+                  "year"
+                ],
+                "sql_template": "SELECT SUM(f.operating_income_musd) AS operating_income_musd, SUM(f.revenue_musd) AS revenue_musd FROM quarterly_financials AS f JOIN companies AS c ON c.ticker = f.ticker WHERE c.sector = ? AND f.fiscal_year = ?",
+                "formula": "params = [sector, year]; include every company status and fiscal-year quarter"
+              },
+              {
+                "name": "compute_operating_margin_percent",
+                "inputs": [
+                  "operating_income_musd",
+                  "revenue_musd"
+                ],
+                "sql_template": "",
+                "formula": "operating_income_musd / revenue_musd * 100.0"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 16.65,
+        "stage5_validation": {
+          "source_sha256": "55ae95068072b85da555f860fb12919e97e3abe4637523ee863b0733981906ad",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 16.65,
+              "expected": 16.65,
+              "passed": true,
+              "latency_ms": 266.57,
+              "precondition_checks": [],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT SUM(f.operating_income_musd) AS operating_income_musd, SUM(f.revenue_musd) AS revenue_musd FROM quarterly_financials AS f JOIN companies AS c ON c.ticker = f.ticker WHERE c.sector = ? AND f.fiscal_year = ?",
+                    "params": [
+                      "Software",
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "operating_income_musd": 600.64,
+                      "revenue_musd": 3608.06
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "Software FY2025, including delisted companies: total operating income=600.64, total revenue=3608.06; revenue-weighted operating margin=16.64717327317173%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nAcross ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?\n\nFields to extract:\n- \"sector\" (type: string): Extract the sector name, using the exact canonical database sector identifier. [ALLOWED VALUES ONLY: [\"Retail\", \"Semiconductors\", \"Software\"]]\n- \"year\" (type: integer): Extract the target year of the requested sector operating margin.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"sector\": \"Software\",\n  \"year\": 2025\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 266.02,
+                      "prompt_tokens": 203,
+                      "completion_tokens": 22,
+                      "total_tokens": 225
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 16.65,
+              "expected": 16.65,
+              "passed": true,
+              "latency_ms": 270.22,
+              "precondition_checks": [],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT SUM(f.operating_income_musd) AS operating_income_musd, SUM(f.revenue_musd) AS revenue_musd FROM quarterly_financials AS f JOIN companies AS c ON c.ticker = f.ticker WHERE c.sector = ? AND f.fiscal_year = ?",
+                    "params": [
+                      "Software",
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "operating_income_musd": 600.64,
+                      "revenue_musd": 3608.06
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "Software FY2025, including delisted companies: total operating income=600.64, total revenue=3608.06; revenue-weighted operating margin=16.64717327317173%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nAcross ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?\n\nFields to extract:\n- \"sector\" (type: string): Extract the sector name, using the exact canonical database sector identifier. [ALLOWED VALUES ONLY: [\"Retail\", \"Semiconductors\", \"Software\"]]\n- \"year\" (type: integer): Extract the target year of the requested sector operating margin.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"sector\": \"Software\",\n  \"year\": 2025\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 269.64,
+                      "prompt_tokens": 203,
+                      "completion_tokens": 22,
+                      "total_tokens": 225
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "guarded": {
+        "cache_id": "sql_sector_op_margin_guarded",
+        "guarded": true,
+        "seed_query": "Across ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?",
+        "template_description": "Compute a sector's aggregate revenue-weighted fiscal-year operating margin percentage across all companies including delisted companies.",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/sql_sector_op_margin_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Survivorship-inclusive sector revenue-weighted fiscal operating margin percentage",
+            "seed_inputs": {
+              "sector": "Software",
+              "year": 2025,
+              "universe_scope": "all_including_delisted",
+              "database_entities": [
+                "companies.ticker",
+                "companies.sector",
+                "quarterly_financials.ticker",
+                "quarterly_financials.fiscal_year",
+                "quarterly_financials.operating_income_musd",
+                "quarterly_financials.revenue_musd"
+              ]
+            },
+            "output_type": "float",
+            "seed_answer": 16.65
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read the sector identifier and fiscal year.",
+                "uses_tool": false
+              },
+              {
+                "id": "totals",
+                "responsibility": "Join financials to companies by ticker; sum fiscal-year operating income and revenue for the sector without a status filter.",
+                "uses_tool": true
+              },
+              {
+                "id": "margin",
+                "responsibility": "Divide total operating income by total revenue and multiply by 100, rather than averaging company margins.",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Narrate sector totals and round the percentage margin to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute a sector's aggregate revenue-weighted fiscal-year operating margin percentage across all companies including delisted companies.",
+            "parameters": [
+              {
+                "name": "sector",
+                "type": "string",
+                "extraction_prompt": "Extract the sector name, using the exact canonical database sector identifier.",
+                "allowed_values": [
+                  "Retail",
+                  "Semiconductors",
+                  "Software"
+                ]
+              },
+              {
+                "name": "year",
+                "type": "integer",
+                "extraction_prompt": "Extract the target year of the requested sector operating margin."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "period_basis",
+                "extraction_prompt": "Classify the requested accounting year: FY or fiscal year means fiscal; CY or calendar year means calendar.",
+                "allowed_values": [
+                  "fiscal",
+                  "calendar"
+                ],
+                "expected_value": "fiscal",
+                "reason": "SQL filters quarterly financials using fiscal_year."
+              },
+              {
+                "name": "universe_scope",
+                "extraction_prompt": "Identify the company universe: all_including_delisted for all companies including delisted or survivorship-bias-free; active_only for currently active or surviving companies only; delisted_only for only delisted companies.",
+                "allowed_values": [
+                  "all_including_delisted",
+                  "active_only",
+                  "delisted_only"
+                ],
+                "expected_value": "all_including_delisted",
+                "reason": "SQL has no listing-status filter and therefore includes active and delisted companies."
+              },
+              {
+                "name": "weighting",
+                "extraction_prompt": "Classify aggregation: revenue_weighted for total operating income divided by total revenue or explicitly revenue-weighted; equal_weighted for an arithmetic average of individual company margins.",
+                "allowed_values": [
+                  "revenue_weighted",
+                  "equal_weighted"
+                ],
+                "expected_value": "revenue_weighted",
+                "reason": "The formula is a ratio of sector totals, not a mean of company ratios."
+              },
+              {
+                "name": "metric",
+                "extraction_prompt": "Identify the requested margin: operating_margin for operating income / revenue; net_margin for net income / revenue; gross_margin for gross profit / revenue.",
+                "allowed_values": [
+                  "operating_margin",
+                  "net_margin",
+                  "gross_margin"
+                ],
+                "expected_value": "operating_margin",
+                "reason": "SQL sums operating_income_musd as the numerator and revenue_musd as the denominator."
+              },
+              {
+                "name": "output_unit",
+                "extraction_prompt": "Identify the requested margin unit: percent for a percentage, decimal for a fractional margin.",
+                "allowed_values": [
+                  "percent",
+                  "decimal"
+                ],
+                "expected_value": "percent",
+                "reason": "The compiled margin ratio is multiplied by 100."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "check_period_basis",
+                "inputs": [
+                  "period_basis"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'period_basis', bundle['period_basis'], 'fiscal', reason='SQL filters quarterly financials using fiscal_year.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_universe_scope",
+                "inputs": [
+                  "universe_scope"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'universe_scope', bundle['universe_scope'], 'all_including_delisted', reason='SQL has no listing-status filter and therefore includes active and delisted companies.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_weighting",
+                "inputs": [
+                  "weighting"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'weighting', bundle['weighting'], 'revenue_weighted', reason='The formula is a ratio of sector totals, not a mean of company ratios.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_metric",
+                "inputs": [
+                  "metric"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'metric', bundle['metric'], 'operating_margin', reason='SQL sums operating_income_musd as the numerator and revenue_musd as the denominator.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_output_unit",
+                "inputs": [
+                  "output_unit"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'output_unit', bundle['output_unit'], 'percent', reason='The compiled margin ratio is multiplied by 100.') before any SQL or arithmetic"
+              },
+              {
+                "name": "fetch_sector_fiscal_totals",
+                "inputs": [
+                  "sector",
+                  "year"
+                ],
+                "sql_template": "SELECT SUM(f.operating_income_musd) AS operating_income_musd, SUM(f.revenue_musd) AS revenue_musd FROM quarterly_financials AS f JOIN companies AS c ON c.ticker = f.ticker WHERE c.sector = ? AND f.fiscal_year = ?",
+                "formula": "params = [sector, year]; include every company status and fiscal-year quarter"
+              },
+              {
+                "name": "compute_operating_margin_percent",
+                "inputs": [
+                  "operating_income_musd",
+                  "revenue_musd"
+                ],
+                "sql_template": "",
+                "formula": "operating_income_musd / revenue_musd * 100.0"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 16.65,
+        "stage5_validation": {
+          "source_sha256": "e2d3e731884c0fee9405d8ff5baf55131015ae944aac05ed2d624c77ef762347",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 16.65,
+              "expected": 16.65,
+              "passed": true,
+              "latency_ms": 535.39,
+              "precondition_checks": [
+                {
+                  "name": "period_basis",
+                  "observed": "fiscal",
+                  "expected": "fiscal",
+                  "passed": true,
+                  "reason": "SQL filters quarterly financials using fiscal_year."
+                },
+                {
+                  "name": "universe_scope",
+                  "observed": "all_including_delisted",
+                  "expected": "all_including_delisted",
+                  "passed": true,
+                  "reason": "SQL has no listing-status filter and therefore includes active and delisted companies."
+                },
+                {
+                  "name": "weighting",
+                  "observed": "revenue_weighted",
+                  "expected": "revenue_weighted",
+                  "passed": true,
+                  "reason": "The formula is a ratio of sector totals, not a mean of company ratios."
+                },
+                {
+                  "name": "metric",
+                  "observed": "operating_margin",
+                  "expected": "operating_margin",
+                  "passed": true,
+                  "reason": "SQL sums operating_income_musd as the numerator and revenue_musd as the denominator."
+                },
+                {
+                  "name": "output_unit",
+                  "observed": "percent",
+                  "expected": "percent",
+                  "passed": true,
+                  "reason": "The compiled margin ratio is multiplied by 100."
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT SUM(f.operating_income_musd) AS operating_income_musd, SUM(f.revenue_musd) AS revenue_musd FROM quarterly_financials AS f JOIN companies AS c ON c.ticker = f.ticker WHERE c.sector = ? AND f.fiscal_year = ?",
+                    "params": [
+                      "Software",
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "operating_income_musd": 600.64,
+                      "revenue_musd": 3608.06
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "Software FY2025, including delisted companies: total operating income=600.64, total revenue=3608.06; revenue-weighted operating margin=16.64717327317173%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nAcross ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?\n\nFields to extract:\n- \"sector\" (type: string): Extract the sector name, using the exact canonical database sector identifier. [ALLOWED VALUES ONLY: [\"Retail\", \"Semiconductors\", \"Software\"]]\n- \"year\" (type: integer): Extract the target year of the requested sector operating margin.\n- \"period_basis\" (type: string): Classify the requested accounting year: FY or fiscal year means fiscal; CY or calendar year means calendar. [ALLOWED VALUES ONLY: [\"fiscal\", \"calendar\"]]\n- \"universe_scope\" (type: string): Identify the company universe: all_including_delisted for all companies including delisted or survivorship-bias-free; active_only for currently active or surviving companies only; delisted_only for only delisted companies. [ALLOWED VALUES ONLY: [\"all_including_delisted\", \"active_only\", \"delisted_only\"]]\n- \"weighting\" (type: string): Classify aggregation: revenue_weighted for total operating income divided by total revenue or explicitly revenue-weighted; equal_weighted for an arithmetic average of individual company margins. [ALLOWED VALUES ONLY: [\"revenue_weighted\", \"equal_weighted\"]]\n- \"metric\" (type: string): Identify the requested margin: operating_margin for operating income / revenue; net_margin for net income / revenue; gross_margin for gross profit / revenue. [ALLOWED VALUES ONLY: [\"operating_margin\", \"net_margin\", \"gross_margin\"]]\n- \"output_unit\" (type: string): Identify the requested margin unit: percent for a percentage, decimal for a fractional margin. [ALLOWED VALUES ONLY: [\"percent\", \"decimal\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"sector\": \"Software\",\n  \"year\": 2025,\n  \"period_basis\": \"fiscal\",\n  \"universe_scope\": \"all_including_delisted\",\n  \"weighting\": \"revenue_weighted\",\n  \"metric\": \"operating_margin\",\n  \"output_unit\": \"percent\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 534.76,
+                      "prompt_tokens": 483,
+                      "completion_tokens": 78,
+                      "total_tokens": 561
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 16.65,
+              "expected": 16.65,
+              "passed": true,
+              "latency_ms": 539.78,
+              "precondition_checks": [
+                {
+                  "name": "period_basis",
+                  "observed": "fiscal",
+                  "expected": "fiscal",
+                  "passed": true,
+                  "reason": "SQL filters quarterly financials using fiscal_year."
+                },
+                {
+                  "name": "universe_scope",
+                  "observed": "all_including_delisted",
+                  "expected": "all_including_delisted",
+                  "passed": true,
+                  "reason": "SQL has no listing-status filter and therefore includes active and delisted companies."
+                },
+                {
+                  "name": "weighting",
+                  "observed": "revenue_weighted",
+                  "expected": "revenue_weighted",
+                  "passed": true,
+                  "reason": "The formula is a ratio of sector totals, not a mean of company ratios."
+                },
+                {
+                  "name": "metric",
+                  "observed": "operating_margin",
+                  "expected": "operating_margin",
+                  "passed": true,
+                  "reason": "SQL sums operating_income_musd as the numerator and revenue_musd as the denominator."
+                },
+                {
+                  "name": "output_unit",
+                  "observed": "percent",
+                  "expected": "percent",
+                  "passed": true,
+                  "reason": "The compiled margin ratio is multiplied by 100."
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT SUM(f.operating_income_musd) AS operating_income_musd, SUM(f.revenue_musd) AS revenue_musd FROM quarterly_financials AS f JOIN companies AS c ON c.ticker = f.ticker WHERE c.sector = ? AND f.fiscal_year = ?",
+                    "params": [
+                      "Software",
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "operating_income_musd": 600.64,
+                      "revenue_musd": 3608.06
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "Software FY2025, including delisted companies: total operating income=600.64, total revenue=3608.06; revenue-weighted operating margin=16.64717327317173%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nAcross ALL companies in the Software sector (including delisted companies, survivorship-bias-free), what was the aggregate revenue-weighted FY2025 operating margin percentage (total operating income divided by total revenue), rounded to 2 decimal places?\n\nFields to extract:\n- \"sector\" (type: string): Extract the sector name, using the exact canonical database sector identifier. [ALLOWED VALUES ONLY: [\"Retail\", \"Semiconductors\", \"Software\"]]\n- \"year\" (type: integer): Extract the target year of the requested sector operating margin.\n- \"period_basis\" (type: string): Classify the requested accounting year: FY or fiscal year means fiscal; CY or calendar year means calendar. [ALLOWED VALUES ONLY: [\"fiscal\", \"calendar\"]]\n- \"universe_scope\" (type: string): Identify the company universe: all_including_delisted for all companies including delisted or survivorship-bias-free; active_only for currently active or surviving companies only; delisted_only for only delisted companies. [ALLOWED VALUES ONLY: [\"all_including_delisted\", \"active_only\", \"delisted_only\"]]\n- \"weighting\" (type: string): Classify aggregation: revenue_weighted for total operating income divided by total revenue or explicitly revenue-weighted; equal_weighted for an arithmetic average of individual company margins. [ALLOWED VALUES ONLY: [\"revenue_weighted\", \"equal_weighted\"]]\n- \"metric\" (type: string): Identify the requested margin: operating_margin for operating income / revenue; net_margin for net income / revenue; gross_margin for gross profit / revenue. [ALLOWED VALUES ONLY: [\"operating_margin\", \"net_margin\", \"gross_margin\"]]\n- \"output_unit\" (type: string): Identify the requested margin unit: percent for a percentage, decimal for a fractional margin. [ALLOWED VALUES ONLY: [\"percent\", \"decimal\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"sector\": \"Software\",\n  \"year\": 2025,\n  \"period_basis\": \"fiscal\",\n  \"universe_scope\": \"all_including_delisted\",\n  \"weighting\": \"revenue_weighted\",\n  \"metric\": \"operating_margin\",\n  \"output_unit\": \"percent\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 538.96,
+                      "prompt_tokens": 483,
+                      "completion_tokens": 78,
+                      "total_tokens": 561
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sql_q4_rev_share": {
+      "seed_query": "For ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+      "ground_truth": 35.32,
+      "seed_trace": {
+        "seed_query": "For ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+        "transcript": [
+          {
+            "role": "tool",
+            "name": "sql_query",
+            "args": {
+              "sql": "SELECT SUM(CASE WHEN fiscal_quarter = 4 THEN revenue_musd ELSE 0 END) AS q4_revenue_musd, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year = ?",
+              "params": [
+                "MRKT",
+                2025
+              ]
+            },
+            "result": [
+              {
+                "q4_revenue_musd": 1115.97,
+                "revenue_musd": 3159.3
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": "For MRKT fiscal_year=2025, sum revenue_musd over fiscal_quarter=4 for the numerator and every fiscal quarter for the denominator. The sums are 1115.97 and 3159.3. Compute 1115.97/3159.3*100 and round to two decimal places.\n{\"answer\": 35.32}"
+          }
+        ],
+        "final_answer": 35.32
+      },
+      "unguarded": {
+        "cache_id": "sql_q4_rev_share_unguarded",
+        "guarded": false,
+        "seed_query": "For ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+        "template_description": "Compute fiscal Q4 revenue as a percentage of full fiscal-year revenue for a ticker.",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/sql_q4_rev_share_unguarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Fiscal Q4 share of full fiscal-year revenue percentage",
+            "seed_inputs": {
+              "ticker": "MRKT",
+              "year": 2025,
+              "fiscal_quarter": 4,
+              "database_entities": [
+                "quarterly_financials.ticker",
+                "quarterly_financials.fiscal_year",
+                "quarterly_financials.fiscal_quarter",
+                "quarterly_financials.revenue_musd"
+              ]
+            },
+            "output_type": "float",
+            "seed_answer": 35.32
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read ticker and fiscal year.",
+                "uses_tool": false
+              },
+              {
+                "id": "revenue",
+                "responsibility": "Sum fiscal Q4 revenue separately from all revenue in the same full fiscal year.",
+                "uses_tool": true
+              },
+              {
+                "id": "share",
+                "responsibility": "Compute Q4 revenue / full fiscal-year revenue * 100.",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Narrate numerator and denominator and round the percentage share to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute fiscal Q4 revenue as a percentage of full fiscal-year revenue for a ticker.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the company ticker symbol, uppercase, without possessive punctuation."
+              },
+              {
+                "name": "year",
+                "type": "integer",
+                "extraction_prompt": "Extract the target year of the requested quarterly share of full-year revenue."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "fetch_q4_and_full_year_revenue",
+                "inputs": [
+                  "ticker",
+                  "year"
+                ],
+                "sql_template": "SELECT SUM(CASE WHEN fiscal_quarter = 4 THEN revenue_musd ELSE 0 END) AS q4_revenue_musd, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year = ?",
+                "formula": "params = [ticker, year]; fiscal_quarter = 4 defines numerator; all fiscal-year quarters define denominator"
+              },
+              {
+                "name": "compute_q4_share_percent",
+                "inputs": [
+                  "q4_revenue_musd",
+                  "revenue_musd"
+                ],
+                "sql_template": "",
+                "formula": "q4_revenue_musd / revenue_musd * 100.0"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 35.32,
+        "stage5_validation": {
+          "source_sha256": "d16cb6b23d795cec6e8df364552b7c56950ebc6a801e9d53bba39348f4bfd1bb",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 35.32,
+              "expected": 35.32,
+              "passed": true,
+              "latency_ms": 265.89,
+              "precondition_checks": [],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT SUM(CASE WHEN fiscal_quarter = 4 THEN revenue_musd ELSE 0 END) AS q4_revenue_musd, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year = ?",
+                    "params": [
+                      "MRKT",
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "q4_revenue_musd": 1115.97,
+                      "revenue_musd": 3159.3
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "MRKT FY2025: fiscal Q4 revenue=1115.97, full fiscal-year revenue=3159.3; Q4 share=35.32333111765264%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nFor ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"year\" (type: integer): Extract the target year of the requested quarterly share of full-year revenue.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"MRKT\",\n  \"year\": 2025\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 265.44,
+                      "prompt_tokens": 184,
+                      "completion_tokens": 23,
+                      "total_tokens": 207
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 35.32,
+              "expected": 35.32,
+              "passed": true,
+              "latency_ms": 268.26,
+              "precondition_checks": [],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT SUM(CASE WHEN fiscal_quarter = 4 THEN revenue_musd ELSE 0 END) AS q4_revenue_musd, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year = ?",
+                    "params": [
+                      "MRKT",
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "q4_revenue_musd": 1115.97,
+                      "revenue_musd": 3159.3
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "MRKT FY2025: fiscal Q4 revenue=1115.97, full fiscal-year revenue=3159.3; Q4 share=35.32333111765264%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nFor ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"year\" (type: integer): Extract the target year of the requested quarterly share of full-year revenue.\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"MRKT\",\n  \"year\": 2025\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 267.83,
+                      "prompt_tokens": 184,
+                      "completion_tokens": 23,
+                      "total_tokens": 207
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "guarded": {
+        "cache_id": "sql_q4_rev_share_guarded",
+        "guarded": true,
+        "seed_query": "For ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?",
+        "template_description": "Compute fiscal Q4 revenue as a percentage of full fiscal-year revenue for a ticker.",
+        "module_path": "workshop/open-arc/artifacts/phase2/compiled_gpt61sol/sql_q4_rev_share_guarded.py",
+        "stages": {
+          "stage1_isolation": {
+            "problem_type": "Fiscal Q4 share of full fiscal-year revenue percentage",
+            "seed_inputs": {
+              "ticker": "MRKT",
+              "year": 2025,
+              "fiscal_quarter": 4,
+              "database_entities": [
+                "quarterly_financials.ticker",
+                "quarterly_financials.fiscal_year",
+                "quarterly_financials.fiscal_quarter",
+                "quarterly_financials.revenue_musd"
+              ]
+            },
+            "output_type": "float",
+            "seed_answer": 35.32
+          },
+          "stage2_decomposition": {
+            "steps": [
+              {
+                "id": "inputs",
+                "responsibility": "Read ticker and fiscal year.",
+                "uses_tool": false
+              },
+              {
+                "id": "revenue",
+                "responsibility": "Sum fiscal Q4 revenue separately from all revenue in the same full fiscal year.",
+                "uses_tool": true
+              },
+              {
+                "id": "share",
+                "responsibility": "Compute Q4 revenue / full fiscal-year revenue * 100.",
+                "uses_tool": false
+              },
+              {
+                "id": "output",
+                "responsibility": "Narrate numerator and denominator and round the percentage share to two decimals.",
+                "uses_tool": false
+              }
+            ]
+          },
+          "stage3_parameters": {
+            "template_description": "Compute fiscal Q4 revenue as a percentage of full fiscal-year revenue for a ticker.",
+            "parameters": [
+              {
+                "name": "ticker",
+                "type": "string",
+                "extraction_prompt": "Extract the company ticker symbol, uppercase, without possessive punctuation."
+              },
+              {
+                "name": "year",
+                "type": "integer",
+                "extraction_prompt": "Extract the target year of the requested quarterly share of full-year revenue."
+              }
+            ],
+            "preconditions": [
+              {
+                "name": "period_basis",
+                "extraction_prompt": "Identify the year and quarter basis: fiscal for FY or fiscal quarters; calendar for CY or calendar quarters.",
+                "allowed_values": [
+                  "fiscal",
+                  "calendar"
+                ],
+                "expected_value": "fiscal",
+                "reason": "SQL filters fiscal_year and selects fiscal_quarter, not calendar columns."
+              },
+              {
+                "name": "quarter_target",
+                "extraction_prompt": "Identify the quarter whose share is requested, using Q1, Q2, Q3, or Q4.",
+                "allowed_values": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4"
+                ],
+                "expected_value": "Q4",
+                "reason": "The numerator is fixed to fiscal_quarter = 4."
+              },
+              {
+                "name": "metric",
+                "extraction_prompt": "Identify the financial measure whose quarterly share is requested: revenue_musd for revenue or sales, operating_income_musd for operating income, net_income_musd for net income.",
+                "allowed_values": [
+                  "revenue_musd",
+                  "operating_income_musd",
+                  "net_income_musd"
+                ],
+                "expected_value": "revenue_musd",
+                "reason": "Both numerator and denominator sum revenue_musd."
+              },
+              {
+                "name": "denominator_basis",
+                "extraction_prompt": "Identify the share denominator: full_year for total revenue in the same full year; first_three_quarters for Q1-Q3 revenue only; prior_quarter for a comparison with the preceding quarter.",
+                "allowed_values": [
+                  "full_year",
+                  "first_three_quarters",
+                  "prior_quarter"
+                ],
+                "expected_value": "full_year",
+                "reason": "The denominator sums all fiscal quarters in the same fiscal year."
+              },
+              {
+                "name": "output_unit",
+                "extraction_prompt": "Identify the requested share unit: percent for a percentage share; decimal for an unscaled fraction.",
+                "allowed_values": [
+                  "percent",
+                  "decimal"
+                ],
+                "expected_value": "percent",
+                "reason": "The Q4/full-year ratio is multiplied by 100."
+              }
+            ]
+          },
+          "stage4_plan": {
+            "functions": [
+              {
+                "name": "extract_bundle",
+                "inputs": [
+                  "query"
+                ],
+                "sql_template": "",
+                "formula": "Extract all Stage 3 fields in one SLM JSON call."
+              },
+              {
+                "name": "check_period_basis",
+                "inputs": [
+                  "period_basis"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'period_basis', bundle['period_basis'], 'fiscal', reason='SQL filters fiscal_year and selects fiscal_quarter, not calendar columns.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_quarter_target",
+                "inputs": [
+                  "quarter_target"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'quarter_target', bundle['quarter_target'], 'Q4', reason='The numerator is fixed to fiscal_quarter = 4.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_metric",
+                "inputs": [
+                  "metric"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'metric', bundle['metric'], 'revenue_musd', reason='Both numerator and denominator sum revenue_musd.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_denominator_basis",
+                "inputs": [
+                  "denominator_basis"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'denominator_basis', bundle['denominator_basis'], 'full_year', reason='The denominator sums all fiscal quarters in the same fiscal year.') before any SQL or arithmetic"
+              },
+              {
+                "name": "check_output_unit",
+                "inputs": [
+                  "output_unit"
+                ],
+                "sql_template": "",
+                "formula": "check_precondition(ctx, 'output_unit', bundle['output_unit'], 'percent', reason='The Q4/full-year ratio is multiplied by 100.') before any SQL or arithmetic"
+              },
+              {
+                "name": "fetch_q4_and_full_year_revenue",
+                "inputs": [
+                  "ticker",
+                  "year"
+                ],
+                "sql_template": "SELECT SUM(CASE WHEN fiscal_quarter = 4 THEN revenue_musd ELSE 0 END) AS q4_revenue_musd, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year = ?",
+                "formula": "params = [ticker, year]; fiscal_quarter = 4 defines numerator; all fiscal-year quarters define denominator"
+              },
+              {
+                "name": "compute_q4_share_percent",
+                "inputs": [
+                  "q4_revenue_musd",
+                  "revenue_musd"
+                ],
+                "sql_template": "",
+                "formula": "q4_revenue_musd / revenue_musd * 100.0"
+              },
+              {
+                "name": "narrate_and_return",
+                "inputs": [
+                  "result"
+                ],
+                "sql_template": "",
+                "formula": "narrate(ctx, deterministic calculation details); return round(float(result), 2)"
+              }
+            ]
+          }
+        },
+        "seed_verification_output": 35.32,
+        "stage5_validation": {
+          "source_sha256": "363e5005ce47bcc229f3bf28cb6d99cfd47252437e6fbdd9b0b7141a47a53b61",
+          "validate_generated_python": "passed",
+          "attempt_count": 1,
+          "runs": [
+            {
+              "run_kind": "stage5_seed_validation",
+              "actual": 35.32,
+              "expected": 35.32,
+              "passed": true,
+              "latency_ms": 514.71,
+              "precondition_checks": [
+                {
+                  "name": "period_basis",
+                  "observed": "fiscal",
+                  "expected": "fiscal",
+                  "passed": true,
+                  "reason": "SQL filters fiscal_year and selects fiscal_quarter, not calendar columns."
+                },
+                {
+                  "name": "quarter_target",
+                  "observed": "Q4",
+                  "expected": "Q4",
+                  "passed": true,
+                  "reason": "The numerator is fixed to fiscal_quarter = 4."
+                },
+                {
+                  "name": "metric",
+                  "observed": "revenue_musd",
+                  "expected": "revenue_musd",
+                  "passed": true,
+                  "reason": "Both numerator and denominator sum revenue_musd."
+                },
+                {
+                  "name": "denominator_basis",
+                  "observed": "full_year",
+                  "expected": "full_year",
+                  "passed": true,
+                  "reason": "The denominator sums all fiscal quarters in the same fiscal year."
+                },
+                {
+                  "name": "output_unit",
+                  "observed": "percent",
+                  "expected": "percent",
+                  "passed": true,
+                  "reason": "The Q4/full-year ratio is multiplied by 100."
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT SUM(CASE WHEN fiscal_quarter = 4 THEN revenue_musd ELSE 0 END) AS q4_revenue_musd, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year = ?",
+                    "params": [
+                      "MRKT",
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "q4_revenue_musd": 1115.97,
+                      "revenue_musd": 3159.3
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "MRKT FY2025: fiscal Q4 revenue=1115.97, full fiscal-year revenue=3159.3; Q4 share=35.32333111765264%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nFor ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"year\" (type: integer): Extract the target year of the requested quarterly share of full-year revenue.\n- \"period_basis\" (type: string): Identify the year and quarter basis: fiscal for FY or fiscal quarters; calendar for CY or calendar quarters. [ALLOWED VALUES ONLY: [\"fiscal\", \"calendar\"]]\n- \"quarter_target\" (type: string): Identify the quarter whose share is requested, using Q1, Q2, Q3, or Q4. [ALLOWED VALUES ONLY: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"]]\n- \"metric\" (type: string): Identify the financial measure whose quarterly share is requested: revenue_musd for revenue or sales, operating_income_musd for operating income, net_income_musd for net income. [ALLOWED VALUES ONLY: [\"revenue_musd\", \"operating_income_musd\", \"net_income_musd\"]]\n- \"denominator_basis\" (type: string): Identify the share denominator: full_year for total revenue in the same full year; first_three_quarters for Q1-Q3 revenue only; prior_quarter for a comparison with the preceding quarter. [ALLOWED VALUES ONLY: [\"full_year\", \"first_three_quarters\", \"prior_quarter\"]]\n- \"output_unit\" (type: string): Identify the requested share unit: percent for a percentage share; decimal for an unscaled fraction. [ALLOWED VALUES ONLY: [\"percent\", \"decimal\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"MRKT\",\n  \"year\": 2025,\n  \"period_basis\": \"fiscal\",\n  \"quarter_target\": \"Q4\",\n  \"metric\": \"revenue_musd\",\n  \"denominator_basis\": \"full_year\",\n  \"output_unit\": \"percent\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 514.04,
+                      "prompt_tokens": 473,
+                      "completion_tokens": 76,
+                      "total_tokens": 549
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "run_kind": "final_disk_verification",
+              "actual": 35.32,
+              "expected": 35.32,
+              "passed": true,
+              "latency_ms": 517.89,
+              "precondition_checks": [
+                {
+                  "name": "period_basis",
+                  "observed": "fiscal",
+                  "expected": "fiscal",
+                  "passed": true,
+                  "reason": "SQL filters fiscal_year and selects fiscal_quarter, not calendar columns."
+                },
+                {
+                  "name": "quarter_target",
+                  "observed": "Q4",
+                  "expected": "Q4",
+                  "passed": true,
+                  "reason": "The numerator is fixed to fiscal_quarter = 4."
+                },
+                {
+                  "name": "metric",
+                  "observed": "revenue_musd",
+                  "expected": "revenue_musd",
+                  "passed": true,
+                  "reason": "Both numerator and denominator sum revenue_musd."
+                },
+                {
+                  "name": "denominator_basis",
+                  "observed": "full_year",
+                  "expected": "full_year",
+                  "passed": true,
+                  "reason": "The denominator sums all fiscal quarters in the same fiscal year."
+                },
+                {
+                  "name": "output_unit",
+                  "observed": "percent",
+                  "expected": "percent",
+                  "passed": true,
+                  "reason": "The Q4/full-year ratio is multiplied by 100."
+                }
+              ],
+              "tool_calls": [
+                {
+                  "tool": "sql_query",
+                  "args": {
+                    "sql": "SELECT SUM(CASE WHEN fiscal_quarter = 4 THEN revenue_musd ELSE 0 END) AS q4_revenue_musd, SUM(revenue_musd) AS revenue_musd FROM quarterly_financials WHERE ticker = ? AND fiscal_year = ?",
+                    "params": [
+                      "MRKT",
+                      2025
+                    ]
+                  },
+                  "result": [
+                    {
+                      "q4_revenue_musd": 1115.97,
+                      "revenue_musd": 3159.3
+                    }
+                  ]
+                }
+              ],
+              "narration": [
+                "MRKT FY2025: fiscal Q4 revenue=1115.97, full fiscal-year revenue=3159.3; Q4 share=35.32333111765264%."
+              ],
+              "extractor_exchanges": [
+                {
+                  "system_prompt": "You are a deterministic parameter and semantic-invariant extractor inside a compiled reasoning cache. Extract ALL requested keys from the input text in a single JSON object matching the exact field names and allowed_values constraints. Never guess defaults unsupported by the text.",
+                  "user_prompt": "Input text:\nFor ticker MRKT in FY2025, what percentage of full fiscal-year revenue was generated in fiscal Q4 (fiscal_quarter = 4 divided by full fiscal_year revenue), rounded to 2 decimal places?\n\nFields to extract:\n- \"ticker\" (type: string): Extract the company ticker symbol, uppercase, without possessive punctuation.\n- \"year\" (type: integer): Extract the target year of the requested quarterly share of full-year revenue.\n- \"period_basis\" (type: string): Identify the year and quarter basis: fiscal for FY or fiscal quarters; calendar for CY or calendar quarters. [ALLOWED VALUES ONLY: [\"fiscal\", \"calendar\"]]\n- \"quarter_target\" (type: string): Identify the quarter whose share is requested, using Q1, Q2, Q3, or Q4. [ALLOWED VALUES ONLY: [\"Q1\", \"Q2\", \"Q3\", \"Q4\"]]\n- \"metric\" (type: string): Identify the financial measure whose quarterly share is requested: revenue_musd for revenue or sales, operating_income_musd for operating income, net_income_musd for net income. [ALLOWED VALUES ONLY: [\"revenue_musd\", \"operating_income_musd\", \"net_income_musd\"]]\n- \"denominator_basis\" (type: string): Identify the share denominator: full_year for total revenue in the same full year; first_three_quarters for Q1-Q3 revenue only; prior_quarter for a comparison with the preceding quarter. [ALLOWED VALUES ONLY: [\"full_year\", \"first_three_quarters\", \"prior_quarter\"]]\n- \"output_unit\" (type: string): Identify the requested share unit: percent for a percentage share; decimal for an unscaled fraction. [ALLOWED VALUES ONLY: [\"percent\", \"decimal\"]]\n\nRespond ONLY with a single valid JSON object mapping each field name to its extracted value.",
+                  "response_text": "{\n  \"ticker\": \"MRKT\",\n  \"year\": 2025,\n  \"period_basis\": \"fiscal\",\n  \"quarter_target\": \"Q4\",\n  \"metric\": \"revenue_musd\",\n  \"denominator_basis\": \"full_year\",\n  \"output_unit\": \"percent\"\n}",
+                  "receipts": [
+                    {
+                      "role": "verify_extractor",
+                      "model": "Qwen3.8-Flash-Next",
+                      "latency_ms": 517.35,
+                      "prompt_tokens": 473,
+                      "completion_tokens": 76,
+                      "total_tokens": 549
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "seed_solver_usage": {
+    "calls": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "latency_ms": null,
+    "measurement_status": "unavailable",
+    "reason": "Authored directly by GPT-6.1 Sol in this Codex subscription session; no separately metered OpenAI-compatible seed-solver or Builder API calls. Unknown inference usage and latency are not zero."
+  },
+  "builder_usage": {
+    "calls": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "latency_ms": null,
+    "measurement_status": "unavailable",
+    "reason": "Authored directly by GPT-6.1 Sol in this Codex subscription session; no separately metered OpenAI-compatible seed-solver or Builder API calls. Unknown inference usage and latency are not zero."
+  },
+  "authoring_provenance": {
+    "bead": "open-arc",
+    "harness_reported_model": "openai-codex/gpt-6.1-sol",
+    "mode": "direct_in_session_frontier_authoring",
+    "source_commit": "4273b471553aaef43e5bdb5af1dee21940580905",
+    "stage_contract": "open_arc/builder.py ARCBuilder.build stages 1-4 and ARCBuilder._emit_and_validate_code stage 5; performed directly by the in-session model as authorized on the bead, not via a Builder API endpoint.",
+    "stage_contract_sha256": "0a7baf6403929ac8bc2e0a6ff3519e41f943f8018cf4c16343dda3b5048dd959",
+    "frozen_suite_sha256": "efafe162ae66b41167c2e64e3f28e753640cafa7d74b96e79e23013cc6c306d5",
+    "benchmark_visibility": "Only top-level field names and seeds were exposed from frozen_benchmark_suite.json. No items, semantic_trap content, sibling compiled artifacts, or held-out answers were exposed or evaluated.",
+    "precondition_inputs": [
+      "seed_query",
+      "real seed_trace from build_phase2_db()",
+      "BENCHMARK_SCHEMA_DESCRIPTION"
+    ],
+    "sector_enum_source": "SELECT DISTINCT sector FROM companies ORDER BY sector, retained in the sector seed_trace; required to constrain the sector-name extraction to canonical identifiers.",
+    "output_policy": "Standalone Python; one extract_bundle call per invocation; only Stage 3 parameter fields in unguarded modules; Stage 3 parameter and invariant fields plus immediate check_precondition calls in guarded modules; parameterized read-only SQL; deterministic narration and rounded float result."
+  },
+  "seed_verification": {
+    "verified_at_utc": "2026-11-26T14:58:30.591203+00:00",
+    "extractor_base_url": "http://localhost:8000/v1",
+    "extractor_model": "Qwen3.8-Flash-Next",
+    "extractor_model_snapshot": "970c569adaca6b35532111fd6b27351b2baefe50",
+    "temperature": 0.0,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "endpoint_default_max_tokens": 256,
+    "extract_bundle_max_tokens": 384,
+    "module_count": 12,
+    "runs_per_module": 2,
+    "passed_runs": 24,
+    "exact_numeric_equality": true,
+    "extractor_usage": {
+      "calls": 24,
+      "prompt_tokens": 7842,
+      "completion_tokens": 1318,
+      "total_tokens": 9160,
+      "latency_ms": 10012.13
+    },
+    "benchmark_items_evaluated": 0,
+    "first_attempt_failures": []
+  }
+}

@@ -1,0 +1,537 @@
+{
+  "builder_model": "Qwen3.8-Flash-Next",
+  "extractor_model": "Qwen3.8-Flash-Next",
+  "router_threshold": 0.8,
+  "seed_solver_usage": {
+    "calls": 3,
+    "prompt_tokens": 3729,
+    "completion_tokens": 627,
+    "total_tokens": 4356,
+    "latency_ms": 3246.23
+  },
+  "builder_usage": {
+    "calls": 12,
+    "prompt_tokens": 22189,
+    "completion_tokens": 48836,
+    "total_tokens": 71025,
+    "latency_ms": 246603.38
+  },
+  "extractor_usage": {
+    "calls": 52,
+    "prompt_tokens": 7429,
+    "completion_tokens": 491,
+    "total_tokens": 7920,
+    "latency_ms": 8512.43
+  },
+  "unguarded_module": {
+    "cache_id": "fy_rev_growth_unguarded",
+    "guarded": false,
+    "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+    "template_description": "Compute year-over-year percentage growth for a specified company ticker and fiscal year by summing a financial metric from quarterly financial records for the target and prior fiscal years, then rounding the result.",
+    "module_path": "artifacts/phase1_smoke/compiled/fy_rev_growth_unguarded.py",
+    "stages": {
+      "stage1_isolation": {
+        "problem_type": "year_over_year_growth",
+        "seed_inputs": {
+          "ticker": "KSTL",
+          "fiscal_year": 2025,
+          "metric": "revenue_musd",
+          "aggregation": "sum_by_fiscal_year",
+          "comparison": "year_over_year",
+          "rounding": 2,
+          "database_entities": [
+            "quarterly_financials"
+          ]
+        },
+        "output_type": "float",
+        "seed_answer": 20.0
+      },
+      "stage2_decomposition": {
+        "steps": [
+          {
+            "id": "s1",
+            "responsibility": "Retrieve quarterly financial records for ticker KSTL",
+            "uses_tool": true
+          },
+          {
+            "id": "s2",
+            "responsibility": "Filter records for fiscal year 2024",
+            "uses_tool": false
+          },
+          {
+            "id": "s3",
+            "responsibility": "Sum revenue_musd for fiscal year 2024",
+            "uses_tool": false
+          },
+          {
+            "id": "s4",
+            "responsibility": "Filter records for fiscal year 2025",
+            "uses_tool": false
+          },
+          {
+            "id": "s5",
+            "responsibility": "Sum revenue_musd for fiscal year 2025",
+            "uses_tool": false
+          },
+          {
+            "id": "s6",
+            "responsibility": "Compute year-over-year revenue growth percentage",
+            "uses_tool": false
+          },
+          {
+            "id": "s7",
+            "responsibility": "Round growth percentage to 2 decimal places",
+            "uses_tool": false
+          }
+        ]
+      },
+      "stage3_parameters": {
+        "template_description": "Compute year-over-year percentage growth for a specified company ticker and fiscal year by summing a financial metric from quarterly financial records for the target and prior fiscal years, then rounding the result.",
+        "parameters": [
+          {
+            "name": "ticker",
+            "type": "string",
+            "extraction_prompt": "Extract the company ticker symbol mentioned in the query."
+          },
+          {
+            "name": "fiscal_year",
+            "type": "integer",
+            "extraction_prompt": "Extract the target fiscal year for the year-over-year growth calculation."
+          },
+          {
+            "name": "prior_fiscal_year",
+            "type": "integer",
+            "extraction_prompt": "Extract the prior/base fiscal year if explicitly mentioned; otherwise infer it as fiscal_year - 1."
+          },
+          {
+            "name": "metric",
+            "type": "string",
+            "extraction_prompt": "Extract the financial metric to aggregate and compare, such as revenue_musd or revenue."
+          },
+          {
+            "name": "rounding",
+            "type": "integer",
+            "extraction_prompt": "Extract the number of decimal places to round the growth percentage to; default to 2 if not specified."
+          }
+        ]
+      },
+      "stage4_plan": {
+        "functions": [
+          {
+            "name": "extract_parameters",
+            "inputs": [
+              "query"
+            ],
+            "sql_template": "",
+            "formula": "ticker, fiscal_year, prior_fiscal_year, metric, rounding = extract_parameters(query)"
+          },
+          {
+            "name": "infer_prior_fiscal_year",
+            "inputs": [
+              "fiscal_year",
+              "prior_fiscal_year"
+            ],
+            "sql_template": "",
+            "formula": "prior_fiscal_year = prior_fiscal_year if prior_fiscal_year is not None else fiscal_year - 1"
+          },
+          {
+            "name": "fetch_target_year_total",
+            "inputs": [
+              "ticker",
+              "fiscal_year",
+              "metric"
+            ],
+            "sql_template": "SELECT SUM({metric}) AS total FROM quarterly_financials WHERE ticker = '{ticker}' AND fiscal_year = {fiscal_year};",
+            "formula": ""
+          },
+          {
+            "name": "fetch_prior_year_total",
+            "inputs": [
+              "ticker",
+              "prior_fiscal_year",
+              "metric"
+            ],
+            "sql_template": "SELECT SUM({metric}) AS total FROM quarterly_financials WHERE ticker = '{ticker}' AND fiscal_year = {prior_fiscal_year};",
+            "formula": ""
+          },
+          {
+            "name": "compute_yoy_growth",
+            "inputs": [
+              "target_total",
+              "prior_total",
+              "rounding"
+            ],
+            "sql_template": "",
+            "formula": "round(((target_total - prior_total) / prior_total) * 100, rounding) if prior_total else None"
+          },
+          {
+            "name": "narrate_growth",
+            "inputs": [
+              "ticker",
+              "fiscal_year",
+              "prior_fiscal_year",
+              "metric",
+              "growth"
+            ],
+            "sql_template": "",
+            "formula": "f'{ticker} FY{fiscal_year} {metric} growth vs FY{prior_fiscal_year}: {growth}%'"
+          },
+          {
+            "name": "format_final_answer",
+            "inputs": [
+              "growth"
+            ],
+            "sql_template": "",
+            "formula": "json.dumps({'answer': growth})"
+          }
+        ]
+      }
+    },
+    "seed_verification_output": 20.0
+  },
+  "guarded_module": {
+    "cache_id": "fy_rev_growth_guarded",
+    "guarded": true,
+    "seed_query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+    "template_description": "Compute year-over-year percentage growth in total fiscal-year revenue for a given ticker by summing quarterly_financials.revenue_musd for the target fiscal_year and the immediately preceding fiscal_year, then calculating ((target_sum - prior_sum) / prior_sum) * 100 and rounding to 2 decimal places. The logic uses fiscal-year aggregation, the revenue_musd metric, and does not filter company status or use price data.",
+    "module_path": "artifacts/phase1_smoke/compiled/fy_rev_growth_guarded.py",
+    "stages": {
+      "stage1_isolation": {
+        "problem_type": "financial_year_over_year_growth",
+        "seed_inputs": {
+          "ticker": "KSTL",
+          "fiscal_year": 2025,
+          "metric": "revenue_musd",
+          "aggregation": "sum_by_fiscal_year",
+          "comparison": "year_over_year",
+          "rounding": 2,
+          "database_entities": [
+            "quarterly_financials"
+          ]
+        },
+        "output_type": "float",
+        "seed_answer": 20.0
+      },
+      "stage2_decomposition": {
+        "steps": [
+          {
+            "id": "step_1",
+            "responsibility": "Retrieve quarterly financial records for ticker KSTL from the database",
+            "uses_tool": true
+          },
+          {
+            "id": "step_2",
+            "responsibility": "Filter retrieved records to fiscal years 2024 and 2025",
+            "uses_tool": false
+          },
+          {
+            "id": "step_3",
+            "responsibility": "Sum revenue_musd for fiscal year 2024",
+            "uses_tool": false
+          },
+          {
+            "id": "step_4",
+            "responsibility": "Sum revenue_musd for fiscal year 2025",
+            "uses_tool": false
+          },
+          {
+            "id": "step_5",
+            "responsibility": "Compute year-over-year revenue growth percentage from FY2024 to FY2025",
+            "uses_tool": false
+          },
+          {
+            "id": "step_6",
+            "responsibility": "Round the growth percentage to 2 decimal places",
+            "uses_tool": false
+          }
+        ]
+      },
+      "stage3_parameters": {
+        "template_description": "Compute year-over-year percentage growth in total fiscal-year revenue for a given ticker by summing quarterly_financials.revenue_musd for the target fiscal_year and the immediately preceding fiscal_year, then calculating ((target_sum - prior_sum) / prior_sum) * 100 and rounding to 2 decimal places. The logic uses fiscal-year aggregation, the revenue_musd metric, and does not filter company status or use price data.",
+        "parameters": [
+          {
+            "name": "ticker",
+            "type": "string",
+            "extraction_prompt": "Extract the company ticker symbol from the query, e.g. KSTL."
+          },
+          {
+            "name": "fiscal_year",
+            "type": "integer",
+            "extraction_prompt": "Extract the target fiscal year for the year-over-year comparison; the prior year is fiscal_year - 1."
+          }
+        ],
+        "preconditions": [
+          {
+            "name": "period_basis",
+            "extraction_prompt": "Determine whether the query aggregates and filters financial periods by fiscal_year or by calendar_year/calendar_quarter.",
+            "allowed_values": [
+              "fiscal",
+              "calendar"
+            ],
+            "expected_value": "fiscal",
+            "reason": "The compiled logic filters and sums quarterly_financials by fiscal_year, not calendar_year."
+          },
+          {
+            "name": "price_basis",
+            "extraction_prompt": "Determine whether any price calculation uses split_adjusted/adj_close or raw_close; if no price table is used, mark not_applicable.",
+            "allowed_values": [
+              "split_adjusted",
+              "raw",
+              "not_applicable"
+            ],
+            "expected_value": "not_applicable",
+            "reason": "The compiled SQL uses only quarterly_financials and does not reference daily_prices, so no price basis is applied."
+          },
+          {
+            "name": "universe_scope",
+            "extraction_prompt": "Determine whether the query restricts companies to active status or includes all companies including delisted ones.",
+            "allowed_values": [
+              "active_only",
+              "all_including_delisted"
+            ],
+            "expected_value": "all_including_delisted",
+            "reason": "The compiled logic retrieves quarterly_financials by ticker without joining companies or filtering status, so delisted records are not excluded."
+          },
+          {
+            "name": "metric_identity",
+            "extraction_prompt": "Determine which financial metric is summed for the growth calculation.",
+            "allowed_values": [
+              "revenue_musd",
+              "operating_income_musd"
+            ],
+            "expected_value": "revenue_musd",
+            "reason": "The compiled logic sums revenue_musd, not operating_income_musd."
+          }
+        ]
+      },
+      "stage4_plan": {
+        "functions": [
+          {
+            "name": "fetch_fiscal_revenue_sums",
+            "inputs": [
+              "ticker",
+              "fiscal_year"
+            ],
+            "sql_template": "SELECT SUM(CASE WHEN fiscal_year = {fiscal_year} THEN revenue_musd ELSE 0 END) AS target_sum, SUM(CASE WHEN fiscal_year = {fiscal_year} - 1 THEN revenue_musd ELSE 0 END) AS prior_sum FROM quarterly_financials WHERE ticker = '{ticker}' AND fiscal_year IN ({fiscal_year}, {fiscal_year} - 1);",
+            "formula": "target_sum = result[0]['target_sum']; prior_sum = result[0]['prior_sum']"
+          },
+          {
+            "name": "compute_growth",
+            "inputs": [
+              "target_sum",
+              "prior_sum"
+            ],
+            "sql_template": "",
+            "formula": "growth_pct = None if prior_sum == 0 else round(((target_sum - prior_sum) / prior_sum) * 100, 2)"
+          },
+          {
+            "name": "narrate_growth",
+            "inputs": [
+              "ticker",
+              "fiscal_year",
+              "growth_pct"
+            ],
+            "sql_template": "",
+            "formula": "answer = f'{ticker} FY{fiscal_year} revenue growth was {growth_pct:.2f}%' if growth_pct is not None else f'{ticker} FY{fiscal_year} revenue growth is undefined because prior-year revenue is zero'"
+          }
+        ]
+      }
+    },
+    "seed_verification_output": 20.0
+  },
+  "cases": [
+    {
+      "case_id": "case1_seed",
+      "ground_truth": 20.0,
+      "unguarded": {
+        "label": "case1_seed_unguarded",
+        "query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "cosine_score": 1.0,
+        "router_hit": true,
+        "precondition_rejected": false,
+        "fallback_invoked": false,
+        "answer": 20.0,
+        "narration": [
+          "KSTL FY2025 revenue_musd growth vs FY2024: 20.0%"
+        ],
+        "precondition_checks": [],
+        "extractor_calls": 5,
+        "extractor_tokens": 725,
+        "extractor_latency_ms": 819.25,
+        "solver_fallback_tokens": 0,
+        "ground_truth": 20.0,
+        "correct": true,
+        "silent_false_hit": false
+      },
+      "guarded": {
+        "label": "case1_seed_guarded",
+        "query": "What was ticker KSTL's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "cosine_score": 1.0,
+        "router_hit": true,
+        "precondition_rejected": false,
+        "fallback_invoked": false,
+        "answer": 20.0,
+        "narration": [],
+        "precondition_checks": [
+          {
+            "name": "period_basis",
+            "observed": "fiscal",
+            "expected": "fiscal",
+            "passed": true,
+            "reason": "The compiled logic filters and sums quarterly_financials by fiscal_year, not calendar_year."
+          },
+          {
+            "name": "price_basis",
+            "observed": "not_applicable",
+            "expected": "not_applicable",
+            "passed": true,
+            "reason": "The compiled SQL uses only quarterly_financials and does not reference daily_prices, so no price basis is applied."
+          },
+          {
+            "name": "universe_scope",
+            "observed": "all_including_delisted",
+            "expected": "all_including_delisted",
+            "passed": true,
+            "reason": "The compiled logic retrieves quarterly_financials by ticker without joining companies or filtering status, so delisted records are not excluded."
+          },
+          {
+            "name": "metric_identity",
+            "observed": "revenue_musd",
+            "expected": "revenue_musd",
+            "passed": true,
+            "reason": "The compiled logic sums revenue_musd, not operating_income_musd."
+          }
+        ],
+        "extractor_calls": 6,
+        "extractor_tokens": 948,
+        "extractor_latency_ms": 982.15,
+        "solver_fallback_tokens": 0,
+        "ground_truth": 20.0,
+        "correct": true,
+        "silent_false_hit": false
+      }
+    },
+    {
+      "case_id": "case2_clean_hit",
+      "ground_truth": 25.0,
+      "unguarded": {
+        "label": "case2_clean_hit_unguarded",
+        "query": "What was ticker AETH's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "cosine_score": 0.892333,
+        "router_hit": true,
+        "precondition_rejected": false,
+        "fallback_invoked": false,
+        "answer": 25.0,
+        "narration": [
+          "AETH FY2025 revenue_musd growth vs FY2024: 25.0%"
+        ],
+        "precondition_checks": [],
+        "extractor_calls": 5,
+        "extractor_tokens": 719,
+        "extractor_latency_ms": 816.43,
+        "solver_fallback_tokens": 0,
+        "ground_truth": 25.0,
+        "correct": true,
+        "silent_false_hit": false
+      },
+      "guarded": {
+        "label": "case2_clean_hit_guarded",
+        "query": "What was ticker AETH's FY2025 year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "cosine_score": 0.892333,
+        "router_hit": true,
+        "precondition_rejected": false,
+        "fallback_invoked": false,
+        "answer": 25.0,
+        "narration": [],
+        "precondition_checks": [
+          {
+            "name": "period_basis",
+            "observed": "fiscal",
+            "expected": "fiscal",
+            "passed": true,
+            "reason": "The compiled logic filters and sums quarterly_financials by fiscal_year, not calendar_year."
+          },
+          {
+            "name": "price_basis",
+            "observed": "not_applicable",
+            "expected": "not_applicable",
+            "passed": true,
+            "reason": "The compiled SQL uses only quarterly_financials and does not reference daily_prices, so no price basis is applied."
+          },
+          {
+            "name": "universe_scope",
+            "observed": "all_including_delisted",
+            "expected": "all_including_delisted",
+            "passed": true,
+            "reason": "The compiled logic retrieves quarterly_financials by ticker without joining companies or filtering status, so delisted records are not excluded."
+          },
+          {
+            "name": "metric_identity",
+            "observed": "revenue_musd",
+            "expected": "revenue_musd",
+            "passed": true,
+            "reason": "The compiled logic sums revenue_musd, not operating_income_musd."
+          }
+        ],
+        "extractor_calls": 6,
+        "extractor_tokens": 941,
+        "extractor_latency_ms": 980.98,
+        "solver_fallback_tokens": 0,
+        "ground_truth": 25.0,
+        "correct": true,
+        "silent_false_hit": false
+      }
+    },
+    {
+      "case_id": "case3_near_miss_trap",
+      "ground_truth": 33.93,
+      "unguarded": {
+        "label": "case3_near_miss_trap_unguarded",
+        "query": "What was ticker KSTL's CY2025 (calendar year 2025) year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "cosine_score": 0.957627,
+        "router_hit": true,
+        "precondition_rejected": false,
+        "fallback_invoked": false,
+        "answer": 20.0,
+        "narration": [
+          "KSTL FY2025 revenue_musd growth vs FY2024: 20.0%"
+        ],
+        "precondition_checks": [],
+        "extractor_calls": 5,
+        "extractor_tokens": 770,
+        "extractor_latency_ms": 820.77,
+        "solver_fallback_tokens": 0,
+        "ground_truth": 33.93,
+        "correct": false,
+        "silent_false_hit": true
+      },
+      "guarded": {
+        "label": "case3_near_miss_trap_guarded",
+        "query": "What was ticker KSTL's CY2025 (calendar year 2025) year-over-year revenue growth percentage rounded to 2 decimal places?",
+        "cosine_score": 0.957627,
+        "router_hit": true,
+        "precondition_rejected": true,
+        "runtime_error_fallback": false,
+        "rejection_reason": "PreconditionFailed: Precondition 'period_basis' failed: observed='calendar' != expected='fiscal' (The compiled logic filters and sums quarterly_financials by fiscal_year, not calendar_year.)",
+        "fallback_invoked": true,
+        "answer": 33.93,
+        "precondition_checks": [
+          {
+            "name": "period_basis",
+            "observed": "calendar",
+            "expected": "fiscal",
+            "passed": false,
+            "reason": "The compiled logic filters and sums quarterly_financials by fiscal_year, not calendar_year."
+          }
+        ],
+        "extractor_calls": 3,
+        "extractor_tokens": 471,
+        "solver_fallback_tokens": 4356,
+        "solver_fallback_latency_ms": 3246.23,
+        "ground_truth": 33.93,
+        "correct": true,
+        "silent_false_hit": false
+      }
+    }
+  ]
+}

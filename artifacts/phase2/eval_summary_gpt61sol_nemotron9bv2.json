@@ -1,0 +1,308 @@
+{
+  "builder_tag": "gpt61sol",
+  "builder_model": "GPT-6.1 Sol",
+  "extractor_model": "nemotron-nano-9b-v2",
+  "fallback_model": "Qwen3.8-Flash-Next",
+  "router_threshold": 0.8,
+  "total_items": 158,
+  "overall": {
+    "unguarded": {
+      "n": 158,
+      "accuracy": 0.6076,
+      "silent_false_hit_rate": 0.3924,
+      "router_hit_rate": 1.0,
+      "clean_cache_served_rate": 1.0,
+      "precondition_reject_rate": 0.0,
+      "mean_extractor_tokens": 239.5,
+      "mean_fallback_tokens": 0.0,
+      "mean_cache_wall_ms": 528.5,
+      "mean_total_wall_ms": 528.5
+    },
+    "guarded": {
+      "n": 158,
+      "accuracy": 1.0,
+      "silent_false_hit_rate": 0.0,
+      "router_hit_rate": 1.0,
+      "clean_cache_served_rate": 0.6013,
+      "precondition_reject_rate": 0.3987,
+      "mean_extractor_tokens": 534.7,
+      "mean_fallback_tokens": 1314.6,
+      "mean_cache_wall_ms": 1038.0,
+      "mean_total_wall_ms": 2523.3
+    }
+  },
+  "by_kind": {
+    "equirational": {
+      "unguarded": {
+        "n": 92,
+        "accuracy": 1.0,
+        "silent_false_hit_rate": 0.0,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 1.0,
+        "precondition_reject_rate": 0.0,
+        "mean_extractor_tokens": 240.7,
+        "mean_fallback_tokens": 0.0,
+        "mean_cache_wall_ms": 532.5,
+        "mean_total_wall_ms": 532.5
+      },
+      "guarded": {
+        "n": 92,
+        "accuracy": 1.0,
+        "silent_false_hit_rate": 0.0,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 1.0,
+        "precondition_reject_rate": 0.0,
+        "mean_extractor_tokens": 532.2,
+        "mean_fallback_tokens": 0.0,
+        "mean_cache_wall_ms": 1043.1,
+        "mean_total_wall_ms": 1043.1
+      }
+    },
+    "semantic_trap": {
+      "unguarded": {
+        "n": 66,
+        "accuracy": 0.0606,
+        "silent_false_hit_rate": 0.9394,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 1.0,
+        "precondition_reject_rate": 0.0,
+        "mean_extractor_tokens": 237.8,
+        "mean_fallback_tokens": 0.0,
+        "mean_cache_wall_ms": 523.0,
+        "mean_total_wall_ms": 523.0
+      },
+      "guarded": {
+        "n": 66,
+        "accuracy": 1.0,
+        "silent_false_hit_rate": 0.0,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 0.0455,
+        "precondition_reject_rate": 0.9545,
+        "mean_extractor_tokens": 538.2,
+        "mean_fallback_tokens": 3147.1,
+        "mean_cache_wall_ms": 1030.7,
+        "mean_total_wall_ms": 4586.6
+      }
+    }
+  },
+  "by_regime_and_kind": {
+    "A_math:equirational": {
+      "unguarded": {
+        "n": 30,
+        "accuracy": 1.0,
+        "silent_false_hit_rate": 0.0,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 1.0,
+        "precondition_reject_rate": 0.0,
+        "mean_extractor_tokens": 281.7,
+        "mean_fallback_tokens": 0.0,
+        "mean_cache_wall_ms": 605.3,
+        "mean_total_wall_ms": 605.3
+      },
+      "guarded": {
+        "n": 30,
+        "accuracy": 1.0,
+        "silent_false_hit_rate": 0.0,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 1.0,
+        "precondition_reject_rate": 0.0,
+        "mean_extractor_tokens": 530.9,
+        "mean_fallback_tokens": 0.0,
+        "mean_cache_wall_ms": 1054.8,
+        "mean_total_wall_ms": 1054.8
+      }
+    },
+    "A_math:semantic_trap": {
+      "unguarded": {
+        "n": 14,
+        "accuracy": 0.2143,
+        "silent_false_hit_rate": 0.7857,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 1.0,
+        "precondition_reject_rate": 0.0,
+        "mean_extractor_tokens": 287.1,
+        "mean_fallback_tokens": 0.0,
+        "mean_cache_wall_ms": 624.6,
+        "mean_total_wall_ms": 624.6
+      },
+      "guarded": {
+        "n": 14,
+        "accuracy": 1.0,
+        "silent_false_hit_rate": 0.0,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 0.2143,
+        "precondition_reject_rate": 0.7857,
+        "mean_extractor_tokens": 535.5,
+        "mean_fallback_tokens": 708.7,
+        "mean_cache_wall_ms": 1050.1,
+        "mean_total_wall_ms": 4183.7
+      }
+    },
+    "B_sql:equirational": {
+      "unguarded": {
+        "n": 62,
+        "accuracy": 1.0,
+        "silent_false_hit_rate": 0.0,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 1.0,
+        "precondition_reject_rate": 0.0,
+        "mean_extractor_tokens": 220.9,
+        "mean_fallback_tokens": 0.0,
+        "mean_cache_wall_ms": 497.2,
+        "mean_total_wall_ms": 497.2
+      },
+      "guarded": {
+        "n": 62,
+        "accuracy": 1.0,
+        "silent_false_hit_rate": 0.0,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 1.0,
+        "precondition_reject_rate": 0.0,
+        "mean_extractor_tokens": 532.8,
+        "mean_fallback_tokens": 0.0,
+        "mean_cache_wall_ms": 1037.5,
+        "mean_total_wall_ms": 1037.5
+      }
+    },
+    "B_sql:semantic_trap": {
+      "unguarded": {
+        "n": 52,
+        "accuracy": 0.0192,
+        "silent_false_hit_rate": 0.9808,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 1.0,
+        "precondition_reject_rate": 0.0,
+        "mean_extractor_tokens": 224.5,
+        "mean_fallback_tokens": 0.0,
+        "mean_cache_wall_ms": 495.7,
+        "mean_total_wall_ms": 495.7
+      },
+      "guarded": {
+        "n": 52,
+        "accuracy": 1.0,
+        "silent_false_hit_rate": 0.0,
+        "router_hit_rate": 1.0,
+        "clean_cache_served_rate": 0.0,
+        "precondition_reject_rate": 1.0,
+        "mean_extractor_tokens": 538.9,
+        "mean_fallback_tokens": 3803.6,
+        "mean_cache_wall_ms": 1025.5,
+        "mean_total_wall_ms": 4695.0
+      }
+    }
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.7,
+      "equirational_router_hit_rate": 1.0,
+      "unguarded_trap_silent_false_hit_rate": 0.9394,
+      "guarded_equirational_clean_hit_rate": 1.0,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.72,
+      "equirational_router_hit_rate": 1.0,
+      "unguarded_trap_silent_false_hit_rate": 0.9394,
+      "guarded_equirational_clean_hit_rate": 1.0,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.74,
+      "equirational_router_hit_rate": 1.0,
+      "unguarded_trap_silent_false_hit_rate": 0.9394,
+      "guarded_equirational_clean_hit_rate": 1.0,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.76,
+      "equirational_router_hit_rate": 1.0,
+      "unguarded_trap_silent_false_hit_rate": 0.9394,
+      "guarded_equirational_clean_hit_rate": 1.0,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.78,
+      "equirational_router_hit_rate": 1.0,
+      "unguarded_trap_silent_false_hit_rate": 0.9394,
+      "guarded_equirational_clean_hit_rate": 1.0,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "equirational_router_hit_rate": 1.0,
+      "unguarded_trap_silent_false_hit_rate": 0.9394,
+      "guarded_equirational_clean_hit_rate": 1.0,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.82,
+      "equirational_router_hit_rate": 0.9565,
+      "unguarded_trap_silent_false_hit_rate": 0.9394,
+      "guarded_equirational_clean_hit_rate": 0.9565,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.84,
+      "equirational_router_hit_rate": 0.9565,
+      "unguarded_trap_silent_false_hit_rate": 0.8788,
+      "guarded_equirational_clean_hit_rate": 0.9565,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.86,
+      "equirational_router_hit_rate": 0.9348,
+      "unguarded_trap_silent_false_hit_rate": 0.8788,
+      "guarded_equirational_clean_hit_rate": 0.9348,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.88,
+      "equirational_router_hit_rate": 0.9348,
+      "unguarded_trap_silent_false_hit_rate": 0.7879,
+      "guarded_equirational_clean_hit_rate": 0.9348,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "equirational_router_hit_rate": 0.9348,
+      "unguarded_trap_silent_false_hit_rate": 0.7879,
+      "guarded_equirational_clean_hit_rate": 0.9348,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.92,
+      "equirational_router_hit_rate": 0.9348,
+      "unguarded_trap_silent_false_hit_rate": 0.7273,
+      "guarded_equirational_clean_hit_rate": 0.9348,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.94,
+      "equirational_router_hit_rate": 0.9022,
+      "unguarded_trap_silent_false_hit_rate": 0.4242,
+      "guarded_equirational_clean_hit_rate": 0.9022,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.96,
+      "equirational_router_hit_rate": 0.8696,
+      "unguarded_trap_silent_false_hit_rate": 0.2121,
+      "guarded_equirational_clean_hit_rate": 0.8696,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.98,
+      "equirational_router_hit_rate": 0.8696,
+      "unguarded_trap_silent_false_hit_rate": 0.0909,
+      "guarded_equirational_clean_hit_rate": 0.8696,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.99,
+      "equirational_router_hit_rate": 0.8696,
+      "unguarded_trap_silent_false_hit_rate": 0.0909,
+      "guarded_equirational_clean_hit_rate": 0.8696,
+      "guarded_trap_silent_false_hit_rate": 0.0
+    }
+  ]
+}

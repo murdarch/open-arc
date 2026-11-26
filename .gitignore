@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+artifacts/phase1_smoke/*.sqlite
+artifacts/phase2/*.sqlite
+
